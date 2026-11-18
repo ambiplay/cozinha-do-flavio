@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T13:08:03.980Z",
+  "title": "Design System: Cozinha do Flavio",
+  "extensions": {
+    "colorMeta": {
+      "enamel-ground": {
+        "role": "neutral",
+        "displayName": "Enamel Ground",
+        "canonical": "#eef2ec",
+        "tonalRamp": [
+          "#3c403d",
+          "#6e726f",
+          "#a0a4a0",
+          "#ced2cd",
+          "#f0f4ee",
+          "#f3f6f1",
+          "#f6f9f5",
+          "#f8fbf7"
+        ]
+      },
+      "enamel-surface": {
+        "role": "neutral",
+        "displayName": "Enamel Surface",
+        "canonical": "#fbfdf9",
+        "tonalRamp": [
+          "#3f4340",
+          "#747774",
+          "#a9aca8",
+          "#d9dcd8",
+          "#fbfdf9",
+          "#fbfdf9",
+          "#fafcf9",
+          "#fafcf9"
+        ]
+      },
+      "enamel-chip": {
+        "role": "neutral",
+        "displayName": "Enamel Chip",
+        "canonical": "#dfe7de",
+        "tonalRamp": [
+          "#393e3a",
+          "#686d68",
+          "#979d97",
+          "#c1c9c1",
+          "#e4ebe3",
+          "#eaf0e9",
+          "#f1f5f0",
+          "#f6f9f5"
+        ]
+      },
+      "enamel-rule": {
+        "role": "neutral",
+        "displayName": "Enamel Rule",
+        "canonical": "#c3cfc4",
+        "tonalRamp": [
+          "#333834",
+          "#5b635d",
+          "#848d85",
+          "#a9b4aa",
+          "#cdd7ce",
+          "#dae2da",
+          "#e7ede7",
+          "#f2f6f2"
+        ]
+      },
+      "stroke": {
+        "role": "neutral",
+        "displayName": "Stroke",
+        "canonical": "#6f8677",
+        "tonalRamp": [
+          "#202824",
+          "#36433b",
+          "#4d5d53",
+          "#617568",
+          "#889b8e",
+          "#a9b8ae",
+          "#cbd4cd",
+          "#e7ebe7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14241c",
+        "tonalRamp": [
+          "#0c1310",
+          "#0e1813",
+          "#111d17",
+          "#13211a",
+          "#3d4b44",
+          "#757f79",
+          "#acb3ae",
+          "#dadeda"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4c5f54",
+        "tonalRamp": [
+          "#19201c",
+          "#27322c",
+          "#36433c",
+          "#43544a",
+          "#6b7b72",
+          "#95a199",
+          "#bfc7c1",
+          "#e2e6e2"
+        ]
+      },
+      "bottle-green": {
+        "role": "secondary",
+        "displayName": "Bottle Green",
+        "canonical": "#1d5a42",
+        "tonalRamp": [
+          "#0e1f18",
+          "#122f24",
+          "#174030",
+          "#1a4f3a",
+          "#457763",
+          "#7a9e8f",
+          "#afc5bb",
+          "#dbe5df"
+        ]
+      },
+      "on-bottle-green": {
+        "role": "secondary",
+        "displayName": "On Bottle Green",
+        "canonical": "#f4f8f2",
+        "tonalRamp": [
+          "#3d413f",
+          "#717571",
+          "#a4a8a4",
+          "#d3d7d2",
+          "#f5f9f3",
+          "#f7faf5",
+          "#f8fbf7",
+          "#f9fbf8"
+        ]
+      },
+      "tomato": {
+        "role": "primary",
+        "displayName": "Tomato",
+        "canonical": "#c2321f",
+        "tonalRamp": [
+          "#321610",
+          "#5b1e14",
+          "#832619",
+          "#a82d1c",
+          "#cc5646",
+          "#da877b",
+          "#e7b7af",
+          "#f2e0da"
+        ]
+      },
+      "on-tomato": {
+        "role": "primary",
+        "displayName": "On Tomato",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404341",
+          "#767877",
+          "#acadac",
+          "#dddddd",
+          "#fefefe",
+          "#fdfefc",
+          "#fcfdfb",
+          "#fbfcfa"
+        ]
+      },
+      "tomato-text": {
+        "role": "primary",
+        "displayName": "Tomato Text",
+        "canonical": "#a82816",
+        "tonalRamp": [
+          "#2d140e",
+          "#501910",
+          "#721f13",
+          "#922415",
+          "#b74e3f",
+          "#ca8175",
+          "#deb4ac",
+          "#efded9"
+        ]
+      },
+      "caution-amber": {
+        "role": "tertiary",
+        "displayName": "Caution Amber",
+        "canonical": "#7a5200",
+        "tonalRamp": [
+          "#231d09",
+          "#3b2c07",
+          "#543b04",
+          "#6a4802",
+          "#91712d",
+          "#b09969",
+          "#cec2a4",
+          "#e8e4d6"
+        ]
+      },
+      "flame": {
+        "role": "tertiary",
+        "displayName": "Flame",
+        "canonical": "#d4501c",
+        "tonalRamp": [
+          "#361d10",
+          "#632b13",
+          "#8f3a17",
+          "#b8471a",
+          "#db6f44",
+          "#e49879",
+          "#edc2ae",
+          "#f5e4da"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0f1f19",
+        "tonalRamp": [
+          "#0b120f",
+          "#0c1512",
+          "#0d1915",
+          "#0e1d17",
+          "#394741",
+          "#727c77",
+          "#aab1ad",
+          "#d9ddda"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#172b23",
+        "tonalRamp": [
+          "#0d1411",
+          "#101b16",
+          "#13211b",
+          "#152720",
+          "#40514a",
+          "#76837d",
+          "#adb5b0",
+          "#dadfdb"
+        ]
+      },
+      "night-chip": {
+        "role": "neutral",
+        "displayName": "Night Chip",
+        "canonical": "#213a30",
+        "tonalRamp": [
+          "#0f1814",
+          "#14211c",
+          "#192b24",
+          "#1e342b",
+          "#485d54",
+          "#7c8b84",
+          "#b0bab5",
+          "#dce1dd"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "#35513f",
+        "tonalRamp": [
+          "#131d17",
+          "#1d2b22",
+          "#263a2e",
+          "#2f4838",
+          "#587060",
+          "#88998d",
+          "#b7c2ba",
+          "#dee4df"
+        ]
+      },
+      "night-stroke": {
+        "role": "neutral",
+        "displayName": "Night Stroke",
+        "canonical": "#6a8574",
+        "tonalRamp": [
+          "#1f2823",
+          "#34423a",
+          "#495d51",
+          "#5d7465",
+          "#849a8c",
+          "#a6b7ac",
+          "#c9d4cc",
+          "#e6ebe6"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#edf2ea",
+        "tonalRamp": [
+          "#3c403d",
+          "#6e726e",
+          "#a0a49f",
+          "#cdd2cb",
+          "#eff4ed",
+          "#f2f6f0",
+          "#f6f9f4",
+          "#f8fbf7"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#a6b8ab",
+        "tonalRamp": [
+          "#2c332f",
+          "#4f5952",
+          "#717e75",
+          "#90a095",
+          "#b5c4b9",
+          "#c9d5cc",
+          "#dde5de",
+          "#eef2ee"
+        ]
+      },
+      "lifted-green": {
+        "role": "secondary",
+        "displayName": "Lifted Green",
+        "canonical": "#86cfa9",
+        "tonalRamp": [
+          "#25382f",
+          "#416351",
+          "#5c8d74",
+          "#75b493",
+          "#9bd7b7",
+          "#b7e2cb",
+          "#d3edde",
+          "#eaf6ee"
+        ]
+      },
+      "on-lifted-green": {
+        "role": "secondary",
+        "displayName": "On Lifted Green",
+        "canonical": "#0f1f19",
+        "tonalRamp": [
+          "#0b120f",
+          "#0c1512",
+          "#0d1915",
+          "#0e1d17",
+          "#394741",
+          "#727c77",
+          "#aab1ad",
+          "#d9ddda"
+        ]
+      },
+      "lifted-tomato": {
+        "role": "primary",
+        "displayName": "Lifted Tomato",
+        "canonical": "#ff7d66",
+        "tonalRamp": [
+          "#402620",
+          "#763f34",
+          "#ac5747",
+          "#dd6d59",
+          "#fe9480",
+          "#fdb2a4",
+          "#fcd1c7",
+          "#fbeae4"
+        ]
+      },
+      "on-lifted-tomato": {
+        "role": "primary",
+        "displayName": "On Lifted Tomato",
+        "canonical": "#2b0903",
+        "tonalRamp": [
+          "#110d0a",
+          "#190c08",
+          "#200b06",
+          "#260a04",
+          "#50352f",
+          "#826f6a",
+          "#b4a9a5",
+          "#dddad7"
+        ]
+      },
+      "lifted-tomato-text": {
+        "role": "primary",
+        "displayName": "Lifted Tomato Text",
+        "canonical": "#ff8f7b",
+        "tonalRamp": [
+          "#402a24",
+          "#76473d",
+          "#ac6355",
+          "#dd7d6b",
+          "#fea392",
+          "#fdbdb0",
+          "#fcd7ce",
+          "#fbede7"
+        ]
+      },
+      "night-amber": {
+        "role": "tertiary",
+        "displayName": "Night Amber",
+        "canonical": "#f0c060",
+        "tonalRamp": [
+          "#3d351e",
+          "#6f5c31",
+          "#a28343",
+          "#d0a754",
+          "#f2cb7c",
+          "#f4d9a0",
+          "#f7e8c5",
+          "#f9f4e4"
+        ]
+      },
+      "night-flame": {
+        "role": "tertiary",
+        "displayName": "Night Flame",
+        "canonical": "#ff9a4d",
+        "tonalRamp": [
+          "#402d1a",
+          "#764c29",
+          "#ac6a37",
+          "#dd8644",
+          "#feac6c",
+          "#fdc395",
+          "#fcdbbf",
+          "#fbeee1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page or lesson title, one per view."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads, the wordmark and step numbers, in bottle green."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The three counts on Início."
+      },
+      "cook-step": {
+        "displayName": "Cook Step",
+        "purpose": "The step text in cooking mode, the largest running text in the app."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A row's name in a list."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lesson prose and recipe steps, capped at 62ch."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Row meta, notes and step extras, in muted ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The uppercase line above a title, table heads and the Pronto quando label."
+      }
+    },
+    "shadows": [
+      {
+        "name": "double-rim-card",
+        "value": "inset 0 0 0 3px var(--surface), inset 0 0 0 4.5px var(--verde)",
+        "purpose": "The second line of the double rim on the lead card, inside its 2px green border."
+      },
+      {
+        "name": "double-rim-bar",
+        "value": "0 5px 0 -3px var(--surface), 0 6px 0 -3px var(--verde)",
+        "purpose": "The second line of the double rim under the top bar."
+      },
+      {
+        "name": "selected-tab",
+        "value": "0 1px 3px rgba(0,0,0,.14)",
+        "purpose": "The active tab lifting off its track."
+      },
+      {
+        "name": "toast",
+        "value": "0 6px 20px rgba(0,0,0,.25)",
+        "purpose": "The only floating element."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform .12s; scale(.97) on :active",
+        "purpose": "Buttons and icon buttons acknowledge a press."
+      },
+      {
+        "name": "progress-fill",
+        "value": "width .4s",
+        "purpose": "The course progress bar grows when a lesson is completed."
+      },
+      {
+        "name": "timer-done-pulse",
+        "value": "opacity 1 to .6, 1s ease-in-out infinite",
+        "purpose": "A finished timer pulses until dismissed. Off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-nav",
+        "value": "760px"
+      },
+      {
+        "name": "recipe-columns",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The next action. One filled tomato control per view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Cozinhar agora</button>",
+      "css": ".ds-btn{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid var(--tomate,#c2321f);outline-offset:2px}.ds-btn-primary{background:var(--tomate,#c2321f);color:var(--tomate-ink,#fff)}"
+    },
+    {
+      "name": "Soft Button",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Every secondary action.",
+      "html": "<button class=\"ds-btn ds-btn-soft\">Pôr na lista de compras</button>",
+      "css": ".ds-btn{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid var(--tomate,#c2321f);outline-offset:2px}.ds-btn-soft{background:var(--chip,#dfe7de);color:var(--ink,#14241c)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Recording how a dish turned out, or skipping a lesson.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Já sei fazer isso</button>",
+      "css": ".ds-btn{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid var(--tomate,#c2321f);outline-offset:2px}.ds-btn-outline{background:transparent;color:var(--ink,#14241c);box-shadow:inset 0 0 0 2px var(--traco,#6f8677)}"
+    },
+    {
+      "name": "Cook Buttons",
+      "kind": "button",
+      "refersTo": "button-cook",
+      "description": "The 60px previous and next pair in the cooking-mode footer.",
+      "html": "<div class=\"ds-cook\"><button class=\"ds-btn ds-cook-ant\">Anterior</button><button class=\"ds-btn ds-cook-prox\">Próximo</button></div>",
+      "css": ".ds-btn{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid var(--tomate,#c2321f);outline-offset:2px}.ds-cook{display:flex;gap:12px;width:340px;max-width:100%}.ds-cook .ds-btn{flex:1;min-height:60px;font-size:18px}.ds-cook-ant{background:var(--chip,#dfe7de);color:var(--ink,#14241c)}.ds-cook-prox{background:var(--tomate,#c2321f);color:var(--tomate-ink,#fff)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Section pills in the top bar; the active one is bottle green.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-item\">Início</button><button class=\"ds-nav-item ds-nav-on\" aria-current=\"page\">Curso</button><button class=\"ds-nav-item\">Receitas</button><button class=\"ds-nav-item\">Compras</button></nav>",
+      "css": ".ds-nav{display:flex;gap:4px}.ds-nav-item{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);border:0;background:transparent;color:var(--ink,#14241c);cursor:pointer;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}.ds-nav-item:hover{background:var(--chip,#dfe7de)}.ds-nav-item:focus-visible{outline:3px solid var(--tomate,#c2321f);outline-offset:2px}.ds-nav-on,.ds-nav-on:hover{background:var(--verde,#1d5a42);color:var(--verde-ink,#f4f8f2)}"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text field with its label above.",
+      "html": "<label class=\"ds-campo\">Novo item da lista<input class=\"ds-inp\" placeholder=\"Acrescentar um item\"></label>",
+      "css": ".ds-campo{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted,#4c5f54);width:280px;max-width:100%}.ds-inp{font:inherit;font-weight:400;font-size:16px;color:var(--ink,#14241c);border:1.5px solid var(--traco,#6f8677);background:var(--surface,#fbfdf9);border-radius:12px;padding:10px 12px;min-height:44px;box-sizing:border-box}.ds-inp:focus-visible{outline:3px solid var(--tomate,#c2321f);outline-offset:2px}"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "State by text colour: done, repeat, next, neutral.",
+      "html": "<span class=\"ds-tags\"><span class=\"ds-tag ds-tag-good\">feita</span><span class=\"ds-tag ds-tag-warn\">repetir</span><span class=\"ds-tag ds-tag-bad\">próxima</span><span class=\"ds-tag\">20 min</span></span>",
+      "css": ".ds-tags{display:inline-flex;gap:6px;flex-wrap:wrap}.ds-tag{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip,#dfe7de);color:var(--ink,#14241c);white-space:nowrap}.ds-tag-good{color:var(--good,#1d5a42)}.ds-tag-warn{color:var(--warn,#7a5200)}.ds-tag-bad{color:var(--bad,#a82816)}"
+    },
+    {
+      "name": "Lead Card",
+      "kind": "card",
+      "refersTo": "rim-card",
+      "description": "The one rimmed card of a view: the next lesson, with the double bottle-green rim.",
+      "html": "<section class=\"ds-aro\"><span class=\"ds-aro-sobre\">Próxima aula · Ovos</span><h3 class=\"ds-aro-tit\">Ovo cozido nos três pontos</h3><p class=\"ds-aro-txt\">Cozinhar em água fervente é a técnica mais previsível que existe.</p><div><button class=\"ds-aro-btn\">Abrir a aula</button></div></section>",
+      "css": ".ds-aro{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);background:var(--surface,#fbfdf9);color:var(--ink,#14241c);border:2px solid var(--verde,#1d5a42);border-radius:22px;box-shadow:inset 0 0 0 3px var(--surface,#fbfdf9),inset 0 0 0 4.5px var(--verde,#1d5a42);padding:24px;display:flex;flex-direction:column;gap:12px;max-width:420px}.ds-aro-sobre{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#4c5f54)}.ds-aro-tit{font-family:var(--f-disp,\"Young Serif\",Georgia,serif);font-weight:400;font-size:30px;line-height:1.1;margin:0}.ds-aro-txt{margin:0;line-height:1.5}.ds-aro-btn{font:inherit;border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:15px;background:var(--tomate,#c2321f);color:var(--tomate-ink,#fff)}.ds-aro-btn:focus-visible{outline:3px solid var(--tomate,#c2321f);outline-offset:2px}"
+    },
+    {
+      "name": "Lesson List",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Ruled rows with the lesson mark: done, repeat, next, not done.",
+      "html": "<div class=\"ds-lista\"><div class=\"ds-linha\"><span class=\"ds-marca ds-m-feita\">✓</span><span class=\"ds-cresce\"><b>Os três fogos</b><small>10 min · feita 2×</small></span></div><div class=\"ds-linha\"><span class=\"ds-marca ds-m-rep\">↻</span><span class=\"ds-cresce\"><b>Medir e provar</b><small>10 min · feita 1×</small></span></div><div class=\"ds-linha\"><span class=\"ds-marca ds-m-prox\"></span><span class=\"ds-cresce\"><b>Ovo cozido nos três pontos</b><small>20 min</small></span></div><div class=\"ds-linha\"><span class=\"ds-marca\"></span><span class=\"ds-cresce\"><b>Ovo mexido cremoso</b><small>10 min</small></span></div></div>",
+      "css": ".ds-lista{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);background:var(--surface,#fbfdf9);color:var(--ink,#14241c);border:1px solid var(--line,#c3cfc4);border-radius:16px;overflow:hidden;width:360px;max-width:100%}.ds-linha{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;box-sizing:border-box;border-bottom:1px solid var(--line,#c3cfc4)}.ds-linha:last-child{border-bottom:0}.ds-linha:hover{background:var(--chip,#dfe7de)}.ds-cresce{display:flex;flex-direction:column}.ds-cresce b{font-weight:600}.ds-cresce small{font-size:14px;color:var(--muted,#4c5f54)}.ds-marca{width:26px;height:26px;box-sizing:border-box;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;font-weight:800;border:2px solid var(--traco,#6f8677)}.ds-m-feita{background:var(--verde,#1d5a42);border-color:var(--verde,#1d5a42);color:var(--verde-ink,#f4f8f2)}.ds-m-rep{border-color:var(--warn,#7a5200);color:var(--warn,#7a5200)}.ds-m-prox{border-color:var(--tomate,#c2321f);box-shadow:inset 0 0 0 5px var(--surface,#fbfdf9),inset 0 0 0 20px var(--tomate,#c2321f)}"
+    },
+    {
+      "name": "Flame Indicator",
+      "kind": "custom",
+      "refersTo": "flame",
+      "description": "Signature. Heat level on every step that goes on the stove: one, two or three lit flames, with the level in words.",
+      "html": "<div class=\"ds-fogos\"><span class=\"ds-fogo\"><i class=\"on\"><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><i><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><i><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><b>fogo baixo</b></span><span class=\"ds-fogo\"><i class=\"on\"><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><i class=\"on\"><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><i><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><b>fogo médio</b></span><span class=\"ds-fogo\"><i class=\"on\"><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><i class=\"on\"><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><i class=\"on\"><svg viewBox=\"0 0 16 20\" aria-hidden=\"true\"><path d=\"M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z\"/></svg></i><b>fogo alto</b></span></div>",
+      "css": ".ds-fogos{display:flex;flex-direction:column;gap:10px}.ds-fogo{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);display:inline-flex;align-items:center;gap:3px;color:var(--ink,#14241c)}.ds-fogo i{display:block;width:24px;height:30px}.ds-fogo svg{width:100%;height:100%;fill:var(--fogo-off,#6f8677)}.ds-fogo i.on svg{fill:var(--fogo-on,#d4501c)}.ds-fogo b{font-size:17px;font-weight:700;margin-left:8px}"
+    },
+    {
+      "name": "Cooking Step",
+      "kind": "custom",
+      "refersTo": "cook-step",
+      "description": "Signature. The step in large type with the sign that it is done.",
+      "html": "<div class=\"ds-passo\"><p class=\"ds-passo-txt\">Baixe o fogo, tampe deixando uma frestinha e não mexa mais.</p><div class=\"ds-pronto\"><span>Pronto quando</span>furinhos na superfície e nenhum som de água no fundo</div></div>",
+      "css": ".ds-passo{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);color:var(--ink,#14241c);display:flex;flex-direction:column;gap:20px;max-width:380px}.ds-passo-txt{font-size:26px;line-height:1.3;font-weight:500;margin:0}.ds-pronto{background:var(--surface,#fbfdf9);border:2px solid var(--verde,#1d5a42);border-radius:16px;padding:12px 16px;font-size:18px;line-height:1.5}.ds-pronto span{display:block;margin-bottom:2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#4c5f54)}"
+    },
+    {
+      "name": "Timer Pill",
+      "kind": "custom",
+      "refersTo": "timer-pill",
+      "description": "A running timer that only a separate x can cancel, and the tile it becomes when the time is up, carrying the step's done-sign.",
+      "html": "<div class=\"ds-relogios\"><div class=\"ds-relogio\"><span class=\"ds-nome\"><b>Passo 6</b><span>Baixe o fogo</span></span><b class=\"ds-tempo\">12:28</b><button class=\"ds-relogio-x\" aria-label=\"Cancelar o timer do passo 6\">×</button></div><div class=\"ds-relogio ds-relogio-fim\"><span class=\"ds-nome\"><b>Passo 3: acabou o tempo</b><span>Confira: subiu o cheiro do alho e ele ainda está claro</span></span><button class=\"ds-relogio-ir\">Ver o passo</button><button class=\"ds-relogio-x\" aria-label=\"Dispensar o aviso do passo 3\">×</button></div></div>",
+      "css": ".ds-relogios{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);display:flex;flex-direction:column;gap:8px;width:380px;max-width:100%}.ds-relogio{color:var(--ink,#14241c);border:2px solid var(--verde,#1d5a42);background:var(--surface,#fbfdf9);border-radius:999px;padding:2px 2px 2px 18px;min-height:52px;display:flex;align-items:center;gap:10px}.ds-nome{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.ds-nome b{font-weight:700}.ds-nome span{font-size:14px;color:var(--muted,#4c5f54)}.ds-tempo{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700}.ds-relogio-x{border:0;background:transparent;color:inherit;cursor:pointer;width:46px;height:46px;border-radius:50%;font-size:22px;flex:none}.ds-relogio-x:hover{background:var(--chip,#dfe7de)}.ds-relogio-x:focus-visible,.ds-relogio-ir:focus-visible{outline:3px solid var(--ink,#14241c);outline-offset:2px}.ds-relogio-ir{border:0;background:var(--tomate-ink,#fff);color:var(--tomate,#c2321f);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;flex:none}.ds-relogio-fim{background:var(--tomate,#c2321f);border-color:var(--tomate,#c2321f);color:var(--tomate-ink,#fff);border-radius:20px;padding-block:8px}.ds-relogio-fim .ds-nome span{color:inherit}.ds-relogio-fim .ds-relogio-x:focus-visible,.ds-relogio-fim .ds-relogio-ir:focus-visible{outline-color:var(--tomate-ink,#fff)}.ds-relogio-fim .ds-relogio-x:hover{background:rgba(0,0,0,.14)}@media (prefers-reduced-motion:no-preference){.ds-relogio-fim{animation:ds-pulsa 1.2s ease-out infinite}}@keyframes ds-pulsa{0%{box-shadow:0 0 0 0 var(--tomate,#c2321f)}100%{box-shadow:0 0 0 9px transparent}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Louça de Ágata",
+    "overview": "The app is a piece of ágata, the enamelled tin plates and mugs of Northeastern Brazilian kitchens. The ground is pale enamel with a faint speckle. The rim is bottle green, drawn as a double line the way an enamel plate's edge is. Tomato red is the one hot colour, and it marks the thing to do next: the next lesson, the primary button, \"Próximo\" at the stove.\n\nIt is a tool used at the counter with busy hands, so its controls are large and sure: wide, filled, obvious targets that can be hit with a wet or floury hand. Screens are one reading column with plain ruled lists; nothing floats and almost nothing casts a shadow. A serif with a little warmth sets titles and numbers, and a plain sans carries everything a person reads while cooking.\n\nIt must never look like Flavio's other two apps. Estudos is night blue with marigold; Minhas Finanças is flyer yellow with royal blue. Cozinha stays green, tomato and enamel.",
+    "keyCharacteristics": [
+      "Pale speckled enamel ground in the light theme, dark bottle green in the dark theme.",
+      "The double green rim on the top bar and on the one lead card of a screen.",
+      "Tomato red reserved for the next action.",
+      "The flame indicator (one, two or three lit flames) on every step that goes on the heat.",
+      "Large, sure controls: 44px minimum, 60px in cooking mode.",
+      "Flat surfaces separated by 1px rules; pills for anything pressable."
+    ],
+    "rules": [
+      {
+        "name": "The Next Action Rule",
+        "body": "A filled tomato control means \"this is what you do now\". One per view. Tomato is never decoration and never a status colour other than a finished timer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flame Colour Rule",
+        "body": "Orange belongs to the flame indicator only. Nothing else in the interface is orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stroke Is Not A Rule Rule",
+        "body": "A line someone has to see to use the app (a field edge, an unlit flame, an empty ring) takes the stroke colour. The enamel-rule colour is for dividers, which may fade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Not The Neighbours Rule",
+        "body": "No night blue with marigold (Estudos) and no flyer yellow with royal blue (Minhas Finanças). This app is green, tomato and enamel in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Title First Rule",
+        "body": "Nothing sits above a heading. Context about a title (its module, its status, its time) goes in the meta line under it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Arm's Length Rule",
+        "body": "Anything read while cooking is at least 18px, and the step itself at least 22px. Lesson reading can be 16px; the stove cannot.",
+        "section": "typography"
+      },
+      {
+        "name": "The Serif Names Rule",
+        "body": "Young Serif names things and counts things: titles, section heads, step numbers, figures. Sentences, buttons and labels are always Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Plate Rule",
+        "body": "The double rim appears on the top bar and on one lead card per view. A second rimmed card on the same screen makes neither of them the plate.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one filled tomato control per view, on the thing to do next.",
+      "Do show the flame indicator on every step that goes on the heat, with the level in words beside it.",
+      "Do give every cooking-mode step its \"Pronto quando\" sign when the recipe has one.",
+      "Do keep controls at 44px or more, and 60px in cooking mode.",
+      "Do set anything read at the stove at 18px or more.",
+      "Do separate rows with 1px rules inside one bordered list.",
+      "Do keep help for when something goes wrong reachable from cooking mode.",
+      "Do change both dark blocks together when a token changes (`prefers-color-scheme` and `[data-theme=\"dark\"]`)."
+    ],
+    "donts": [
+      "Don't use night blue with marigold or flyer yellow with royal blue; those are Estudos and Minhas Finanças.",
+      "Don't put the double rim on more than one card in a view.",
+      "Don't use orange for anything but lit flames.",
+      "Don't add drop shadows to cards, lists or panels; only the toast and the selected tab lift.",
+      "Don't set sentences, buttons or labels in Young Serif.",
+      "Don't use a sharp corner; pressable things are pills or circles.",
+      "Don't put a label above a heading; use the meta line under it.",
+      "Don't use the enamel-rule colour for a line that carries meaning; use the stroke colour.",
+      "Don't make a whole timer pill a button."
+    ]
+  }
+}

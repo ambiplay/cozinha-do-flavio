@@ -1,0 +1,1765 @@
+<title>Cozinha do Flavio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Young+Serif&display=swap">
+<style>
+/* Mundo: louça de ágata. Esmalte claro salpicado, filete duplo verde-garrafa, vermelho-tomate para agir.
+   Layout: uma coluna de leitura (860px) sob uma barra fina; no celular a navegação desce para o rodapé. */
+:root{
+  --bg:#eef2ec; --surface:#fbfdf9; --chip:#dfe7de; --line:#c3cfc4;
+  --ink:#14241c; --muted:#4c5f54;
+  --verde:#1d5a42; --verde-ink:#f4f8f2;
+  --tomate:#c2321f; --tomate-ink:#ffffff; --tomate-t:#a82816;
+  --good:#1d5a42; --bad:#a82816; --warn:#7a5200;
+  --fogo-on:#d4501c; --fogo-off:#6f8677; --traco:#6f8677; --salpico:rgba(20,36,28,.09);
+  --f-disp:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-ui:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1f19; --surface:#172b23; --chip:#213a30; --line:#35513f;
+  --ink:#edf2ea; --muted:#a6b8ab;
+  --verde:#86cfa9; --verde-ink:#0f1f19;
+  --tomate:#ff7d66; --tomate-ink:#2b0903; --tomate-t:#ff8f7b;
+  --good:#86cfa9; --bad:#ff8f7b; --warn:#f0c060;
+  --fogo-on:#ff9a4d; --fogo-off:#6a8574; --traco:#6a8574; --salpico:rgba(237,242,234,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1f19; --surface:#172b23; --chip:#213a30; --line:#35513f;
+  --ink:#edf2ea; --muted:#a6b8ab;
+  --verde:#86cfa9; --verde-ink:#0f1f19;
+  --tomate:#ff7d66; --tomate-ink:#2b0903; --tomate-t:#ff8f7b;
+  --good:#86cfa9; --bad:#ff8f7b; --warn:#f0c060;
+  --fogo-on:#ff9a4d; --fogo-off:#6a8574; --traco:#6a8574; --salpico:rgba(237,242,234,.06); color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background-color:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(var(--salpico) 1px,transparent 1.5px),radial-gradient(var(--salpico) 1px,transparent 1.7px);
+  background-size:37px 41px,53px 47px;background-position:0 0,19px 23px}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+/* O atributo hidden sempre vence: botões e rodapés têm display próprio, que apagaria a regra do navegador. */
+[hidden]{display:none!important}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tomate);outline-offset:2px;border-radius:6px}
+
+/* barra do topo */
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:2px solid var(--verde);box-shadow:0 5px 0 -3px var(--surface),0 6px 0 -3px var(--verde)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.topo-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.marca{font-family:var(--f-disp);font-size:21px;line-height:1.1;color:var(--verde);margin-right:auto;white-space:nowrap}
+.marca b{font-weight:400;color:var(--tomate-t)}
+.nav{display:flex;gap:4px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;min-height:28px}
+.nav button svg{width:18px;height:18px;flex:none}
+.nav button:hover{background:var(--chip)}
+.nav button[aria-current="page"]{background:var(--verde);color:var(--verde-ink)}
+.nav button:focus-visible{outline:3px solid var(--tomate);outline-offset:2px}
+.iconbtn{border:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--chip);color:var(--ink);display:inline-grid;place-items:center;font-size:18px;flex:none}
+.iconbtn svg{width:20px;height:20px}
+
+.pagina{max-width:892px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.aviso{background:var(--chip);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--muted);margin-bottom:16px}
+.view{display:flex;flex-direction:column;gap:24px;min-width:0}
+
+@media (max-width:760px){
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:2px solid var(--verde);justify-content:space-around;gap:0;
+    padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .nav button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;min-height:48px;justify-content:center;border-radius:12px}
+  .nav button svg{width:22px;height:22px}
+  .pagina{padding-bottom:104px}
+  .toasts{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* tipografia */
+.h-pag{font-family:var(--f-disp);font-weight:400;font-size:clamp(28px,5vw,38px);line-height:1.1}
+.h-sec{font-family:var(--f-disp);font-weight:400;font-size:21px;line-height:1.2;color:var(--verde)}
+.sobre{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.muted,.nota{color:var(--muted)}
+.nota{font-size:14px}
+.prosa{max-width:62ch}
+.prosa p+p{margin-top:8px}
+
+/* botões */
+.btn{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+.btn.acao{background:var(--tomate);color:var(--tomate-ink)}
+.btn.soft{background:var(--chip);color:var(--ink)}
+.btn.contorno{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--traco)}
+.btn.sm{padding:6px 14px;font-size:14px}
+.btn.grande{min-height:60px;font-size:18px;flex:1}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:active:not(:disabled),.iconbtn:active{transform:scale(.97)}
+.linkbtn{all:unset;cursor:pointer;padding-block:12px;text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--verde)}
+.linkbtn:focus-visible{outline:3px solid var(--tomate);outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* superfícies */
+.aro{background:var(--surface);border:2px solid var(--verde);border-radius:22px;box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4.5px var(--verde);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.aro .h-pag{font-size:clamp(26px,4.6vw,34px)}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec-topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.numeros{display:flex;flex-wrap:wrap;gap:8px 28px}
+.numeros div{display:flex;flex-direction:column}
+.numeros b{font-variant-numeric:lining-nums tabular-nums;font-family:var(--f-disp);font-weight:400;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.numeros span{font-size:14px;color:var(--muted)}
+
+/* linhas de lista */
+.lista{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.linha{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;border-bottom:1px solid var(--line);width:100%}
+.linha:last-child{border-bottom:0}
+.linha:hover{background:var(--chip)}
+.linha:focus-visible{outline:3px solid var(--tomate);outline-offset:-3px}
+.linha .cresce{flex:1;min-width:0}
+.linha .t{font-weight:600;overflow-wrap:anywhere}
+.linha .m{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+div.linha{cursor:default}
+div.linha:hover{background:transparent}
+.marca-est{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;font-weight:800;border:2px solid var(--traco);color:transparent}
+.marca-est.feita{background:var(--verde);border-color:var(--verde);color:var(--verde-ink)}
+.marca-est.pulada{border-color:var(--verde);color:var(--verde)}
+.marca-est.repetir{border-color:var(--warn);color:var(--warn)}
+.marca-est.prox{border-color:var(--tomate);box-shadow:inset 0 0 0 5px var(--surface),inset 0 0 0 20px var(--tomate)}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.tag.good{color:var(--good)} .tag.warn{color:var(--warn)} .tag.bad{color:var(--bad)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.vazio{color:var(--muted);padding:16px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+.barra{height:12px;background:var(--chip);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--verde);border-radius:99px}
+
+/* fogo */
+.fogo{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;white-space:nowrap}
+.fogo i{display:block;width:14px;height:18px}
+.fogo svg{width:100%;height:100%;fill:var(--fogo-off)}
+.fogo i.on svg{fill:var(--fogo-on)}
+.fogo b{font-size:13px;font-weight:700;margin-left:4px;letter-spacing:.02em}
+.fogo.g i{width:24px;height:30px}
+.fogo.g b{font-size:18px;margin-left:8px}
+
+/* aula e receita */
+.cab{display:flex;flex-direction:column;gap:8px}
+.voltar{align-self:flex-start;margin-top:-12px}
+.meta{color:var(--muted);font-size:15px}
+.nota.erro{color:var(--bad);font-weight:700}
+#dlg-tit:focus{outline:none}
+.observar li,.erros li,.ing li,.uts li{padding:8px 0;border-bottom:1px solid var(--line)}
+.observar li:last-child,.erros li:last-child,.ing li:last-child,.uts li:last-child{border-bottom:0}
+.observar li{padding-left:28px;position:relative}
+.observar li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;border:2px solid var(--verde)}
+.erros b{display:block}
+.rec-meta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.porc{display:inline-flex;align-items:center;gap:8px}
+.porc b{min-width:86px;text-align:center;font-variant-numeric:tabular-nums}
+.duas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media (max-width:640px){.duas{grid-template-columns:minmax(0,1fr)}}
+.ing .obs{color:var(--muted);font-size:14px}
+.passos{counter-reset:p;display:flex;flex-direction:column}
+.passos li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.passos li:last-child{border-bottom:0}
+.passos li::before{content:counter(p);font-family:var(--f-disp);font-size:21px;line-height:1.2;color:var(--verde)}
+.passos .extra{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--muted)}
+.passos .extra .sinal{flex-basis:100%;color:var(--ink);font-size:16px}
+.passos .extra .sinal b{color:var(--verde)}
+.hist{border-left:4px solid var(--verde);padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.hist.repetir{border-color:var(--warn)}
+.diag{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
+
+/* abas */
+.abas{display:flex;gap:4px;background:var(--chip);border-radius:999px;padding:4px;max-width:100%;overflow-x:auto;align-self:flex-start}
+.abas button{border:0;background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.abas button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.14),inset 0 0 0 1.5px var(--traco)}
+.abas .n{margin-left:6px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+/* No celular as quatro abas dividem a largura e o número desce para baixo do nome. */
+@media (max-width:520px){
+  .abas{align-self:stretch;overflow:visible;border-radius:22px}
+  .abas button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;min-height:52px;border-radius:18px;line-height:1.15;font-size:14px}
+  .abas .n{margin:0;font-size:12px}
+}
+
+/* formulários */
+.inp{border:1.5px solid var(--traco);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%;color:var(--ink)}
+textarea.inp{min-height:88px;resize:vertical}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.frow>.inp{flex:1 1 180px;min-width:0}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.notas{display:flex;flex-direction:column;gap:8px}
+.notas label{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px;border:2px solid var(--traco);border-radius:14px;cursor:pointer;font-weight:700}
+.notas label:has(input:checked){border-color:var(--verde);background:var(--chip)}
+.notas input{width:20px;height:20px;accent-color:var(--verde);flex:none}
+.notas small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.compra{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 16px;min-height:52px;border-bottom:1px solid var(--line)}
+.compra:last-child{border-bottom:0}
+.compra label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;overflow-wrap:anywhere}
+.compra input{width:22px;height:22px;accent-color:var(--verde);flex:none}
+.compra.feito label span{text-decoration:line-through;color:var(--muted)}
+.xbtn{border:0;background:transparent;cursor:pointer;width:44px;height:44px;border-radius:50%;color:var(--muted);font-size:20px;flex:none}
+.xbtn:hover{background:var(--chip)}
+table.med{border-collapse:collapse;width:100%}
+table.med td,table.med th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.med th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rolagem{overflow-x:auto}
+
+/* diálogo */
+dialog{border:2px solid var(--verde);border-radius:20px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden}
+dialog::backdrop{background:rgba(8,16,12,.55)}
+/* Cabeçalho e rodapé ficam parados; só o meio rola, então fechar está sempre à mão. */
+.dlg{display:flex;flex-direction:column;gap:16px;padding:16px 20px 20px;max-height:calc(100dvh - 36px)}
+.dlg-cab{display:flex;align-items:flex-start;gap:12px;flex:none}
+.dlg h2{font-family:var(--f-disp);font-weight:400;font-size:22px;line-height:1.2;flex:1;padding-top:9px}
+.dlg-corpo{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto;flex:0 1 auto;overscroll-behavior:contain}
+.dlg-pe{flex:none}
+.iconbtn:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.sintomas details{border-bottom:1px solid var(--line)}
+.sintomas details:last-child{border-bottom:0}
+.sintomas summary{min-height:48px;display:flex;align-items:center;gap:12px;padding:10px 0;font-weight:700;cursor:pointer;list-style:none}
+.sintomas summary::-webkit-details-marker{display:none}
+.sintomas summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;font-weight:400;color:var(--verde);flex:none}
+.sintomas details[open] summary::after{content:"−"}
+.sintomas summary:focus-visible{outline:3px solid var(--verde);outline-offset:2px;border-radius:8px}
+.sintomas p{padding:0 0 14px}
+.dlg-pe{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:44vh;overflow-y:auto}
+.bolha{padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%}
+.bolha.u{align-self:flex-end;background:var(--verde);color:var(--verde-ink)}
+.bolha.c{align-self:flex-start;background:var(--chip)}
+
+/* avisos rápidos */
+.toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.toast{pointer-events:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;max-width:520px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast button{all:unset;cursor:pointer;text-decoration:underline;font-weight:800;white-space:nowrap;min-height:44px;padding:0 4px;display:inline-flex;align-items:center}
+.toast button:focus-visible{outline:3px solid var(--bg);outline-offset:2px;border-radius:6px}
+
+/* modo cozinhar */
+body.cozinhando .topo,body.cozinhando .aviso{display:none}
+body.cozinhando .pagina{max-width:760px;padding-block:0;min-height:100%;display:flex;flex-direction:column}
+body.cozinhando .view{flex:1;gap:0}
+.cz-topo{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--verde)}
+.cz-tit{flex:1;min-width:0;display:flex;flex-direction:column}
+.cz-tit b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cz-tit span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cz-timers{display:flex;flex-direction:column;gap:8px;padding:8px 0}
+.cz-timers:empty{display:none}
+.relogio{border:2px solid var(--verde);background:var(--surface);border-radius:999px;padding:2px 2px 2px 18px;min-height:52px;display:flex;align-items:center;gap:10px;min-width:0}
+.relogio .nome{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.relogio .nome b{font-weight:700}
+.relogio .nome span{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.relogio .tempo{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700}
+.relogio-x{border:0;background:transparent;color:inherit;cursor:pointer;width:46px;height:46px;border-radius:50%;font-size:22px;flex:none}
+.relogio-x:hover{background:var(--chip)}
+.relogio-ir{border:0;background:var(--tomate-ink);color:var(--tomate);font-weight:700;font-size:14px;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;flex:none}
+.relogio.fim{background:var(--tomate);border-color:var(--tomate);color:var(--tomate-ink);border-radius:20px;padding-block:8px}
+.relogio.fim .nome span{color:inherit;white-space:normal;font-size:18px;line-height:1.3;margin-top:2px}
+/* O sinal de pronto é o que ele lê de longe: maior que o título do aviso. */
+.relogio.fim .nome b{font-size:15px}
+.relogio.fim .relogio-x:hover{background:rgba(0,0,0,.14)}
+.relogio-x:focus-visible,.relogio-ir:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.relogio.fim .relogio-x:focus-visible,.relogio.fim .relogio-ir:focus-visible{outline-color:var(--tomate-ink)}
+.relogio.fim{flex-wrap:wrap;row-gap:6px}
+.relogio-mais{flex-basis:100%;display:flex;align-items:center;gap:8px;padding:0 12px 4px 0}
+.relogio-mais span{font-size:15px;font-weight:600;margin-right:auto}
+.relogio.fim.curto{border-radius:999px;padding-block:2px;min-height:48px;background:var(--surface);color:var(--tomate);gap:12px}
+.relogio.fim.curto .nome b{font-size:16px}
+.relogio.fim.curto .relogio-ir{background:var(--tomate);color:var(--tomate-ink)}
+.relogio.fim.curto .relogio-x:hover{background:var(--chip)}
+.relogio.fim.curto .relogio-x:focus-visible,.relogio.fim.curto .relogio-ir:focus-visible{outline-color:var(--ink)}
+.relogio.fim.curto .relogio-ir,.relogio.fim.curto .relogio-x{min-height:44px;height:44px}
+.cz-pronto.agora{border-color:var(--tomate);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4.5px var(--tomate)}
+.ajuda-sec{display:flex;flex-direction:column;gap:4px}
+.ajuda-sec h3{font-family:var(--f-disp);font-weight:400;font-size:21px;line-height:1.2;color:var(--verde)}
+.ajuda-sec li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ajuda-sec li:last-child{border-bottom:0}
+.cz-corpo{flex:1;display:flex;flex-direction:column;gap:20px;padding:24px 0;min-width:0}
+.cz-passo{font-size:clamp(22px,4.6vw,32px);line-height:1.3;font-weight:500;overflow-wrap:anywhere}
+/* A caixa do sinal leva o aro duplo da louça: no fogão, é ela que manda. */
+.cz-pronto{background:var(--surface);border:2px solid var(--verde);border-radius:18px;padding:14px 18px;font-size:18px;box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4.5px var(--verde)}
+.tempo-inicio{font-size:18px}
+.tempo-inicio b{font-variant-numeric:tabular-nums}
+.tempo-inicio.fim{color:var(--tomate);font-weight:700}
+.ganhos{display:flex;flex-direction:column}
+.ganhos li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ganhos li:last-child{border-bottom:0}
+.ganhos span{font-size:14px;color:var(--muted)}
+.ganhos b{font-size:18px;font-weight:700}
+.cz-pronto .sobre{display:block;margin-bottom:2px}
+.cz-pe{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.cz-ferr,.cz-nav{display:flex;gap:12px}
+.cz-ferr .btn{flex:1}
+@media (max-width:760px){.dlg-pe .btn{flex:1 1 auto}}
+.cz-lista li{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line)}
+.cz-lista label{display:flex;align-items:center;gap:12px;cursor:pointer;flex:1;min-height:48px;font-size:18px}
+.cz-lista input{width:24px;height:24px;accent-color:var(--verde);flex:none}
+.cz-lista label:has(input:checked) span{color:var(--muted);text-decoration:line-through}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn,.iconbtn{transition:transform .12s}
+  .barra i{transition:width .4s}
+  .relogio.fim:not(.curto){animation:pulsa 1.2s ease-out infinite}
+  @keyframes pulsa{0%{box-shadow:0 0 0 0 var(--tomate)}100%{box-shadow:0 0 0 9px transparent}}
+}
+</style>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="marca">Cozinha <b>do Flavio</b></div>
+    <nav class="nav" id="nav" aria-label="Seções"></nav>
+    <button class="iconbtn" id="btn-tema" data-ac="tema" aria-label="Trocar entre tema claro e escuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+    </button>
+  </div>
+</header>
+<div class="pagina">
+  <div class="aviso" id="aviso" hidden></div>
+  <div class="view" id="view"></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlg-tit"><div class="dlg"><div class="dlg-cab"><h2 id="dlg-tit" tabindex="-1" autofocus></h2><button class="iconbtn" id="dlg-x" type="button" aria-label="Fechar">✕</button></div><div class="dlg-corpo" id="dlg-corpo"></div><div class="dlg-pe"><button class="btn soft" id="dlg-nao" type="button">Cancelar</button><button class="btn acao" id="dlg-ok" type="button">Salvar</button></div></div></dialog>
+
+<script>
+(function(){
+"use strict";
+
+/*CONTEUDO-INI*/
+// Conteúdo do curso. Tudo aqui é fixo; o progresso do Flavio fica na conta dele.
+// I(quantidade para 3 pessoas | null, unidade, item, observação)   P(texto, fogo 1-3 | null, timer em segundos | null, sinal de pronto)
+const I=(q,u,item,obs)=>obs?{q,u,item,obs}:{q,u,item};
+const P=(txt,fogo=null,timer=null,pronto)=>pronto?{txt,fogo,timer,pronto}:{txt,fogo,timer};
+// Quantidade escalada, em frações de cozinha: escalar(1,1,3) = "⅓".
+function escalar(q,porcoes,base){
+  if(q==null)return"";
+  const v=q*porcoes/base;let n=Math.floor(v+1e-9);const f=v-n;
+  const F=[[0,""],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"],[1,""]];
+  let m=F[0];for(const x of F)if(Math.abs(x[0]-f)<Math.abs(m[0]-f))m=x;
+  if(m[0]===1)n++;
+  if(!n&&!m[1])return"¼";
+  return(n||"")+m[1];
+}
+
+const TECNICAS={
+  organizar:{nome:"Separar tudo antes",def:"Ler a receita inteira e deixar ingredientes e utensílios na bancada antes de acender o fogo. Os cozinheiros chamam de mise en place."},
+  fogo:{nome:"Controlar o fogo",def:"Escolher entre fogo baixo, médio e alto, e ajustar pelo som e pelo cheiro, não pelo relógio."},
+  medir:{nome:"Medir",def:"Usar xícara e colheres rasas, niveladas, para repetir o mesmo resultado."},
+  provar:{nome:"Provar e ajustar",def:"Provar antes de servir e corrigir aos poucos: sal, doce, ácido."},
+  ferver:{nome:"Cozinhar em água fervente",def:"Levar a água a bolhas grandes e contar o tempo a partir daí."},
+  brando:{nome:"Cozinhar em fogo baixo",def:"Calor suave para o que talha ou resseca fácil, como ovo e creme."},
+  fritar:{nome:"Fritar em pouca gordura",def:"Uma camada fina de óleo quente, o suficiente para a comida chiar ao entrar."},
+  virar:{nome:"Virar e dobrar na frigideira",def:"Soltar as bordas com a espátula e virar ou dobrar de uma vez, sem hesitar."},
+  faca:{nome:"Segurar a faca",def:"Pegar a lâmina perto do cabo e guiar o corte com a outra mão em garra, dedos dobrados para dentro."},
+  picar:{nome:"Picar miúdo",def:"Cortar em cubos pequenos e iguais, para tudo cozinhar ou temperar por igual."},
+  "temperar-cru":{nome:"Temperar salada",def:"Uma parte de ácido (limão ou vinagre) para três de azeite, mais sal. Só na hora de servir."},
+  refogar:{nome:"Refogar",def:"Cozinhar cebola e alho em gordura, em fogo médio, até ficarem macios e cheirosos. É a base de quase tudo."},
+  absorcao:{nome:"Cozinhar por absorção",def:"O grão cozinha na medida exata de água, com tampa e sem mexer, até a água sumir."},
+  pressao:{nome:"Usar a panela de pressão",def:"Cozinhar mais rápido sob pressão: encher no máximo dois terços, baixar o fogo quando chiar e esperar o pino descer sozinho."},
+  "temperar-feijao":{nome:"Engrossar e temperar no final",def:"Amassar parte dos grãos para dar corpo ao caldo e acertar o sal só no fim, quando o caldo já reduziu."},
+  planejar:{nome:"Planejar a ordem",def:"Começar pelo que demora mais e terminar pelo que esfria mais rápido, para tudo ficar pronto junto."},
+  "al-dente":{nome:"Cozinhar massa al dente",def:"Muita água salgada, fervendo forte, e tirar a massa quando ainda oferece uma leve resistência no dente."},
+  emulsionar:{nome:"Ligar o molho com a água da massa",def:"A água do cozimento, cheia de amido, junta gordura e massa num molho brilhante que gruda."},
+  reduzir:{nome:"Reduzir um molho",def:"Ferver devagar sem tampa para a água evaporar e o sabor concentrar."},
+  roux:{nome:"Engrossar com farinha e manteiga",def:"Cozinhar farinha na manteiga e juntar o leite aos poucos. É a base do molho branco."},
+  selar:{nome:"Selar",def:"Dourar a superfície da carne em frigideira muito quente, sem mexer, para criar crosta e sabor."},
+  grelhar:{nome:"Grelhar na frigideira",def:"Cozinhar em fogo médio, um lado de cada vez, até o centro ficar no ponto seguro."},
+  dourar:{nome:"Dourar carne moída",def:"Espalhar a carne na panela quente e esperar a água secar para ela fritar, em vez de cozinhar no próprio caldo."},
+  assar:{nome:"Assar legumes",def:"Forno ou airfryer bem quente, pedaços iguais, em uma camada só, até as bordas dourarem."},
+  amassar:{nome:"Fazer purê",def:"Cozinhar até desmanchar, escorrer bem e amassar ainda quente com gordura e líquido quente."},
+  vapor:{nome:"Cozinhar no vapor",def:"O legume cozinha acima da água fervente, com tampa, e mantém cor e textura."},
+  saltear:{nome:"Saltear",def:"Fogo alto, pouca gordura e pouco tempo, mexendo sempre."},
+  forno:{nome:"Assar carne no forno",def:"Pré-aquecer, usar a grade do meio e conferir o ponto pelo suco, não só pelo tempo."},
+  bolo:{nome:"Fazer massa de bolo",def:"Misturar a farinha só até sumir, pôr o fermento por último e não abrir o forno no começo."},
+  gratinar:{nome:"Gratinar",def:"Terminar o prato no forno alto até a cobertura dourar e borbulhar nas bordas."},
+  ensopar:{nome:"Ensopar",def:"Cozinhar devagar em líquido, com tampa, até amaciar e o caldo ganhar corpo."},
+  engrossar:{nome:"Finalizar com creme",def:"Juntar creme de leite no fim, com o fogo no mínimo, sem deixar ferver para não talhar."},
+  corrigir:{nome:"Corrigir um prato",def:"Descobrir o que falta provando: sal apaga o sem graça, ácido levanta o pesado, gordura arredonda o seco."}
+};
+
+const MODULOS=[
+  {id:"m0",titulo:"Antes de acender o fogo",resumo:"Ler a receita, arrumar a bancada, conhecer os três fogos e as medidas. Três pratos simples para treinar.",aulas:[]},
+  {id:"m1",titulo:"Ovos",resumo:"O ovo mostra na hora se o fogo está certo. Quatro pontos, quatro jeitos de controlar o calor.",aulas:[]},
+  {id:"m2",titulo:"Faca",resumo:"Segurar a faca com segurança e cortar cebola, alho e tomate do tamanho que a receita pede.",aulas:[]},
+  {id:"m3",titulo:"Refogado e arroz",resumo:"Cebola e alho na gordura: a base da cozinha brasileira. E o arroz soltinho de todo dia.",aulas:[]},
+  {id:"m4",titulo:"Feijão",resumo:"Panela de pressão sem medo, caldo grosso e o primeiro prato feito completo.",aulas:[]},
+  {id:"m5",titulo:"Massas e molhos",resumo:"Massa no ponto e três molhos que ensinam três técnicas diferentes.",aulas:[]},
+  {id:"m6",titulo:"Carnes na frigideira",resumo:"Selar, não mexer, deixar descansar. E o ponto seguro do frango.",aulas:[]},
+  {id:"m7",titulo:"Legumes",resumo:"Assar, amassar, cozinhar no vapor e saltear: o mesmo legume fica outro em cada técnica.",aulas:[]},
+  {id:"m8",titulo:"Forno",resumo:"Pré-aquecer, escolher a altura da grade e saber testar o ponto sem abrir a porta toda hora.",aulas:[]},
+  {id:"m9",titulo:"Panela funda",resumo:"Sopas e ensopados: cozinhar devagar, engrossar o caldo e finalizar com creme.",aulas:[]},
+  {id:"m10",titulo:"Cozinhar sem receita",resumo:"Provar, corrigir e organizar um almoço completo sozinho. A prova final do curso.",aulas:[]}
+];
+const AULAS={};
+function A(modulo,id,titulo,d){
+  MODULOS.find(m=>m.id===modulo).aulas.push(id);
+  AULAS[id]={id,modulo,titulo,ideia:d.ideia,observar:d.observar,ensina:d.ensina,erros:d.erros.map(([problema,conserto])=>({problema,conserto})),
+    receita:{id,titulo:d.prato||titulo,porcoes:3,minutos:d.min,ingredientes:d.ing,utensilios:d.ut,passos:d.passos,exige:[]}};
+}
+const LIVRO=[];
+function R(id,titulo,d){LIVRO.push({id,titulo,porcoes:3,minutos:d.min,ingredientes:d.ing,utensilios:d.ut,passos:d.passos,exige:d.exige})}
+
+// ===== Módulo 0: antes de acender o fogo =====
+A("m0","pao-na-chapa","Ler, separar e só depois acender",{prato:"Pão na chapa",min:10,ensina:["organizar"],
+  ideia:"Quem cozinha bem não corre: lê a receita inteira antes, separa tudo o que vai usar e só então acende o fogo. Com a bancada pronta, você olha para a panela em vez de procurar a espátula. O pão na chapa é rápido o bastante para mostrar isso: se a manteiga não estiver passada quando a frigideira esquentar, ele queima.",
+  observar:["A frigideira está quente quando uma gota d'água chia e some em dois segundos.","O pão dourado tem cor de caramelo claro e cheiro de manteiga tostada.","Cheiro de queimado aparece antes da cor: confie no nariz.","Cabo da frigideira sempre virado para dentro do fogão, nunca para fora."],
+  ing:[I(3,"","pães franceses"),I(2,"c. sopa","manteiga","em temperatura ambiente")],
+  ut:["Frigideira","Espátula","Faca de pão","Tábua"],
+  passos:[P("Leia todos os passos até o fim. Deixe o pão, a manteiga, a faca e a espátula na bancada, ao lado do fogão."),
+    P("Corte cada pão ao meio no comprimento e passe manteiga no lado do miolo."),
+    P("Aqueça a frigideira vazia.",2,60,"uma gota d'água chia e evapora em dois segundos"),
+    P("Coloque os pães com a manteiga para baixo e aperte de leve com a espátula. Não saia de perto.",2,120,"o lado de baixo está dourado, cor de caramelo claro"),
+    P("Vire os pães só para aquecer o outro lado e desligue o fogo.",2,30)],
+  erros:[["Queimou antes de dourar por igual.","O fogo estava alto demais. Use fogo médio e levante um pão para espiar depois de um minuto."],
+    ["Ficou pálido e mole.","A frigideira estava fria. Espere o teste da gota d'água antes de pôr o pão."],
+    ["Faltou alguma coisa no meio do preparo.","É para isso que serve separar tudo antes. Na próxima, confira a lista com os olhos na bancada."]]});
+A("m0","pipoca","Os três fogos",{prato:"Pipoca de panela",min:10,ensina:["fogo"],
+  ideia:"O botão do fogão tem três posições que importam: baixo, médio e alto. O fogo certo não se descobre pelo relógio, e sim pelo som e pelo cheiro. A pipoca ensina isso melhor que qualquer prato, porque ela avisa: você ouve quando começa, quando acelera e quando é hora de desligar.",
+  observar:["Fogo alto: a chama aparece, mas não passa da borda da panela.","Os três grãos de teste estouram quando o óleo chegou na temperatura.","Estouros rápidos e seguidos: está no auge. Continue sacudindo.","Dois a três segundos entre um estouro e outro: desligue na hora."],
+  ing:[I(.5,"xíc","milho de pipoca"),I(2,"c. sopa","óleo"),I(null,"","sal")],
+  ut:["Panela média com tampa","Tigela grande","Pano de prato para segurar a tampa"],
+  passos:[P("Ponha o óleo e só três grãos de milho na panela. Tampe.",2,null,"os três grãos estouraram"),
+    P("Junte o resto do milho, tampe de novo e segure a tampa com o pano."),
+    P("Sacuda a panela para frente e para trás a cada dez segundos, sem tirar do fogo.",2,null,"os estouros ficaram espaçados, dois a três segundos entre um e outro"),
+    P("Desligue o fogo e passe a pipoca para a tigela na hora, senão o fundo queima com o calor da panela."),
+    P("Salgue aos poucos, mexendo a tigela, e prove.")],
+  erros:[["Queimou no fundo.","Você esperou o último grão. Desligue quando os estouros espaçarem; sobrar uns grãos é normal."],
+    ["Sobrou muito milho sem estourar.","O fogo estava baixo ou a panela cheia demais. Use fogo médio e no máximo uma camada de grãos no fundo."],
+    ["A pipoca ficou murcha.","O vapor ficou preso. Deixe uma frestinha na tampa e tire da panela assim que terminar."]]});
+A("m0","limonada","Medir e provar",{prato:"Limonada",min:10,ensina:["medir","provar"],
+  ideia:"Receita é medida: uma xícara é 240 ml e a colher é sempre rasa, nivelada com o dedo ou a faca. Mas nenhum limão é igual ao outro, então a medida leva você até perto e a língua faz o resto. Provar antes de servir e ajustar aos poucos é o hábito mais importante da cozinha.",
+  observar:["Colher rasa: cheia até a borda, sem montinho.","Ponha menos açúcar do que acha que precisa: dá para pôr mais, não dá para tirar.","Ao provar, pergunte uma coisa de cada vez: está azedo? está doce? está aguado?","Ajuste, mexa bem e prove de novo antes de ajustar outra vez."],
+  ing:[I(3,"","limões"),I(750,"ml","água gelada"),I(4,"c. sopa","açúcar"),I(null,"","gelo")],
+  ut:["Jarra","Xícara de medida","Colher de sopa","Espremedor","Faca e tábua"],
+  passos:[P("Role cada limão na bancada, apertando com a palma da mão, para soltar o suco. Corte ao meio e esprema na jarra."),
+    P("Meça a água com a xícara e despeje na jarra."),
+    P("Junte só três das colheres de açúcar, rasas, e mexa até não ver mais grãos no fundo."),
+    P("Prove uma colherada. Azedo demais: junte a última colher de açúcar. Doce demais: esprema mais meio limão. Forte demais: um pouco de água."),
+    P("Mexa, prove de novo e só então ponha o gelo e sirva.",null,null,"você tomaria um copo inteiro sem fazer careta")],
+  erros:[["Ficou doce demais.","Junte suco de limão e um pouco de água, aos poucos. Da próxima vez comece com menos açúcar."],
+    ["Ficou amarga.","Você espremeu até a casca ou deixou a limonada parada muito tempo. Esprema sem torcer até o fim e sirva logo."],
+    ["O açúcar ficou no fundo.","Faltou mexer antes do gelo. Açúcar dissolve mal em líquido muito gelado."]]});
+
+// ===== Módulo 1: ovos =====
+A("m1","ovo-cozido","Ovo cozido nos três pontos",{min:20,ensina:["ferver"],
+  ideia:"Cozinhar em água fervente é a técnica mais previsível que existe: a água não passa de 100 graus, então o que decide o ponto é só o tempo. Com o ovo você vê isso com clareza: seis minutos dão gema mole, oito dão gema cremosa e dez dão gema firme. O tempo conta a partir do momento em que o ovo entra na água já fervendo.",
+  observar:["Água fervendo de verdade tem bolhas grandes que sobem sem parar, não só bolhinhas no fundo.","Baixe os ovos com uma colher, um a um, para não rachar.","O banho de água fria para o cozimento na hora e faz a casca soltar.","Gema com borda esverdeada passou do ponto: da próxima, menos tempo."],
+  ing:[I(6,"","ovos"),I(null,"","água para cobrir os ovos")],
+  ut:["Panela pequena","Colher","Tigela com água fria e gelo"],
+  passos:[P("Encha a panela com água suficiente para cobrir os ovos por dois dedos e leve para ferver, sem os ovos.",3,null,"bolhas grandes sobem sem parar"),
+    P("Baixe o fogo para médio e coloque os ovos na água com a colher, um de cada vez.",2),
+    P("Marque o tempo do ponto que você quer: 6 minutos para gema mole, 8 para cremosa, 10 para firme. O timer está em 8.",2,480),
+    P("Passe os ovos para a tigela de água fria e deixe dois minutos.",null,120),
+    P("Bata o ovo de leve na bancada, role para trincar a casca toda e descasque debaixo da água.")],
+  erros:[["A casca rachou e a clara vazou.","O ovo bateu no fundo ou estava gelado demais. Baixe com a colher e tire da geladeira dez minutos antes."],
+    ["A casca grudou e levou pedaços da clara.","Faltou o banho frio, ou o ovo é muito fresco. Dois minutos na água gelada resolvem quase sempre."],
+    ["A gema ficou com borda verde e cheiro forte.","Cozinhou demais. Use o timer e o banho frio para parar o cozimento."]]});
+A("m1","ovo-mexido","Ovo mexido cremoso",{min:10,ensina:["brando"],
+  ideia:"Ovo endurece rápido: em fogo alto ele vai de cru a borrachudo em segundos. Em fogo baixo, mexendo devagar, ele vira um creme macio. Esta aula é sobre paciência com calor suave, e sobre tirar a comida do fogo antes de parecer pronta, porque a frigideira quente continua cozinhando.",
+  observar:["A manteiga derrete sem chiar e sem escurecer: esse é o fogo certo.","O ovo forma coalhos grandes e macios quando você puxa a espátula devagar.","Tire do fogo ainda brilhante e um pouco úmido. Ele termina no prato.","Se o ovo secou na frigideira, vai chegar seco na mesa."],
+  ing:[I(6,"","ovos"),I(1,"c. sopa","manteiga"),I(.5,"c. chá","sal")],
+  ut:["Frigideira antiaderente","Espátula de silicone","Tigela","Garfo"],
+  passos:[P("Quebre os ovos na tigela, junte o sal e bata com o garfo só até a gema e a clara se misturarem."),
+    P("Derreta a manteiga na frigideira.",1,null,"a manteiga derreteu sem chiar e sem mudar de cor"),
+    P("Despeje os ovos e espere dez segundos sem mexer.",1),
+    P("Puxe a espátula devagar das bordas para o centro, sem parar, raspando o fundo.",1,180,"coalhos grandes e macios, ainda brilhantes e um pouco úmidos"),
+    P("Desligue o fogo e passe para o prato na hora.")],
+  erros:[["Ficou seco e em pedaços pequenos.","Fogo alto ou tempo demais. Use fogo baixo e tire quando ainda parecer um pouco cru."],
+    ["Soltou água no prato.","O ovo passou do ponto e a proteína espremeu a água. Menos tempo no fogo."],
+    ["Grudou na frigideira.","Faltou manteiga ou a frigideira não é antiaderente. Raspe o fundo o tempo todo."]]});
+A("m1","ovo-frito","Ovo frito de gema mole",{min:10,ensina:["fritar"],
+  ideia:"Fritar em pouca gordura pede fogo médio e óleo quente antes de a comida entrar: é o chiado na entrada que impede de grudar. No ovo frito o desafio é cozinhar a clara inteira sem endurecer a gema, e a tampa resolve isso: o vapor preso cozinha a parte de cima.",
+  observar:["O óleo está pronto quando corre solto pela frigideira, como água.","O ovo deve chiar baixo ao entrar. Se estalar e espirrar, o fogo está alto.","Clara toda branca e firme, sem parte transparente perto da gema.","A gema treme quando você balança a frigideira: está mole."],
+  ing:[I(3,"","ovos"),I(1,"c. sopa","óleo"),I(null,"","sal")],
+  ut:["Frigideira antiaderente com tampa","Espátula","Xícara"],
+  passos:[P("Quebre um ovo na xícara. Assim você tira qualquer casca e não fura a gema na frigideira."),
+    P("Aqueça o óleo na frigideira.",2,60,"o óleo corre solto quando você inclina a frigideira"),
+    P("Deslize o ovo da xícara para a frigideira, bem de perto. Repita com os outros, deixando espaço entre eles.",2),
+    P("Baixe o fogo, salgue e tampe.",1,120,"a clara está toda branca e a gema ainda treme"),
+    P("Solte as bordas com a espátula e sirva.")],
+  erros:[["A borda queimou e a clara de cima ficou crua.","Fogo alto e frigideira sem tampa. Fogo baixo depois que o ovo entra, e tampe."],
+    ["A gema estourou.","Quebre o ovo na xícara antes e deslize de perto, sem jogar de cima."],
+    ["O óleo espirrou.","A frigideira estava molhada ou o fogo alto. Seque bem a frigideira antes e use fogo médio."]]});
+A("m1","omelete","Omelete de queijo",{min:15,ensina:["virar"],
+  ideia:"A omelete junta o que você já sabe sobre ovo e acrescenta um gesto: soltar as bordas e dobrar de uma vez. Quem hesita no meio do movimento rasga a omelete. O segredo está antes: uma camada firme embaixo, ainda úmida em cima, e a espátula passando por baixo inteira.",
+  observar:["A borda da omelete fica opaca e solta da frigideira quando está firme.","O centro ainda brilha e treme um pouco na hora de dobrar: é o certo.","A omelete desliza inteira quando você balança a frigideira. Se não desliza, ainda está grudada.","O queijo derrete com o calor de dentro depois da dobra."],
+  ing:[I(6,"","ovos"),I(100,"g","queijo muçarela ralado"),I(1,"c. sopa","manteiga"),I(.5,"c. chá","sal"),I(2,"c. sopa","cebolinha picada","opcional")],
+  ut:["Frigideira antiaderente grande","Espátula larga","Tigela","Garfo"],
+  passos:[P("Bata os ovos com o sal na tigela, só até misturar."),
+    P("Derreta a manteiga e espalhe pela frigideira toda.",2,null,"a manteiga espuma de leve"),
+    P("Despeje os ovos. Nos primeiros trinta segundos, puxe as bordas para o centro e incline a frigideira para o ovo cru escorrer para o lugar vazio.",2,30),
+    P("Baixe o fogo e pare de mexer. Espalhe o queijo e a cebolinha em uma metade.",1,90,"a borda está opaca e o centro ainda brilha"),
+    P("Passe a espátula por baixo da metade sem queijo e dobre de uma vez sobre a outra."),
+    P("Espere o queijo derreter e deslize a omelete para o prato.",1,30)],
+  erros:[["Rasgou na hora de dobrar.","Estava grudada ou crua demais embaixo. Espere a borda soltar e passe a espátula por baixo inteira antes de dobrar."],
+    ["Ficou marrom e seca por fora.","Fogo alto. Depois de despejar os ovos, fogo baixo."],
+    ["O recheio vazou.","Recheio demais ou espalhado até a borda. Deixe um dedo livre em volta."]]});
+
+// ===== Módulo 2: faca =====
+A("m2","vinagrete","A faca e a mão em garra",{prato:"Vinagrete",min:20,ensina:["faca","picar"],
+  ideia:"Cortar com segurança depende de três coisas: tábua que não escorrega, faca segura perto da lâmina e a outra mão em garra, com as pontas dos dedos dobradas para dentro e os nós dos dedos guiando a faca. Faca afiada é mais segura que faca cega, porque não exige força. O vinagrete treina tudo isso: cebola, tomate e pimentão em cubos do mesmo tamanho.",
+  observar:["Um pano úmido debaixo da tábua: ela não pode andar.","Os nós dos dedos encostam na lateral da lâmina; as pontas ficam escondidas atrás.","A ponta da faca fica na tábua e o cabo sobe e desce, como uma gangorra.","Deixe a raiz da cebola inteira: ela segura as camadas enquanto você corta."],
+  ing:[I(3,"","tomates maduros e firmes"),I(1,"","cebola"),I(.5,"","pimentão verde"),I(3,"c. sopa","vinagre"),I(3,"c. sopa","azeite"),I(.5,"c. chá","sal"),I(2,"c. sopa","cheiro-verde picado")],
+  ut:["Faca de cozinha afiada","Tábua","Pano úmido","Tigela"],
+  passos:[P("Estenda o pano úmido na bancada e ponha a tábua em cima. Empurre: ela não deve se mexer."),
+    P("Corte a cebola ao meio passando pela raiz e descasque. Com a metade deitada, faça cortes paralelos em direção à raiz, sem chegar nela. Depois corte atravessado: saem cubos."),
+    P("Corte o tomate ao meio, tire as sementes com uma colher, corte em tiras e as tiras em cubos."),
+    P("Tire as sementes e a parte branca do pimentão e corte do mesmo tamanho."),
+    P("Misture tudo na tigela com o vinagre, o azeite, o sal e o cheiro-verde."),
+    P("Deixe descansar para os sabores se juntarem. Prove e ajuste o sal.",null,600,"o caldo no fundo está saboroso, nem ácido demais nem sem graça")],
+  erros:[["Os pedaços saíram de tamanhos muito diferentes.","Normal no começo. Vá devagar: velocidade vem depois de igualdade."],
+    ["A cebola desmontou.","Você cortou a raiz. Mantenha a raiz inteira até o último corte."],
+    ["Ficou ácido demais.","Junte mais um fio de azeite e uma pitada de sal. O azeite arredonda o vinagre."]]});
+A("m2","salada","Salada temperada na hora",{min:15,ensina:["temperar-cru"],
+  ideia:"Tempero de salada tem uma proporção que serve para sempre: uma parte de ácido, três de azeite e sal. O ácido pode ser limão ou vinagre. Duas regras fazem a diferença: folha seca, porque o molho escorrega em folha molhada, e temperar só na hora de servir, porque o sal murcha a folha em minutos.",
+  observar:["Folha bem seca: sacuda e enxugue com pano limpo ou papel.","O molho batido com garfo fica turvo e levemente grosso.","Prove o molho numa folha, não na colher.","Cada folha brilha, mas não sobra poça no fundo da tigela."],
+  ing:[I(1,"","pé de alface"),I(2,"","tomates"),I(1,"","pepino"),I(1,"","cenoura"),I(1,"c. sopa","suco de limão"),I(3,"c. sopa","azeite"),I(.5,"c. chá","sal")],
+  ut:["Tigela grande","Faca e tábua","Ralador","Pote pequeno ou xícara","Garfo"],
+  passos:[P("Solte as folhas de alface, lave uma a uma em água corrente e seque muito bem."),
+    P("Rasgue as folhas com as mãos em pedaços de uma garfada."),
+    P("Corte os tomates em gomos e o pepino em rodelas finas. Rale a cenoura."),
+    P("No pote, misture o limão e o sal até dissolver. Junte o azeite e bata com o garfo.",null,null,"o molho ficou turvo e um pouco grosso"),
+    P("Só na hora de servir, despeje o molho na tigela e misture com as mãos ou dois garfos, de baixo para cima."),
+    P("Prove uma folha e ajuste: falta vida, mais limão; está ácido, mais azeite.")],
+  erros:[["A salada murchou.","Foi temperada cedo demais. Deixe o molho separado até a hora de comer."],
+    ["O molho ficou no fundo e a folha sem gosto.","As folhas estavam molhadas. Seque melhor."],
+    ["Ficou salgada.","Junte mais folhas e um fio de azeite. Da próxima, dissolva o sal no limão antes, para medir melhor."]]});
+A("m2","guacamole","Picar miúdo e ajustar",{prato:"Guacamole",min:15,ensina:["picar","provar"],
+  ideia:"Picar miúdo é repetir o corte em cubos com passadas mais estreitas. Quanto menor o pedaço, mais ele se espalha pelo prato, e é por isso que a cebola do guacamole precisa ser bem pequena. Aqui você também treina o ajuste final: abacate pede sal e limão, e só provando você sabe quanto.",
+  observar:["Abacate maduro cede quando você aperta de leve perto do cabo.","Cebola picada miúda: pedaços menores que um grão de feijão.","Amasse com garfo deixando alguns pedaços: não é para virar creme.","Sem graça é falta de sal. Pesado e enjoativo é falta de limão."],
+  ing:[I(2,"","abacates avocado maduros","ou meio abacate grande"),I(1,"","tomate"),I(.5,"","cebola pequena"),I(1,"","limão"),I(2,"c. sopa","coentro picado","ou cheiro-verde"),I(.5,"c. chá","sal")],
+  ut:["Faca e tábua","Tigela","Garfo","Colher"],
+  passos:[P("Pique a cebola bem miúda, usando os cortes da aula do vinagrete com passadas mais estreitas."),
+    P("Tire as sementes do tomate e pique em cubos pequenos. Pique o coentro."),
+    P("Corte o abacate ao meio em volta do caroço, gire as metades para abrir e tire a polpa com a colher."),
+    P("Amasse o abacate na tigela com o garfo, com o suco de meio limão e o sal."),
+    P("Misture a cebola, o tomate e o coentro."),
+    P("Prove com uma colher e ajuste o sal e o limão, um de cada vez.",null,null,"o sabor está vivo, sem ficar azedo")],
+  erros:[["Escureceu rápido.","Abacate escurece no ar. O limão atrasa; sirva logo ou cubra com filme encostado na superfície."],
+    ["Ficou com gosto forte de cebola crua.","Pedaços grandes ou cebola demais. Pique menor, ou lave a cebola picada em água fria e escorra."],
+    ["O abacate estava duro.","Não estava maduro. Deixe dois ou três dias fora da geladeira, embrulhado em jornal."]]});
+
+// ===== Módulo 3: refogado e arroz =====
+A("m3","arroz-branco","Refogar e o arroz soltinho",{prato:"Arroz branco",min:30,ensina:["refogar","absorcao"],
+  ideia:"Refogar é cozinhar cebola e alho na gordura até ficarem macios e perfumados: é o primeiro passo de quase todo prato salgado brasileiro. A cebola entra antes porque demora mais; o alho entra por último porque queima em segundos e amarga. Depois, o arroz cozinha por absorção: duas medidas de água para uma de arroz, tampa e nada de mexer.",
+  observar:["Cebola pronta: transparente e macia, sem dourar.","Alho pronto: cheiro doce e forte, ainda claro. Dourou, está no limite.","Prove a água antes de tampar: deve estar levemente salgada, como um caldo fraco.","Arroz pronto: furinhos na superfície e nenhum barulho de água fervendo no fundo."],
+  ing:[I(1.5,"xíc","arroz branco"),I(3,"xíc","água quente"),I(.5,"","cebola picada"),I(2,"dente","alho picado"),I(1,"c. sopa","óleo"),I(1,"c. chá","sal")],
+  ut:["Panela média com tampa","Colher de pau","Chaleira ou outra panela para a água","Garfo"],
+  passos:[P("Ponha a água para esquentar na chaleira. Pique a cebola e o alho antes de acender a panela."),
+    P("Aqueça o óleo na panela e refogue a cebola, mexendo.",2,120,"a cebola ficou transparente e macia"),
+    P("Junte o alho e mexa sem parar.",2,30,"subiu o cheiro do alho e ele ainda está claro"),
+    P("Junte o arroz e mexa até os grãos ficarem brilhantes.",2,60),
+    P("Despeje a água quente, junte o sal, mexa uma vez e prove a água.",3,null,"a água ferveu e está levemente salgada"),
+    P("Baixe o fogo, tampe deixando uma frestinha e não mexa mais.",1,900,"furinhos na superfície e nenhum som de água no fundo"),
+    P("Desligue, tampe por completo e deixe descansar. Depois solte com o garfo.",null,300)],
+  erros:[["Ficou empapado.","Água demais ou você mexeu durante o cozimento. Meça com a mesma xícara e não mexa depois de tampar."],
+    ["Queimou no fundo e ficou cru em cima.","Fogo alto depois de tampar. Fogo baixo, e panela de fundo grosso ajuda."],
+    ["Ficou duro e a água acabou.","Junte um quarto de xícara de água quente, tampe e deixe mais cinco minutos em fogo baixo."],
+    ["O alho amargou.","Queimou. Jogue fora o refogado e comece de novo: o amargo passa para a panela toda."]]});
+A("m3","arroz-legumes","Arroz com legumes",{min:35,ensina:["absorcao"],
+  ideia:"A técnica do arroz aceita companhia: legumes cortados pequenos entram junto e cozinham no mesmo tempo. A regra é o tamanho, porque o cubo de cenoura tem que ficar macio nos mesmos quinze minutos do arroz. Legume que solta água, como tomate e abobrinha, pede um pouco menos de água na panela.",
+  observar:["Cubos de cenoura do tamanho de um grão de milho cozinham junto com o arroz.","Os legumes refogam um minuto antes do arroz para pegar o sabor da base.","A proporção de água continua duas para uma, medida pelo arroz.","No fim, o cubo de cenoura amassa fácil entre os dedos."],
+  ing:[I(1.5,"xíc","arroz branco"),I(3,"xíc","água quente"),I(1,"","cenoura em cubos pequenos"),I(.5,"xíc","ervilha ou milho","congelados ou em lata, escorridos"),I(.5,"","cebola picada"),I(2,"dente","alho picado"),I(1,"c. sopa","óleo"),I(1,"c. chá","sal")],
+  ut:["Panela média com tampa","Colher de pau","Chaleira","Garfo"],
+  passos:[P("Corte a cenoura em cubos pequenos e iguais. Esquente a água."),
+    P("Refogue a cebola no óleo.",2,120,"cebola transparente"),
+    P("Junte o alho e a cenoura e mexa.",2,60,"cheiro de alho, cenoura brilhante"),
+    P("Junte o arroz e mexa até brilhar.",2,60),
+    P("Despeje a água quente, o sal e a ervilha ou o milho. Mexa uma vez e prove a água.",3,null,"ferveu e está levemente salgada"),
+    P("Fogo baixo, tampa com frestinha, sem mexer.",1,900,"furinhos na superfície, sem som de água"),
+    P("Desligue, tampe e deixe descansar. Solte com o garfo.",null,300)],
+  erros:[["A cenoura ficou dura.","Os cubos estavam grandes. Corte menor, do tamanho de um grão de milho."],
+    ["Ficou aguado.","Legumes soltam água. Com abobrinha ou tomate, tire um quarto de xícara da água."],
+    ["Ficou sem gosto.","Faltou sal na água. Prove a água antes de tampar, sempre."]]});
+A("m3","couve","Couve refogada",{min:15,ensina:["refogar","faca"],
+  ideia:"O refogado também é um jeito de cozinhar folhas, e aí ele é rápido: fogo alto e um minuto, só até murchar. A couve treina dois gestos: o corte fino, com as folhas enroladas como um charuto, e a coragem de tirar do fogo quando ainda está verde vivo. Um minuto a mais e ela fica escura e amarga.",
+  observar:["O rolo de folhas bem apertado dá tiras finas e iguais.","O alho entra no azeite e a couve entra logo atrás: vinte segundos.","Couve pronta: murchou, brilha e está verde vivo.","Verde escuro e cheiro forte de repolho: passou."],
+  ing:[I(1,"","maço de couve"),I(3,"dente","alho fatiado"),I(2,"c. sopa","azeite"),I(.5,"c. chá","sal")],
+  ut:["Frigideira grande ou panela larga","Faca afiada e tábua","Pegador ou colher de pau"],
+  passos:[P("Lave as folhas e tire o talo grosso do meio com a faca."),
+    P("Empilhe quatro ou cinco folhas, enrole apertado como um charuto e corte em tiras bem finas, com a mão em garra."),
+    P("Aqueça o azeite e junte o alho.",3,20,"o alho chia e perfuma, ainda claro"),
+    P("Junte toda a couve e o sal e mexa sem parar, trazendo de baixo para cima.",3,90,"murchou e está verde vivo e brilhante"),
+    P("Tire da frigideira na hora e sirva.")],
+  erros:[["Ficou escura e amarga.","Tempo demais no fogo. A couve fica pronta em pouco mais de um minuto."],
+    ["Soltou água e cozinhou em vez de refogar.","Folha molhada ou frigideira pequena. Seque as folhas e use a frigideira mais larga."],
+    ["As tiras ficaram grossas e duras.","Enrole mais apertado e avance a garra bem pouco a cada corte."]]});
+
+// ===== Módulo 4: feijão =====
+A("m4","feijao-pressao","Panela de pressão sem medo",{prato:"Feijão cozido",min:75,ensina:["pressao"],
+  ideia:"A panela de pressão cozinha em um terço do tempo porque prende o vapor. Ela é segura quando você respeita três regras: nunca encher além de dois terços, baixar o fogo quando começar a chiar, e só abrir depois que o pino baixar sozinho e não sair mais vapor. Nunca force a tampa e nunca ponha a panela debaixo da torneira para apressar.",
+  observar:["Antes de usar: a borracha da tampa está inteira e a válvula está limpa, dá para ver luz pelo furo.","Chiado constante e válvula girando: pegou pressão. Baixe o fogo e comece a contar.","Pino baixo e silêncio: pode abrir. A tampa deve girar sem força nenhuma.","Feijão cozido amassa fácil entre dois dedos, sem miolo duro."],
+  ing:[I(2,"xíc","feijão carioca"),I(6,"xíc","água"),I(2,"","folhas de louro")],
+  ut:["Panela de pressão","Escorredor","Concha"],
+  passos:[P("Espalhe o feijão na bancada, tire pedrinhas e grãos estragados e lave no escorredor."),
+    P("Confira a panela: borracha inteira, válvula limpa. Ponha o feijão, a água e o louro. O nível não pode passar de dois terços da panela."),
+    P("Feche a tampa até travar e leve ao fogo.",3,null,"a panela chia de forma constante e a válvula gira"),
+    P("Baixe o fogo e marque o tempo.",1,1500),
+    P("Desligue o fogo e espere a pressão sair sozinha. Não mexa na válvula e não force a tampa.",null,900,"o pino baixou e não sai mais vapor nenhum"),
+    P("Abra a tampa virando o rosto para o lado. Amasse um grão entre os dedos.",null,null,"o grão amassa fácil, sem miolo duro")],
+  erros:[["O feijão ficou duro.","Feijão velho demora mais. Feche de novo e cozinhe mais dez minutos depois de pegar pressão. Deixar de molho por oito horas ajuda."],
+    ["Saiu espuma pela válvula.","Panela cheia demais ou fogo alto depois de pegar pressão. Respeite os dois terços e baixe o fogo."],
+    ["A tampa não abre.","Ainda há pressão. Espere mais. Nunca force."],
+    ["O feijão desmanchou.","Tempo demais. Da próxima, cinco minutos a menos."]]});
+A("m4","feijao-temperado","Feijão temperado de caldo grosso",{min:25,ensina:["temperar-feijao"],
+  ideia:"Feijão cozido ainda não é feijão pronto: falta o tempero e falta o caldo engrossar. O tempero é um refogado feito à parte, e o corpo do caldo vem de amassar uma parte dos grãos. O sal entra só no final, porque o caldo reduz na fervura e o que parecia certo no começo fica salgado.",
+  observar:["O refogado para o feijão pode dourar um pouco mais o alho: dourado claro, nunca marrom.","Os grãos amassados somem no caldo e deixam ele opaco e grosso.","O caldo certo cobre as costas da colher.","Prove o sal no fim, com o caldo já grosso."],
+  ing:[I(null,"","feijão cozido com o caldo","o da aula anterior"),I(.5,"","cebola picada"),I(3,"dente","alho picado"),I(2,"c. sopa","óleo"),I(1,"c. chá","sal"),I(2,"c. sopa","cheiro-verde picado")],
+  ut:["Frigideira","Colher de pau","Concha","Garfo"],
+  passos:[P("Aqueça o óleo na frigideira e refogue a cebola.",2,120,"cebola transparente"),
+    P("Junte o alho e mexa.",2,45,"alho dourado claro e cheiroso"),
+    P("Passe duas conchas de feijão com pouco caldo para a frigideira e amasse os grãos com o garfo, misturando ao refogado.",2),
+    P("Devolva tudo para a panela do feijão, mexa e deixe ferver sem tampa, mexendo de vez em quando.",1,600,"o caldo engrossou e cobre as costas da colher"),
+    P("Junte o sal aos poucos, prove e ajuste. Finalize com o cheiro-verde.")],
+  erros:[["O caldo ficou ralo.","Amasse mais uma concha de grãos e ferva mais cinco minutos sem tampa."],
+    ["Ficou salgado.","Junte um pouco de água quente e mais feijão sem tempero, se tiver. Da próxima, salgue só no fim."],
+    ["Grudou no fundo.","Caldo grosso queima fácil. Fogo baixo e mexer raspando o fundo."]]});
+A("m4","prato-feito","O prato feito completo",{prato:"Prato feito: arroz, feijão, ovo e salada",min:50,ensina:["planejar"],
+  ideia:"Fazer vários pratos juntos é uma questão de ordem. Comece pelo que demora mais e cozinha sozinho, use esse tempo para o que é frio, e deixe por último o que esfria rápido. No prato feito: o feijão esquenta devagar, o arroz cozinha tampado, a salada é montada enquanto isso e o ovo é frito no último minuto.",
+  observar:["Antes de começar, diga a ordem em voz alta ou escreva num papel.","Enquanto o arroz está tampado, suas mãos estão livres: é a hora da salada.","O ovo frito leva três minutos e esfria em dois: é sempre o último.","Tudo chega quente à mesa ao mesmo tempo. Essa é a prova."],
+  ing:[I(1.5,"xíc","arroz branco"),I(3,"xíc","água quente"),I(.5,"","cebola picada"),I(2,"dente","alho picado"),I(2,"c. sopa","óleo"),I(1,"c. chá","sal"),I(null,"","feijão temperado pronto","da aula anterior"),I(3,"","ovos"),I(.5,"","pé de alface"),I(2,"","tomates"),I(1,"c. sopa","suco de limão"),I(3,"c. sopa","azeite")],
+  ut:["Panela média com tampa","Panela do feijão","Frigideira com tampa","Tigela de salada","Faca e tábua"],
+  passos:[P("Separe tudo e defina a ordem: feijão, arroz, salada, ovo."),
+    P("Ponha o feijão para esquentar, tampado, mexendo de vez em quando.",1),
+    P("Faça o arroz até o ponto de tampar, como na aula do arroz branco: refogue cebola e alho, junte o arroz, a água quente e o sal.",2,null,"a água ferveu; baixe o fogo e tampe"),
+    P("Com o arroz tampado em fogo baixo, lave e seque a alface, corte o tomate e prepare o molho num pote. Não tempere ainda.",1,900,"arroz com furinhos e sem som de água"),
+    P("Desligue o arroz e deixe tampado. Frite os ovos como na aula do ovo frito.",2,180,"clara firme, gema mole"),
+    P("Tempere a salada, monte os pratos e sirva na hora.")],
+  erros:[["O arroz ficou pronto e o resto não.","Arroz espera bem: tampado, fica quente por vinte minutos. Ovo e salada temperada é que não esperam."],
+    ["Faltou boca de fogão.","O feijão só precisa esquentar: tire do fogo quando ferver e deixe tampado."],
+    ["Você se perdeu no meio.","Escreva a ordem num papel e risque cada etapa. Com o tempo a ordem fica na cabeça."]]});
+
+// ===== Módulo 5: massas e molhos =====
+A("m5","alho-e-oleo","Massa al dente",{prato:"Espaguete ao alho e óleo",min:25,ensina:["al-dente","emulsionar"],
+  ideia:"Massa pede muita água, fervendo forte e salgada: é a única chance de temperar a massa por dentro. Al dente quer dizer macia por fora com uma leve resistência no centro, e para chegar lá você tira um minuto antes do tempo da embalagem, porque ela termina de cozinhar no molho. E guarde sempre uma xícara da água do cozimento: o amido dela transforma azeite em molho.",
+  observar:["A água salgada deve ter gosto de caldo bem temperado.","Morda um fio: macio por fora, com um pontinho mais firme no meio.","O alho fatiado doura devagar em fogo baixo. Dourado claro é o ponto; marrom amarga.","Com a água da massa, o azeite deixa de ser óleo solto e vira um molho brilhante que gruda no fio."],
+  ing:[I(300,"g","espaguete"),I(6,"dente","alho fatiado fino"),I(5,"c. sopa","azeite"),I(1,"c. sopa","sal","para a água"),I(2,"c. sopa","salsinha picada")],
+  ut:["Panela grande","Frigideira grande","Escorredor","Xícara","Pegador"],
+  passos:[P("Encha a panela grande com uns três litros de água, tampe e leve para ferver.",3,null,"bolhas grandes subindo sem parar"),
+    P("Junte o sal e o espaguete. Mexa no primeiro minuto para os fios não grudarem.",3),
+    P("Cozinhe um minuto a menos que o tempo da embalagem. O timer está em 9 minutos.",3,540,"um fio mordido está macio, com um pontinho firme no centro"),
+    P("Enquanto isso, ponha o azeite e o alho na frigideira ainda fria e leve ao fogo.",1,180,"o alho está dourado claro; desligue o fogo"),
+    P("Tire uma xícara da água do cozimento e reserve. Escorra a massa."),
+    P("Passe a massa para a frigideira, junte meia xícara da água reservada e mexa com o pegador.",2,60,"o molho ficou brilhante e gruda no fio"),
+    P("Desligue, junte a salsinha, prove o sal e sirva.")],
+  erros:[["O alho queimou e amargou.","Comece com frigideira fria e fogo baixo, e desligue no dourado claro. Queimou, refaça: leva três minutos."],
+    ["A massa ficou mole.","Passou do tempo. Tire um minuto antes do que diz a embalagem e prove um fio."],
+    ["Ficou oleosa e sem molho.","Faltou a água do cozimento. Junte aos poucos e mexa em fogo médio até brilhar."],
+    ["A massa grudou toda.","Pouca água ou faltou mexer no primeiro minuto."]]});
+A("m5","molho-de-tomate","Reduzir: molho de tomate caseiro",{prato:"Penne ao molho de tomate",min:40,ensina:["reduzir"],
+  ideia:"Reduzir é deixar a água evaporar em fogo baixo, sem tampa, até o sabor concentrar e o molho ganhar corpo. O molho de tomate começa ralo e ácido e, vinte minutos depois, está grosso e adocicado sem que você tenha feito nada além de esperar e mexer. O ponto se vê com a colher: ela abre um caminho no fundo da panela que demora a fechar.",
+  observar:["Fervura suave: bolhas preguiçosas que estouram de vez em quando.","O molho escurece de vermelho vivo para vermelho fechado.","A colher passa no fundo e o caminho fica aberto por dois segundos.","Prove: se ainda arde de ácido, uma pitada de açúcar corrige."],
+  ing:[I(800,"g","tomate pelado em lata","duas latas"),I(.5,"","cebola picada"),I(3,"dente","alho picado"),I(3,"c. sopa","azeite"),I(1,"c. chá","sal"),I(.5,"c. chá","açúcar","só se precisar"),I(6,"","folhas de manjericão","opcional"),I(300,"g","penne"),I(1,"c. sopa","sal","para a água")],
+  ut:["Panela média","Panela grande","Colher de pau","Escorredor"],
+  passos:[P("Refogue a cebola no azeite.",2,120,"cebola transparente"),
+    P("Junte o alho e mexa.",2,30,"cheiro de alho"),
+    P("Junte os tomates com o caldo da lata e amasse com a colher de pau. Junte o sal.",2,null,"começou a ferver"),
+    P("Baixe o fogo e deixe reduzir sem tampa, mexendo a cada poucos minutos. Ponha a água da massa para ferver na outra panela.",1,1200,"a colher abre um caminho no fundo que demora a fechar"),
+    P("Cozinhe o penne na água fervente e salgada, um minuto a menos que a embalagem.",3,600,"macio com leve resistência"),
+    P("Prove o molho. Se estiver ácido, junte o açúcar. Rasgue o manjericão por cima."),
+    P("Escorra a massa, junte ao molho e mexa em fogo médio.",2,60,"o molho cobre cada penne")],
+  erros:[["Ficou ácido.","Reduziu pouco ou o tomate era ácido. Mais dez minutos de fogo baixo e uma pitada de açúcar."],
+    ["Ficou aguado.","Faltou reduzir. O molho precisa de panela destampada."],
+    ["Espirrou molho no fogão.","Fogo alto demais. Fervura suave, e uma tampa meio aberta ajuda."],
+    ["Queimou no fundo.","Molho grosso gruda. Mexa raspando o fundo e mantenha o fogo baixo."]]});
+A("m5","molho-branco","Molho branco sem grumos",{prato:"Parafuso ao molho branco",min:30,ensina:["roux"],
+  ideia:"Farinha cozida na manteiga engrossa qualquer líquido: essa mistura se chama roux e é a base do molho branco. Dois cuidados evitam os grumos: cozinhar a farinha por dois minutos para perder o gosto de cru, e juntar o leite aos poucos, mexendo sem parar, esperando alisar antes de pôr mais. O molho só engrossa de verdade quando ferve.",
+  observar:["A farinha na manteiga vira uma pasta que borbulha e cheira a biscoito.","A pasta não deve escurecer: fogo baixo.","A cada porção de leite, a mistura empelota e depois alisa. Só então ponha mais.","Molho pronto: cobre as costas da colher, e o risco do dedo fica marcado."],
+  ing:[I(2,"c. sopa","manteiga"),I(2,"c. sopa","farinha de trigo"),I(500,"ml","leite"),I(.5,"c. chá","sal"),I(null,"","noz-moscada","uma pitada, opcional"),I(50,"g","queijo parmesão ralado"),I(300,"g","macarrão parafuso"),I(1,"c. sopa","sal","para a água")],
+  ut:["Panela média","Panela grande","Batedor de arame (fouet) ou colher de pau","Escorredor"],
+  passos:[P("Ponha a água da massa para ferver na panela grande.",3),
+    P("Na panela média, derreta a manteiga, junte a farinha e mexa sem parar.",1,120,"uma pasta que borbulha e cheira a biscoito, sem escurecer"),
+    P("Junte um pouco do leite, cerca de meia xícara, e mexa até alisar. Repita até acabar o leite.",1,null,"líquido liso, sem pelotas"),
+    P("Aumente o fogo e mexa até ferver e engrossar.",2,300,"o molho cobre as costas da colher"),
+    P("Desligue, junte o sal, a noz-moscada e o queijo. Prove."),
+    P("Cozinhe o parafuso na água fervente e salgada, um minuto a menos que a embalagem.",3,540,"macio com leve resistência"),
+    P("Escorra a massa e misture ao molho.")],
+  erros:[["Empelotou.","O leite entrou de uma vez. Bata forte com o batedor ou passe o molho por uma peneira. Da próxima, aos poucos."],
+    ["Ficou com gosto de farinha crua.","A farinha cozinhou pouco na manteiga. Dois minutos, mexendo."],
+    ["Ficou grosso demais.","Junte leite aos poucos, mexendo, até o ponto. O molho também engrossa ao esfriar."],
+    ["Ficou ralo.","Não ferveu. O molho só engrossa na fervura: mais alguns minutos mexendo."]]});
+
+// ===== Módulo 6: carnes na frigideira =====
+A("m6","bife-acebolado","Selar: bife acebolado",{prato:"Bife acebolado",min:25,ensina:["selar"],
+  ideia:"Selar é dourar a superfície da carne em frigideira muito quente. A crosta marrom é onde mora o sabor, e ela só se forma se a carne estiver seca, a frigideira quente de verdade e você não mexer. Depois vem o passo que quase todo mundo pula: deixar a carne descansar uns minutos, para o suco se assentar em vez de escorrer no prato.",
+  observar:["Carne seca com papel: carne molhada cozinha no vapor e fica cinza.","Frigideira pronta: o óleo ondula e solta o primeiro fio de fumaça.","Chiado alto e constante quando o bife entra. Se o chiado morrer, a frigideira está cheia demais.","O bife solta sozinho da frigideira quando a crosta formou. Se está grudado, ainda não é hora de virar."],
+  ing:[I(450,"g","bifes de alcatra ou contrafilé","três bifes de um dedo de altura"),I(2,"","cebolas em rodelas"),I(2,"c. sopa","óleo"),I(1,"c. chá","sal"),I(null,"","pimenta-do-reino")],
+  ut:["Frigideira grande e pesada","Pegador","Papel-toalha","Prato para o descanso"],
+  passos:[P("Tire os bifes da geladeira quinze minutos antes. Seque bem os dois lados com papel-toalha.",null,900),
+    P("Aqueça a frigideira com metade do óleo.",3,120,"o óleo ondula e solta o primeiro fio de fumaça"),
+    P("Salgue os bifes na hora e coloque na frigideira, sem encostar um no outro. Não mexa.",3,120,"crosta marrom embaixo; o bife solta sozinho da frigideira"),
+    P("Vire com o pegador e doure o outro lado.",3,90,"ao apertar com o dedo, o bife cede e volta devagar: ao ponto"),
+    P("Passe os bifes para o prato e deixe descansar.",null,180),
+    P("Na mesma frigideira, sem lavar, junte o resto do óleo e as cebolas com uma pitada de sal.",2,240,"cebolas macias e douradas nas bordas"),
+    P("Junte duas colheres de sopa de água e raspe o fundo com a colher para soltar o dourado. Despeje as cebolas e o caldo sobre os bifes.",2)],
+  erros:[["O bife ficou cinza e soltou água.","Frigideira fria, carne molhada ou bifes demais de uma vez. Seque, espere a fumacinha e frite em duas levas se precisar."],
+    ["Ficou duro.","Passou do ponto ou o corte era fino demais. Bife de um dedo, dois minutos de um lado e um e meio do outro."],
+    ["Fez muita fumaça.","Selar faz fumaça mesmo. Abra a janela e ligue o exaustor antes."],
+    ["O suco escorreu todo no prato.","Faltou o descanso. Três minutos antes de cortar."]]});
+A("m6","frango-grelhado","Frango grelhado suculento",{min:40,ensina:["grelhar"],
+  ideia:"Frango tem um ponto só: totalmente cozido. O problema é que o peito seca fácil, então o truque é deixar o filé com a mesma altura em toda a extensão, para a ponta fina não ressecar enquanto a parte grossa cozinha. O fogo aqui é médio, não alto: o frango precisa de tempo para o calor chegar ao centro sem queimar por fora.",
+  observar:["Filé da mesma altura de ponta a ponta, mais ou menos um dedo.","Dourado embaixo e a lateral do filé branca até a metade: hora de virar.","Ponto seguro: corte a parte mais grossa. Branco por inteiro, suco transparente, nenhum rosado.","Lave a tábua e a faca que tocaram o frango cru antes de usar para outra coisa."],
+  ing:[I(500,"g","filés de peito de frango","três filés"),I(2,"dente","alho amassado"),I(1,"","limão"),I(1,"c. chá","sal"),I(2,"c. sopa","azeite"),I(null,"","pimenta-do-reino")],
+  ut:["Frigideira grande","Pegador","Tábua só para o frango","Faca","Papel-toalha"],
+  passos:[P("Se o filé for alto, corte ao meio na horizontal, abrindo como um livro, ou bata com o fundo de uma panela entre dois plásticos, até ter um dedo de altura por igual."),
+    P("Tempere com o alho, o suco do limão, o sal e a pimenta. Deixe descansar. Lave as mãos, a tábua e a faca.",null,900),
+    P("Seque os filés com papel-toalha. Aqueça a frigideira com o azeite.",2,90,"o azeite corre solto"),
+    P("Coloque os filés sem encostar um no outro e não mexa.",2,300,"dourado embaixo e lateral branca até a metade"),
+    P("Vire e grelhe o outro lado.",2,300,"cortando a parte mais grossa: branco por inteiro, suco transparente"),
+    P("Passe para um prato limpo e deixe descansar antes de servir.",null,180)],
+  erros:[["Ficou seco.","Filé fino demais ou tempo demais. Deixe na altura de um dedo e confira o ponto aos cinco minutos do segundo lado."],
+    ["Dourou por fora e ficou rosado por dentro.","Fogo alto ou filé grosso. Volte à frigideira em fogo baixo, com tampa, por mais três minutos. Nunca sirva frango rosado."],
+    ["Grudou na frigideira.","Você tentou virar cedo. Quando doura, solta sozinho."]]});
+A("m6","carne-moida","Carne moída refogada",{min:30,ensina:["dourar"],
+  ideia:"Carne moída solta muita água. Se você mexe sem parar desde o começo, ela cozinha nesse caldo e fica cinza e sem gosto. O certo é espalhar na panela quente, deixar dourar por baixo e esperar a água secar: o som muda de fervura para fritura, e é aí que o sabor aparece. Só então entram a cebola, o alho e o tomate.",
+  observar:["Panela larga: a carne em camada fina doura; amontoada, cozinha.","O som muda: primeiro um chiado molhado, depois estalos secos de fritura.","A carne passa de rosa para cinza e depois para marrom dourado. Pare no marrom.","Nenhum pedaço rosado no final."],
+  ing:[I(500,"g","carne moída","patinho ou acém"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(2,"","tomates picados"),I(1,"c. sopa","extrato de tomate"),I(1,"c. sopa","óleo"),I(1,"c. chá","sal"),I(.5,"c. chá","cominho","opcional"),I(2,"c. sopa","cheiro-verde picado")],
+  ut:["Panela larga ou frigideira funda","Colher de pau"],
+  passos:[P("Aqueça o óleo na panela.",3,90,"o óleo ondula"),
+    P("Espalhe a carne em uma camada e não mexa.",3,120,"dourou por baixo"),
+    P("Quebre a carne com a colher e mexa de vez em quando, até a água secar.",3,360,"o som virou fritura e a carne está marrom, sem rosado"),
+    P("Baixe o fogo, abra um espaço no meio, junte a cebola e refogue. Depois o alho.",2,180,"cebola macia e cheiro de alho"),
+    P("Junte o tomate, o extrato, o sal e o cominho. Misture tudo.",2),
+    P("Cozinhe até o tomate desmanchar. Se secar demais, junte um pouco de água.",1,300,"molho curto e brilhante envolvendo a carne"),
+    P("Prove o sal e finalize com o cheiro-verde.")],
+  erros:[["Ficou cinza e sem gosto.","Panela pequena ou você mexeu cedo. Panela larga, fogo alto e paciência até a água secar."],
+    ["Ficou em pelotas grandes.","Quebre com a colher logo depois de dourar o primeiro lado."],
+    ["Ficou seca.","Faltou o tomate desmanchar ou passou do tempo. Um pouco de água e dois minutos de fogo baixo."]]});
+
+// ===== Módulo 7: legumes =====
+A("m7","legumes-assados","Legumes assados",{min:50,ensina:["assar"],
+  ideia:"Calor seco e forte transforma legume: a água evapora, o açúcar natural carameliza e as bordas ficam douradas. Três regras decidem tudo: forno bem quente e pré-aquecido, pedaços do mesmo tamanho e uma camada só na assadeira. Amontoado, o legume solta vapor e cozinha em vez de assar. Na airfryer a lógica é a mesma, com menos tempo.",
+  observar:["Pedaços do tamanho de uma mordida grande, todos parecidos.","Cada pedaço brilha de azeite, sem poça no fundo da tigela.","Espaço entre os pedaços na assadeira. Não coube? Use duas.","Pronto: bordas douradas e o garfo entra sem resistência."],
+  ing:[I(2,"","batatas"),I(2,"","cenouras"),I(1,"","abobrinha"),I(1,"","cebola"),I(3,"c. sopa","azeite"),I(1,"c. chá","sal"),I(1,"c. chá","orégano ou alecrim")],
+  ut:["Assadeira grande","Tigela grande","Faca e tábua","Espátula","Luva térmica"],
+  passos:[P("Ligue o forno a 220 graus e deixe pré-aquecer. Na airfryer, 200 graus por três minutos.",null,600),
+    P("Corte as batatas e as cenouras em pedaços de três centímetros, a abobrinha em meias-luas grossas e a cebola em gomos."),
+    P("Na tigela, misture os legumes com o azeite, o sal e o orégano, usando as mãos.",null,null,"todos os pedaços brilham"),
+    P("Espalhe na assadeira em uma camada só, com espaço entre os pedaços."),
+    P("Asse na grade do meio. Na airfryer, são 10 minutos em vez de 15.",null,900,"a parte de baixo começou a dourar"),
+    P("Vire os pedaços com a espátula e asse mais. Na airfryer, sacuda o cesto e deixe mais 8 a 10 minutos.",null,900,"bordas douradas, garfo entra fácil"),
+    P("Prove o sal e sirva.")],
+  erros:[["Ficaram moles e pálidos.","Assadeira cheia demais ou forno frio. Uma camada só e pré-aquecimento completo."],
+    ["Uns queimaram e outros ficaram crus.","Pedaços de tamanhos diferentes. Corte tudo parecido; cenoura um pouco menor que batata."],
+    ["Grudaram na assadeira.","Pouco azeite ou você virou cedo. Espere dourar embaixo antes de virar."]]});
+A("m7","pure","Purê de batata",{min:40,ensina:["amassar"],
+  ideia:"Purê bom depende de três detalhes. A batata começa em água fria, para cozinhar por igual até o centro. Depois de cozida, ela é bem escorrida, porque água sobrando deixa o purê aguado. E é amassada ainda quente, com manteiga e leite quente. Só não bata demais: batata muito trabalhada vira uma cola elástica.",
+  observar:["Pedaços iguais, para cozinharem no mesmo tempo.","Batata pronta: o garfo entra e sai sem nenhuma resistência e o pedaço quase se parte.","Depois de escorrer, a batata fica opaca e seca na superfície.","Purê pronto: liso, macio, cai da colher em bloco."],
+  ing:[I(600,"g","batatas","umas quatro médias"),I(2,"c. sopa","manteiga"),I(150,"ml","leite quente"),I(1,"c. chá","sal"),I(null,"","noz-moscada","opcional")],
+  ut:["Panela média","Escorredor","Amassador de batata ou garfo","Colher de pau","Descascador"],
+  passos:[P("Descasque as batatas e corte em pedaços iguais, de uns quatro centímetros."),
+    P("Ponha na panela, cubra com água fria, junte metade do sal e leve para ferver.",3,null,"ferveu"),
+    P("Baixe para fogo médio e cozinhe.",2,1080,"o garfo entra sem resistência e o pedaço quase se parte"),
+    P("Escorra muito bem e devolva as batatas para a panela quente, com o fogo desligado, por um minuto, para secar.",null,60,"superfície opaca e seca"),
+    P("Amasse ainda quente, até não ter pedaços. Junte a manteiga e misture."),
+    P("Junte o leite quente aos poucos, mexendo com a colher de pau, até a textura que você gosta. Acerte o sal e prove.",null,null,"liso e macio, cai da colher em bloco")],
+  erros:[["Ficou com pelotas.","A batata cozinhou pouco ou esfriou antes de amassar. Cozinhe até quase desmanchar e amasse na hora."],
+    ["Ficou aguado.","Faltou escorrer e secar, ou leite demais. O leite entra aos poucos."],
+    ["Ficou elástico, como cola.","Foi batido demais. Nada de liquidificador ou mixer: só amassador e colher."]]});
+A("m7","brocolis-alho","Vapor e salteado: brócolis no alho",{prato:"Brócolis no alho",min:20,ensina:["vapor","saltear"],
+  ideia:"Duas técnicas rápidas, uma depois da outra. No vapor, o legume cozinha acima da água, sem perder cor nem sabor para ela. No salteado, fogo alto e um minuto de frigideira dão o sabor do alho e as bordas tostadas. O ponto do vapor é curto: verde vivo e ainda firme. Passou disso, o brócolis fica verde-oliva e mole.",
+  observar:["Buquês do mesmo tamanho; os talos também se comem, descascados e fatiados.","A água ferve embaixo, sem tocar no brócolis.","Ponto do vapor: verde vivo, e o garfo entra com uma leve resistência.","No salteado, o alho entra vinte segundos antes do brócolis, e nada fica parado."],
+  ing:[I(1,"","brócolis ninja"),I(3,"dente","alho fatiado"),I(2,"c. sopa","azeite"),I(.5,"c. chá","sal")],
+  ut:["Panela com tampa","Cesto de vapor ou escorredor de metal que encaixe na panela","Frigideira grande","Pegador"],
+  passos:[P("Separe o brócolis em buquês de uma mordida. Descasque o talo e corte em fatias."),
+    P("Ponha dois dedos de água na panela e leve para ferver. Encaixe o cesto: a água não deve tocar nele.",3,null,"a água ferveu"),
+    P("Ponha o brócolis no cesto e tampe.",2,240,"verde vivo; o garfo entra com leve resistência"),
+    P("Tire o brócolis do vapor na hora e espalhe num prato, para parar de cozinhar."),
+    P("Aqueça o azeite na frigideira e junte o alho.",3,20,"o alho chia e perfuma, ainda claro"),
+    P("Junte o brócolis e o sal e mexa sem parar.",3,60,"bordas levemente tostadas"),
+    P("Sirva na hora.")],
+  erros:[["Ficou mole e verde-oliva.","Vapor demais. Quatro minutos e fora da panela."],
+    ["Ficou cru no talo.","Buquês grandes. Corte menores e fatie os talos mais finos."],
+    ["O alho queimou.","Vinte segundos é pouco tempo: deixe o brócolis ao lado da frigideira antes de pôr o alho."]]});
+
+// ===== Módulo 8: forno =====
+A("m8","frango-assado","Frango assado com batatas",{min:90,ensina:["forno"],
+  ideia:"O forno cozinha com ar quente, devagar e por todos os lados. Ele precisa estar na temperatura antes de a comida entrar, e a grade do meio é o lugar onde o calor é mais uniforme. Cada vez que você abre a porta, a temperatura cai, então espie pelo vidro. O tempo da receita é uma estimativa: quem decide é o ponto, e no frango o ponto se confere furando perto do osso.",
+  observar:["Pré-aquecer leva de dez a quinze minutos. Entrar em forno frio resseca a carne.","A pele para cima fica exposta ao calor e doura.","Ponto seguro: fure a parte mais grossa, perto do osso. O suco sai claro, sem nenhum rosado.","A batata embaixo cozinha no caldo do frango: garfo entra fácil e as bordas douram."],
+  ing:[I(6,"","sobrecoxas de frango com pele e osso"),I(4,"","batatas em gomos"),I(1,"","cebola em gomos"),I(4,"dente","alho amassado"),I(1,"","limão"),I(2,"c. sopa","azeite"),I(1.5,"c. chá","sal"),I(1,"c. chá","páprica doce"),I(null,"","pimenta-do-reino")],
+  ut:["Assadeira grande","Tigela","Luva térmica","Faca de ponta ou garfo"],
+  passos:[P("Na tigela, misture o alho, o suco do limão, o azeite, a páprica, a pimenta e uma colher de chá do sal. Esfregue no frango, por cima e por baixo da pele. Deixe descansar. Lave as mãos.",null,1800),
+    P("Ligue o forno a 200 graus quando faltarem quinze minutos do descanso."),
+    P("Espalhe as batatas e a cebola na assadeira com o resto do sal e um fio de azeite. Ponha o frango por cima, com a pele para cima."),
+    P("Asse na grade do meio, sem abrir a porta na primeira meia hora.",null,3000,"pele dourada e batatas macias"),
+    P("Fure a sobrecoxa mais grossa perto do osso.",null,null,"o suco sai claro, sem rosado. Se sair rosado, mais dez minutos"),
+    P("Tire do forno com a luva e deixe descansar antes de servir.",null,300)],
+  erros:[["A pele ficou pálida.","Forno fraco ou frango molhado. Seque a pele antes de temperar e, nos últimos cinco minutos, suba para 230 graus."],
+    ["O suco saiu rosado.","Não está pronto. Volte ao forno por mais dez minutos e teste de novo."],
+    ["A batata ficou dura.","Gomos grossos demais. Corte cada batata em oito."],
+    ["Ressecou.","Passou do tempo. Comece a testar o ponto aos quarenta e cinco minutos."]]});
+A("m8","bolo-de-cenoura","Bolo de cenoura com cobertura",{min:75,ensina:["bolo"],
+  ideia:"Bolo é a receita em que medir importa de verdade: aqui a xícara é rasa e ninguém troca quantidade no olho. Três regras valem para quase todo bolo: misturar a farinha só até sumir, porque bater demais deixa o bolo duro; pôr o fermento por último; e não abrir o forno nos primeiros vinte e cinco minutos, senão o bolo murcha. Deixe a porção em 3: a receita rende um bolo inteiro.",
+  observar:["O creme do liquidificador fica liso e laranja, sem pedaços de cenoura.","A massa pronta cai da colher em fita grossa.","Bolo pronto: dourado, soltando das laterais da forma, e o palito enfiado no meio sai seco.","A cobertura está no ponto quando ferve e cobre as costas da colher."],
+  ing:[I(300,"g","cenoura","três médias, descascadas e picadas"),I(3,"","ovos"),I(.75,"xíc","óleo"),I(1.5,"xíc","açúcar"),I(2,"xíc","farinha de trigo"),I(1,"c. sopa","fermento químico em pó"),I(3,"c. sopa","chocolate em pó","para a cobertura"),I(3,"c. sopa","açúcar","para a cobertura"),I(3,"c. sopa","leite","para a cobertura"),I(1,"c. sopa","manteiga","para a cobertura, e mais um pouco para untar")],
+  ut:["Liquidificador","Tigela grande","Forma com furo no meio","Peneira","Colher de pau ou espátula","Panela pequena","Palito de dente"],
+  passos:[P("Ligue o forno a 180 graus. Passe manteiga em toda a forma e polvilhe farinha, batendo para tirar o excesso."),
+    P("Bata no liquidificador a cenoura, os ovos e o óleo.",null,180,"creme liso, sem pedaços"),
+    P("Passe para a tigela e misture o açúcar."),
+    P("Peneire a farinha sobre a massa, em três vezes, misturando com a colher só até a farinha sumir.",null,null,"massa lisa, caindo em fita grossa"),
+    P("Junte o fermento e misture de leve. Despeje na forma."),
+    P("Asse na grade do meio, sem abrir o forno nos primeiros 25 minutos.",null,2400,"o palito enfiado no meio sai seco"),
+    P("Deixe esfriar na forma por dez minutos e desenforme sobre um prato.",null,600),
+    P("Na panela pequena, misture os ingredientes da cobertura e mexa até ferver e engrossar.",1,180,"cobre as costas da colher"),
+    P("Despeje a cobertura quente sobre o bolo.")],
+  erros:[["Murchou no meio.","O forno foi aberto cedo ou o bolo saiu cru. Só abra depois de 25 minutos e faça o teste do palito."],
+    ["Ficou duro e pesado.","A farinha foi batida demais ou medida com montinho. Xícara rasa e misturar só até sumir."],
+    ["Grudou na forma.","Faltou untar algum canto. Manteiga e farinha em toda a forma, e desenformar morno."],
+    ["Queimou por fora e ficou cru por dentro.","Forno quente demais. Confira os 180 graus e use a grade do meio."]]});
+A("m8","escondidinho","Gratinar: escondidinho de carne",{prato:"Escondidinho de carne moída",min:80,ensina:["gratinar"],
+  ideia:"Gratinar é o acabamento: o prato já está cozido e vai ao forno bem quente só para a cobertura dourar e borbulhar. O escondidinho junta duas aulas que você já fez, a carne moída refogada e o purê, e ensina a montar em camadas. Também ensina a pensar na ordem: a carne fica pronta primeiro e espera, o purê é feito por último, ainda quente para espalhar bem.",
+  observar:["A carne deve estar com molho curto: se estiver aguada, o escondidinho desmonta.","O purê um pouco mais mole que o normal espalha melhor.","Riscar o purê com o garfo cria pontas que douram.","Pronto: queijo dourado e molho borbulhando nas bordas do refratário."],
+  ing:[I(500,"g","carne moída"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(2,"","tomates picados"),I(1,"c. sopa","extrato de tomate"),I(1,"c. sopa","óleo"),I(600,"g","batatas"),I(2,"c. sopa","manteiga"),I(180,"ml","leite quente"),I(150,"g","queijo muçarela ralado"),I(2,"c. chá","sal","dividido entre a carne e o purê")],
+  ut:["Panela larga","Panela média","Refratário médio","Amassador de batata","Escorredor","Luva térmica"],
+  passos:[P("Ponha as batatas descascadas e cortadas para cozinhar em água fria com sal, como na aula do purê.",2,1200,"o garfo entra sem resistência"),
+    P("Enquanto isso, faça a carne moída como na aula: doure a carne, junte cebola, alho, tomate e extrato, e cozinhe até o molho ficar curto.",3,null,"carne marrom, sem rosado, com molho curto"),
+    P("Ligue o forno a 220 graus."),
+    P("Escorra as batatas, amasse quentes com a manteiga e junte o leite quente e o sal.",null,null,"purê liso, um pouco mais mole que o normal"),
+    P("No refratário, espalhe a carne. Cubra com o purê, alise e risque a superfície com o garfo. Espalhe o queijo."),
+    P("Leve ao forno na grade de cima.",null,1200,"queijo dourado e borbulhando nas bordas"),
+    P("Deixe descansar cinco minutos antes de servir: sai do forno muito quente.",null,300)],
+  erros:[["Desmontou ao servir.","Carne com molho demais ou faltou o descanso. Reduza bem o molho e espere cinco minutos."],
+    ["O queijo não dourou.","Forno fraco ou grade baixa. 220 graus e grade de cima."],
+    ["O purê afundou na carne.","Purê ralo. Menos leite da próxima vez."]]});
+
+// ===== Módulo 9: panela funda =====
+A("m9","sopa-de-legumes","Sopa de legumes",{min:50,ensina:["ensopar"],
+  ideia:"Cozinhar em líquido, devagar e com tampa, tira o sabor dos ingredientes e passa para o caldo. A ordem de entrada na panela segue a dureza: primeiro o que demora, por último o que cozinha rápido. A fervura é suave, com poucas bolhas, porque fervura forte desmancha os legumes e turva o caldo. E o sal final espera o fim, já que o caldo reduz.",
+  observar:["O refogado do começo é o que dá sabor ao caldo. Sem ele, a sopa tem gosto de água.","Fervura suave: bolhas pequenas subindo devagar.","Batata e cenoura entram primeiro; abobrinha e macarrão, nos últimos minutos.","Pronto: a cenoura amassa na colher e o caldo tem gosto mesmo sem os legumes."],
+  ing:[I(2,"","batatas em cubos"),I(2,"","cenouras em cubos"),I(1,"","abobrinha em cubos"),I(1,"","cebola picada"),I(2,"dente","alho picado"),I(1,"","tomate picado"),I(1500,"ml","água quente"),I(.5,"xíc","macarrão de sopa"),I(2,"c. sopa","azeite"),I(1.5,"c. chá","sal"),I(2,"c. sopa","cheiro-verde picado")],
+  ut:["Panela funda com tampa","Colher de pau","Concha","Faca e tábua"],
+  passos:[P("Corte todos os legumes em cubos de dois centímetros antes de acender o fogo."),
+    P("Refogue a cebola no azeite, depois o alho.",2,150,"cebola transparente e cheiro de alho"),
+    P("Junte o tomate, a cenoura e a batata e mexa.",2,120,"os legumes brilham e o tomate começa a desmanchar"),
+    P("Junte a água quente e metade do sal.",3,null,"ferveu"),
+    P("Baixe o fogo e tampe, deixando uma fresta.",1,1200,"a cenoura está quase macia"),
+    P("Junte a abobrinha e o macarrão.",1,480,"macarrão macio e a cenoura amassa na colher"),
+    P("Prove o caldo, acerte o sal e junte o cheiro-verde.")],
+  erros:[["Ficou sem gosto.","Refogado apressado ou pouco sal. Sal, um fio de azeite e umas gotas de limão no prato ajudam."],
+    ["Os legumes desmancharam.","Fervura forte ou tempo demais. Fogo baixo depois de ferver."],
+    ["O macarrão bebeu o caldo todo.","Macarrão continua inchando. Junte água quente e sirva logo."]]});
+A("m9","frango-ensopado","Frango ensopado",{min:60,ensina:["ensopar"],
+  ideia:"O ensopado junta o que você já aprendeu: dourar a carne para criar sabor, refogar a base e cozinhar devagar no líquido. O dourado que fica grudado no fundo da panela é ouro: quando o tomate e a água entram, ele se solta e vira o gosto do caldo. Frango com osso deixa o caldo mais encorpado e avisa quando está pronto: a carne quase se solta do osso.",
+  observar:["Doure o frango em duas levas, se precisar: panela cheia não doura.","O fundo marrom da panela solta com o líquido. Raspe com a colher.","A água chega só até a metade da altura do frango. Não é sopa.","Pronto: a carne quase solta do osso, a batata está macia e o caldo cobre a colher."],
+  ing:[I(6,"","sobrecoxas de frango sem pele"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(2,"","tomates picados"),I(.5,"","pimentão picado"),I(2,"","batatas em pedaços grandes"),I(1,"c. chá","colorau ou páprica doce"),I(2,"xíc","água quente"),I(2,"c. sopa","óleo"),I(1.5,"c. chá","sal"),I(2,"c. sopa","coentro ou cheiro-verde picado")],
+  ut:["Panela funda e larga com tampa","Pegador","Colher de pau","Prato"],
+  passos:[P("Seque o frango com papel e tempere com metade do sal."),
+    P("Aqueça o óleo e doure o frango, sem encher a panela. Passe para o prato.",3,360,"dourado dos dois lados; não precisa estar cozido"),
+    P("Na mesma panela, refogue a cebola, depois o alho.",2,150,"cebola macia"),
+    P("Junte o tomate, o pimentão e o colorau e raspe o fundo da panela com a colher.",2,180,"o tomate desmanchou e o fundo soltou"),
+    P("Volte o frango, junte as batatas, a água quente e o resto do sal.",3,null,"ferveu; a água chega à metade do frango"),
+    P("Baixe o fogo e tampe.",1,1800,"a carne quase solta do osso, a batata está macia, sem nenhum rosado no frango"),
+    P("Se o caldo estiver ralo, destampe e ferva mais cinco minutos. Prove o sal e junte o coentro.")],
+  erros:[["O caldo ficou ralo.","Água demais. Destampe e deixe reduzir; amassar um pedaço de batata no caldo também engrossa."],
+    ["O frango ficou pálido e sem gosto.","Faltou dourar. Frango seco, panela quente e poucas peças por vez."],
+    ["A batata desmanchou.","Pedaços pequenos. Corte em quatro, não em cubos."]]});
+A("m9","strogonoff","Strogonoff de frango",{min:40,ensina:["engrossar"],
+  ideia:"Creme de leite talha se ferver: a gordura se separa e o molho fica granulado. Por isso ele entra por último, com o fogo no mínimo ou desligado, só para aquecer. Antes disso o molho já precisa estar pronto e saboroso, porque o creme não conserta nada: ele só arredonda. E o frango em cubos é dourado em duas levas, para fritar em vez de cozinhar na própria água.",
+  observar:["Cubos de frango do mesmo tamanho, dourados em duas levas.","Antes do creme, o molho está grosso e com gosto forte: o creme vai suavizar.","O creme entra e o molho fica rosado e liso. Uma bolha de fervura e é hora de desligar.","Nenhum cubo rosado por dentro: corte um para conferir."],
+  ing:[I(500,"g","peito de frango em cubos"),I(1,"","cebola picada"),I(2,"dente","alho picado"),I(2,"c. sopa","ketchup"),I(1,"c. sopa","mostarda"),I(200,"g","creme de leite","uma caixinha"),I(1,"c. sopa","óleo"),I(1,"c. sopa","manteiga"),I(1,"c. chá","sal"),I(100,"g","champignon fatiado","opcional")],
+  ut:["Frigideira funda ou panela larga","Colher de pau","Prato"],
+  passos:[P("Seque os cubos de frango e tempere com o sal."),
+    P("Aqueça o óleo e doure metade do frango. Passe para o prato e doure a outra metade.",3,300,"cubos dourados por fora"),
+    P("Baixe o fogo, derreta a manteiga e refogue a cebola, depois o alho.",2,150,"cebola macia"),
+    P("Volte o frango, junte o ketchup, a mostarda, o champignon e meia xícara de água. Raspe o fundo.",2),
+    P("Cozinhe até o molho encorpar.",1,480,"molho grosso; um cubo cortado está branco por inteiro"),
+    P("Ponha o fogo no mínimo, junte o creme de leite e misture só até aquecer. Não deixe ferver.",1,60,"molho rosado e liso"),
+    P("Prove o sal e sirva com arroz branco e batata palha.")],
+  erros:[["O molho talhou.","O creme ferveu. Fogo no mínimo e desligar na primeira bolha."],
+    ["O frango ficou borrachudo.","Cozinhou demais antes do molho. Dourar é rápido: ele termina no molho."],
+    ["Ficou doce.","Ketchup demais. Uma colher de chá de mostarda e uma pitada de sal equilibram."]]});
+
+// ===== Módulo 10: cozinhar sem receita =====
+A("m10","provar-e-corrigir","Provar e corrigir",{prato:"Macarrão do que tem em casa",min:35,ensina:["corrigir"],
+  ideia:"Cozinhar sem receita é saber fazer quatro perguntas enquanto prova. Está sem graça? Falta sal. Está pesado ou enjoativo? Falta ácido: limão ou vinagre. Está seco ou áspero? Falta gordura: azeite ou manteiga. Está certo, mas sem vida? Faltam ervas, pimenta ou algo fresco. Nesta aula não há quantidade exata: você monta um macarrão com o que tiver e corrige até ficar bom.",
+  observar:["Prove em três momentos: o refogado, o molho antes da massa e o prato pronto.","Corrija uma coisa de cada vez e prove de novo.","Sal se põe aos poucos. Passou do ponto, só dá para diluir: mais massa, mais legume, um pouco de água.","Umas gotas de limão no final acordam quase qualquer prato."],
+  ing:[I(300,"g","macarrão curto"),I(1,"","cebola picada"),I(2,"dente","alho picado"),I(2,"xíc","legumes que tiver, picados","abobrinha, tomate, cenoura, brócolis, milho"),I(3,"c. sopa","azeite"),I(1,"","limão"),I(null,"","sal"),I(null,"","queijo ralado, ervas ou pimenta","o que tiver")],
+  ut:["Panela grande","Frigideira grande","Escorredor","Xícara","Colher para provar"],
+  passos:[P("Olhe a geladeira e escolha os legumes. Corte os duros menores e os macios maiores. Ponha a água da massa para ferver.",3),
+    P("Refogue a cebola e o alho no azeite. Junte os legumes mais duros primeiro, depois os macios, com uma pitada de sal.",2,null,"legumes macios, ainda com cor"),
+    P("Prove um legume. Sem graça? Mais uma pitada de sal."),
+    P("Cozinhe a massa na água fervente e salgada, um minuto a menos que a embalagem. Reserve uma xícara da água.",3,540,"macia com leve resistência"),
+    P("Junte a massa aos legumes com um pouco da água reservada e mexa.",2,60,"molho brilhante envolvendo a massa"),
+    P("Prove e faça as quatro perguntas: falta sal? falta ácido? falta gordura? falta vida? Corrija uma coisa de cada vez e prove de novo."),
+    P("Sirva quando você comeria o prato inteiro com gosto.")],
+  erros:[["Salgou demais.","Não dá para tirar sal. Dilua com mais massa ou legume sem sal e um pouco de água. Limão disfarça um pouco."],
+    ["Ficou sem graça mesmo com sal.","Falta ácido ou algo fresco. Limão, queijo ralado, ervas."],
+    ["Não sei o que falta.","Separe uma colherada, ponha uma gota de limão e prove. Depois outra, com uma pitada de sal. A que melhorar mostra o caminho."]]});
+A("m10","almoco-completo","Prova final: um almoço completo sozinho",{prato:"Arroz, feijão, frango grelhado e salada",min:90,ensina:["planejar"],
+  ideia:"Esta é a prova do curso: um almoço inteiro para a casa, sem ninguém conduzindo. Você já sabe fazer cada parte; o que se treina aqui é a ordem e a calma. Escreva a sequência num papel antes de começar. O que demora e se vira sozinho vai primeiro, o que é frio ocupa as mãos enquanto as panelas trabalham, e o frango, que esfria rápido, fica por último.",
+  observar:["A ordem escrita antes de começar: feijão, tempero do frango, arroz, salada, frango.","Sempre que uma panela estiver tampada, pergunte: o que posso adiantar agora?","Lave o que tocou frango cru antes de mexer na salada.","Tudo chega quente à mesa ao mesmo tempo, e a cozinha não está um caos."],
+  ing:[I(2,"xíc","feijão carioca","ou feijão já cozido"),I(1.5,"xíc","arroz branco"),I(3,"xíc","água quente","para o arroz"),I(1,"","cebola picada","metade para o arroz, metade para o feijão"),I(7,"dente","alho","dois no arroz, três no feijão, dois no frango"),I(500,"g","filés de peito de frango"),I(2,"","limões"),I(1,"","pé de alface"),I(2,"","tomates"),I(4,"c. sopa","óleo"),I(5,"c. sopa","azeite"),I(null,"","sal"),I(2,"c. sopa","cheiro-verde picado")],
+  ut:["Panela de pressão","Panela média com tampa","Frigideira grande","Tigela de salada","Duas tábuas ou uma tábua lavada entre os usos","Papel e caneta"],
+  passos:[P("Escreva a ordem no papel e separe todos os ingredientes na bancada."),
+    P("Cozinhe o feijão na pressão, como na aula. Se já tiver feijão cozido, pule este passo.",1,1500,"25 minutos depois de pegar pressão; desligue e deixe a pressão sair sozinha"),
+    P("Enquanto o feijão cozinha, tempere o frango com alho, limão e sal. Lave as mãos, a tábua e a faca. Lave e seque a alface, corte os tomates e deixe o molho pronto num pote.",null,null,"frango temperado, salada montada sem molho"),
+    P("Abra a panela de pressão quando o pino baixar. Tempere o feijão com o refogado e deixe engrossar em fogo baixo.",1,600,"caldo grosso"),
+    P("Faça o arroz. Quando tampar, você tem quinze minutos livres.",1,900,"furinhos na superfície, sem som de água"),
+    P("Com o arroz descansando, grelhe o frango, cinco minutos de cada lado.",2,600,"branco por inteiro, suco transparente"),
+    P("Acerte o sal do feijão, tempere a salada e leve tudo à mesa.")],
+  erros:[["Uma parte esfriou esperando a outra.","Arroz e feijão esperam tampados. Frango e salada temperada não esperam: são sempre os últimos."],
+    ["Deu correria e bagunça.","Faltou separar tudo antes ou seguir o papel. Lave o que der enquanto as panelas trabalham."],
+    ["Um dos pratos não saiu bom.","Volte à aula dele e repita só aquele. A prova final pode ser feita quantas vezes você quiser."]]});
+
+// ===== Livro: receitas que abrem conforme as técnicas =====
+R("r-queijo-quente","Queijo quente na frigideira",{min:10,exige:["organizar","fogo"],
+  ing:[I(6,"","fatias de pão de forma"),I(150,"g","queijo muçarela fatiado"),I(2,"c. sopa","manteiga")],ut:["Frigideira com tampa","Espátula"],
+  passos:[P("Passe manteiga em um lado de cada fatia de pão. Monte os sanduíches com o queijo no meio e a manteiga para fora."),
+    P("Aqueça a frigideira.",2,60,"uma gota d'água chia"),
+    P("Coloque os sanduíches, baixe o fogo e tampe.",1,150,"dourado embaixo"),
+    P("Vire, tampe de novo e espere o queijo derreter.",1,120,"dourado dos dois lados e queijo escorrendo")]});
+R("r-tapioca","Tapioca de queijo coalho",{min:15,exige:["fogo"],
+  ing:[I(1.5,"xíc","goma de tapioca hidratada"),I(150,"g","queijo coalho ralado"),I(1,"c. sopa","manteiga")],ut:["Frigideira antiaderente","Peneira","Espátula"],
+  passos:[P("Aqueça a frigideira seca, sem gordura.",2,60),
+    P("Peneire meia xícara de goma direto na frigideira, cobrindo o fundo por igual.",2,60,"os grãos se uniram num disco que desliza inteiro"),
+    P("Vire o disco, espalhe queijo em uma metade e dobre.",1,60,"queijo derretido"),
+    P("Passe um pouco de manteiga por cima e repita com o resto da goma.")]});
+R("r-cuscuz","Cuscuz nordestino com ovo",{min:25,exige:["medir","fritar"],
+  ing:[I(1.5,"xíc","flocão de milho"),I(.75,"xíc","água"),I(.5,"c. chá","sal"),I(1,"c. sopa","manteiga"),I(3,"","ovos"),I(1,"c. sopa","óleo")],ut:["Cuscuzeira","Tigela","Frigideira com tampa"],
+  passos:[P("Na tigela, misture o flocão, o sal e a água com as mãos. Deixe hidratar.",null,600,"a farinha úmida forma um torrão quando apertada e se desfaz fácil"),
+    P("Ponha água na cuscuzeira até abaixo do cesto. Passe o flocão para o cesto sem apertar e tampe."),
+    P("Leve ao fogo e conte o tempo depois que o vapor começar a sair.",2,600,"cheiro de milho cozido e cuscuz firme ao toque"),
+    P("Frite os ovos como na aula do ovo frito.",2,180,"clara firme, gema mole"),
+    P("Desenforme o cuscuz, espalhe a manteiga por cima e sirva com os ovos.")]});
+R("r-mexido-tomate","Ovos mexidos com tomate e queijo",{min:15,exige:["brando","picar"],
+  ing:[I(6,"","ovos"),I(1,"","tomate sem sementes picado"),I(.5,"","cebola pequena picada miúda"),I(80,"g","queijo coalho em cubinhos"),I(1,"c. sopa","manteiga"),I(.5,"c. chá","sal")],ut:["Frigideira antiaderente","Espátula","Tigela"],
+  passos:[P("Bata os ovos com o sal."),
+    P("Derreta a manteiga e amoleça a cebola e o tomate.",2,120,"cebola macia, tomate começando a soltar caldo"),
+    P("Baixe o fogo, junte os ovos e o queijo e mexa devagar, das bordas para o centro.",1,180,"coalhos grandes, ainda brilhantes"),
+    P("Tire do fogo e sirva na hora.")]});
+R("r-sanduiche-ovo","Sanduíche de ovo na chapa",{min:15,exige:["fritar","organizar"],
+  ing:[I(3,"","pães franceses"),I(3,"","ovos"),I(3,"","fatias de queijo muçarela"),I(1,"","tomate em rodelas"),I(1,"c. sopa","manteiga"),I(1,"c. sopa","óleo"),I(null,"","sal")],ut:["Frigideira com tampa","Espátula"],
+  passos:[P("Abra os pães, passe manteiga e doure o miolo na frigideira. Reserve.",2,120,"miolo dourado"),
+    P("Aqueça o óleo e frite os ovos, um ao lado do outro.",2,60),
+    P("Salgue, ponha uma fatia de queijo sobre cada ovo, baixe o fogo e tampe.",1,120,"clara firme e queijo derretido"),
+    P("Monte cada pão com o ovo e as rodelas de tomate.")]});
+R("r-salada-pepino","Salada de tomate, pepino e cebola",{min:15,exige:["faca","temperar-cru"],
+  ing:[I(3,"","tomates em gomos"),I(1,"","pepino em rodelas"),I(.5,"","cebola roxa em fatias finas"),I(1,"c. sopa","vinagre"),I(3,"c. sopa","azeite"),I(.5,"c. chá","sal"),I(1,"c. chá","orégano")],ut:["Faca e tábua","Tigela"],
+  passos:[P("Corte os tomates, o pepino e a cebola. Deixe a cebola dez minutos em água fria e escorra, para suavizar.",null,600),
+    P("Dissolva o sal no vinagre e bata com o azeite e o orégano."),
+    P("Misture tudo só na hora de servir e prove.",null,null,"cada pedaço brilha, sem poça no fundo")]});
+R("r-arroz-alho","Arroz de alho tostado",{min:30,exige:["refogar","absorcao"],
+  ing:[I(1.5,"xíc","arroz branco"),I(3,"xíc","água quente"),I(6,"dente","alho fatiado"),I(2,"c. sopa","óleo"),I(1,"c. chá","sal"),I(2,"c. sopa","cheiro-verde picado")],ut:["Panela média com tampa","Colher de pau","Garfo"],
+  passos:[P("Ponha o óleo e o alho na panela fria e leve ao fogo, mexendo.",1,180,"alho dourado claro"),
+    P("Tire metade do alho com uma colher e reserve. Junte o arroz e mexa.",2,60,"grãos brilhantes"),
+    P("Junte a água quente e o sal, e prove a água.",3,null,"ferveu, levemente salgada"),
+    P("Fogo baixo, tampa com fresta, sem mexer.",1,900,"furinhos, sem som de água"),
+    P("Descanse tampado, solte com o garfo e espalhe o alho reservado e o cheiro-verde por cima.",null,300)]});
+R("r-baiao","Baião de dois com queijo coalho",{min:60,exige:["pressao","absorcao","refogar"],
+  ing:[I(1,"xíc","feijão-fradinho ou feijão-verde"),I(1,"xíc","arroz branco"),I(200,"g","queijo coalho em cubos"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(2,"c. sopa","manteiga"),I(1,"c. chá","sal"),I(3,"c. sopa","coentro picado")],ut:["Panela de pressão","Panela larga com tampa","Concha","Xícara de medida"],
+  passos:[P("Cozinhe o feijão na pressão com quatro xícaras de água.",1,720,"12 minutos depois de pegar pressão; espere o pino baixar sozinho"),
+    P("Escorra o feijão guardando o caldo. Meça duas xícaras do caldo; complete com água quente se faltar."),
+    P("Na panela larga, refogue a cebola na manteiga, depois o alho.",2,150,"cebola macia"),
+    P("Junte o arroz, mexa, e junte o caldo medido, o feijão e o sal.",3,null,"ferveu"),
+    P("Fogo baixo, tampa com fresta, sem mexer.",1,900,"arroz macio e quase sem caldo"),
+    P("Espalhe o queijo e o coentro por cima, tampe e desligue.",null,180,"queijo amolecido")]});
+R("r-ovos-no-molho","Ovos no molho de tomate",{min:35,exige:["refogar","reduzir"],
+  ing:[I(6,"","ovos"),I(800,"g","tomate pelado em lata"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(.5,"","pimentão picado"),I(1,"c. chá","cominho"),I(3,"c. sopa","azeite"),I(1,"c. chá","sal"),I(2,"c. sopa","coentro picado")],ut:["Frigideira funda com tampa","Colher de pau"],
+  passos:[P("Refogue a cebola e o pimentão no azeite, depois o alho e o cominho.",2,240,"cebola macia"),
+    P("Junte o tomate amassado e o sal e deixe reduzir sem tampa.",1,900,"molho grosso; a colher abre caminho no fundo"),
+    P("Abra seis covinhas no molho com a colher e quebre um ovo em cada."),
+    P("Tampe e cozinhe.",1,300,"claras firmes, gemas ainda moles"),
+    P("Espalhe o coentro e sirva com pão.")]});
+R("r-macarrao-atum","Macarrão com atum e tomate",{min:30,exige:["al-dente","reduzir"],
+  ing:[I(300,"g","espaguete ou penne"),I(2,"","latas de atum escorrido"),I(400,"g","tomate pelado em lata"),I(3,"dente","alho picado"),I(3,"c. sopa","azeite"),I(1,"c. chá","sal"),I(2,"c. sopa","salsinha picada")],ut:["Panela grande","Frigideira grande","Escorredor"],
+  passos:[P("Ponha a água da massa para ferver e salgue.",3),
+    P("Doure o alho no azeite, mexendo sem parar.",2,60,"cheiro de alho e ele ainda claro"),
+    P("Junte o tomate amassado e o sal e reduza.",1,600,"molho encorpado"),
+    P("Cozinhe a massa um minuto a menos que a embalagem. Reserve uma xícara da água.",3,540,"macia com leve resistência"),
+    P("Junte o atum ao molho, depois a massa e um pouco da água reservada.",2,60,"molho gruda na massa"),
+    P("Prove, acerte o sal e junte a salsinha.")]});
+R("r-branco-brocolis","Macarrão ao molho branco com brócolis",{min:35,exige:["roux","al-dente","vapor"],
+  ing:[I(300,"g","macarrão parafuso"),I(1,"","brócolis em buquês"),I(2,"c. sopa","manteiga"),I(2,"c. sopa","farinha de trigo"),I(500,"ml","leite"),I(50,"g","queijo parmesão ralado"),I(1,"c. chá","sal")],ut:["Panela grande","Panela média","Cesto de vapor","Batedor de arame"],
+  passos:[P("Cozinhe o brócolis no vapor.",2,240,"verde vivo, leve resistência"),
+    P("Faça o molho branco: manteiga e farinha em fogo baixo por dois minutos, leite aos poucos, e ferva mexendo até engrossar.",2,420,"cobre as costas da colher"),
+    P("Cozinhe a massa em água fervente e salgada, um minuto a menos que a embalagem.",3,540,"macia com leve resistência"),
+    P("Misture a massa, o brócolis, o queijo e o sal ao molho. Prove.")]});
+R("r-bolonhesa","Macarrão à bolonhesa",{min:50,exige:["dourar","reduzir","al-dente"],
+  ing:[I(300,"g","espaguete"),I(400,"g","carne moída"),I(800,"g","tomate pelado em lata"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(1,"","cenoura ralada"),I(2,"c. sopa","azeite"),I(1.5,"c. chá","sal"),I(50,"g","queijo parmesão ralado")],ut:["Panela larga","Panela grande","Escorredor","Colher de pau"],
+  passos:[P("Doure a carne no azeite, em panela larga, até a água secar.",3,480,"carne marrom, som de fritura"),
+    P("Junte a cebola, a cenoura e o alho e refogue.",2,180,"cebola macia"),
+    P("Junte o tomate amassado e o sal e reduza sem tampa, mexendo de vez em quando.",1,1500,"molho grosso e escuro"),
+    P("Cozinhe o espaguete um minuto a menos que a embalagem.",3,540,"macio com leve resistência"),
+    P("Misture a massa ao molho e sirva com o queijo.")]});
+R("r-frango-acebolado","Frango acebolado",{min:35,exige:["grelhar"],
+  ing:[I(500,"g","filés de peito de frango em tiras grossas"),I(2,"","cebolas em rodelas"),I(2,"dente","alho amassado"),I(1,"","limão"),I(2,"c. sopa","azeite"),I(1,"c. chá","sal")],ut:["Frigideira grande","Pegador","Prato"],
+  passos:[P("Tempere o frango com alho, limão e sal. Deixe descansar e lave as mãos e a tábua.",null,600),
+    P("Seque as tiras e grelhe no azeite, sem encher a frigideira.",2,360,"douradas; uma tira cortada está branca por inteiro"),
+    P("Passe o frango para o prato. Na mesma frigideira, cozinhe as cebolas com uma pitada de sal.",2,300,"macias e douradas"),
+    P("Volte o frango, junte duas colheres de sopa de água e raspe o fundo.",2,60)]});
+R("r-hamburguer","Hambúrguer caseiro",{min:30,exige:["selar"],
+  ing:[I(450,"g","carne moída com um pouco de gordura","acém ou fraldinha"),I(3,"","pães de hambúrguer"),I(3,"","fatias de queijo"),I(1,"","tomate em rodelas"),I(3,"","folhas de alface"),I(1,"c. sopa","óleo"),I(1,"c. chá","sal")],ut:["Frigideira pesada com tampa","Espátula larga"],
+  passos:[P("Divida a carne em três, molde discos de dois centímetros de altura sem apertar demais e faça uma covinha no centro com o polegar."),
+    P("Aqueça a frigideira com o óleo.",3,120,"primeiro fio de fumaça"),
+    P("Salgue os discos na hora e coloque na frigideira. Não aperte e não mexa.",3,180,"crosta marrom embaixo"),
+    P("Vire, ponha o queijo, baixe o fogo e tampe.",2,240,"queijo derretido e nenhum rosado no centro"),
+    P("Toste o miolo dos pães na frigideira e monte.",2,60)]});
+R("r-picadinho","Picadinho de carne com legumes",{min:70,exige:["selar","ensopar"],
+  ing:[I(500,"g","carne em cubos","acém ou patinho"),I(2,"","batatas em cubos"),I(1,"","cenoura em cubos"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(2,"","tomates picados"),I(2,"xíc","água quente"),I(2,"c. sopa","óleo"),I(1.5,"c. chá","sal"),I(2,"c. sopa","cheiro-verde picado")],ut:["Panela funda com tampa","Colher de pau","Prato"],
+  passos:[P("Seque a carne e sele em duas levas, no óleo bem quente. Reserve no prato.",3,360,"cubos dourados"),
+    P("Refogue a cebola, o alho e o tomate, raspando o fundo.",2,240,"tomate desmanchado"),
+    P("Volte a carne, junte a água e o sal, tampe.",1,1800,"carne quase macia"),
+    P("Junte a batata e a cenoura e cozinhe tampado.",1,1200,"legumes macios, carne desfiando no garfo, caldo encorpado"),
+    P("Prove o sal e junte o cheiro-verde.")]});
+R("r-batata-rustica","Batata rústica na airfryer",{min:35,exige:["assar"],
+  ing:[I(4,"","batatas com casca, bem lavadas"),I(2,"c. sopa","azeite"),I(1,"c. chá","sal"),I(1,"c. chá","páprica doce"),I(2,"dente","alho amassado")],ut:["Airfryer ou forno","Tigela"],
+  passos:[P("Corte cada batata em oito gomos e seque com um pano."),
+    P("Misture com o azeite, o sal, a páprica e o alho."),
+    P("Asse na airfryer a 200 graus, em uma camada só. No forno, 220 graus por o dobro do tempo.",null,720,"douradas embaixo"),
+    P("Sacuda o cesto e asse mais.",null,600,"douradas e crocantes, macias por dentro")]});
+R("r-yakisoba","Yakisoba simples de frango",{min:40,exige:["saltear","al-dente","grelhar"],
+  ing:[I(300,"g","macarrão para yakisoba ou espaguete"),I(300,"g","peito de frango em tiras"),I(1,"","cenoura em fatias finas"),I(2,"xíc","repolho em tiras"),I(1,"","brócolis pequeno em buquês"),I(1,"","cebola em gomos"),I(5,"c. sopa","molho shoyu"),I(1,"c. sopa","amido de milho"),I(2,"c. sopa","óleo"),I(1,"c. chá","açúcar")],ut:["Frigideira grande e funda","Panela grande","Escorredor","Pote"],
+  passos:[P("Cozinhe o macarrão um minuto a menos que a embalagem e escorra.",3,480,"macio com leve resistência"),
+    P("No pote, dissolva o amido e o açúcar no shoyu com uma xícara de água."),
+    P("Doure o frango em uma colher de óleo e reserve.",3,300,"dourado, branco por inteiro"),
+    P("Salteie a cenoura, o brócolis e a cebola no resto do óleo. Por último o repolho.",3,240,"legumes brilhantes e ainda firmes"),
+    P("Volte o frango, junte o molho mexido e ferva até engrossar.",2,120,"molho brilhante e grosso"),
+    P("Junte o macarrão e misture.",2,60)]});
+R("r-creme-abobora","Creme de abóbora",{min:45,exige:["ensopar","amassar"],
+  ing:[I(600,"g","abóbora cabotiá descascada em cubos"),I(1,"","cebola picada"),I(2,"dente","alho picado"),I(750,"ml","água quente"),I(2,"c. sopa","azeite"),I(1,"c. chá","sal"),I(100,"g","creme de leite","opcional")],ut:["Panela funda com tampa","Amassador ou liquidificador","Concha"],
+  passos:[P("Refogue a cebola no azeite, depois o alho.",2,150,"cebola macia"),
+    P("Junte a abóbora, a água e o sal.",3,null,"ferveu"),
+    P("Fogo baixo, tampado.",1,1200,"a abóbora desmancha na colher"),
+    P("Amasse na panela com o amassador. Se usar liquidificador, espere amornar, encha só até a metade e segure a tampa com um pano.",null,null,"creme liso"),
+    P("Volte ao fogo baixo, prove o sal e misture o creme de leite sem deixar ferver.",1,60)]});
+R("r-bolo-fuba","Bolo de fubá",{min:60,exige:["bolo"],
+  ing:[I(3,"","ovos"),I(1.5,"xíc","açúcar"),I(.5,"xíc","óleo"),I(1,"xíc","leite"),I(1.5,"xíc","fubá"),I(1,"xíc","farinha de trigo"),I(1,"c. sopa","fermento químico em pó"),I(1,"c. chá","erva-doce","opcional")],ut:["Liquidificador","Tigela","Forma com furo no meio","Peneira","Palito de dente"],
+  passos:[P("Ligue o forno a 180 graus. Unte a forma com manteiga e polvilhe fubá."),
+    P("Bata no liquidificador os ovos, o açúcar, o óleo e o leite.",null,120),
+    P("Na tigela, misture o fubá e a farinha peneirada com o líquido, só até a farinha sumir. Junte o fermento e a erva-doce."),
+    P("Asse sem abrir o forno nos primeiros 25 minutos.",null,2400,"o palito sai seco"),
+    P("Esfrie dez minutos e desenforme.",null,600)]});
+R("r-lasanha","Lasanha de carne",{min:100,exige:["dourar","reduzir","roux","gratinar"],
+  ing:[I(250,"g","massa de lasanha pré-cozida"),I(500,"g","carne moída"),I(800,"g","tomate pelado em lata"),I(1,"","cebola picada"),I(3,"dente","alho picado"),I(2,"c. sopa","manteiga"),I(2,"c. sopa","farinha de trigo"),I(500,"ml","leite"),I(300,"g","queijo muçarela fatiado"),I(2,"c. chá","sal"),I(1,"c. sopa","óleo")],ut:["Panela larga","Panela média","Refratário fundo","Papel-alumínio","Luva térmica"],
+  passos:[P("Doure a carne no óleo, em panela larga, até a água secar.",3,480,"carne marrom, som de fritura"),
+    P("Junte a cebola e o alho e refogue.",2,180,"cebola macia"),
+    P("Junte o tomate amassado e metade do sal e reduza sem tampa, mexendo de vez em quando.",1,1200,"molho grosso, mas ainda úmido"),
+    P("Faça o molho branco com a manteiga, a farinha, o leite e o resto do sal.",2,420,"cobre as costas da colher"),
+    P("Ligue o forno a 200 graus. No refratário, monte camadas: molho de carne, massa, molho branco, queijo. Repita e termine com molho branco e queijo."),
+    P("Cubra com papel-alumínio e asse.",null,1500,"a massa está macia ao furar com a faca"),
+    P("Tire o papel-alumínio e gratine.",null,600,"queijo dourado e borbulhando nas bordas"),
+    P("Deixe descansar antes de cortar.",null,600)]});
+R("r-moqueca","Moqueca simples de peixe",{min:40,exige:["refogar","ensopar"],
+  ing:[I(600,"g","filé de peixe branco em pedaços grandes","tilápia ou pescada"),I(1,"","cebola em rodelas"),I(1,"","pimentão em rodelas"),I(2,"","tomates em rodelas"),I(3,"dente","alho picado"),I(200,"ml","leite de coco"),I(1,"","limão"),I(3,"c. sopa","azeite"),I(1.5,"c. chá","sal"),I(4,"c. sopa","coentro picado")],ut:["Panela larga com tampa","Colher"],
+  passos:[P("Tempere o peixe com o limão e metade do sal. Deixe descansar.",null,600),
+    P("Refogue o alho e metade da cebola no azeite.",2,120,"cebola macia"),
+    P("Arrume por cima, em camadas, o peixe, o resto da cebola, o pimentão e o tomate. Junte o leite de coco e o resto do sal."),
+    P("Tampe e cozinhe sem mexer; só balance a panela.",1,900,"peixe opaco, soltando em lascas"),
+    P("Prove o caldo, acerte o sal e espalhe o coentro.")]});
+R("r-caldo-feijao","Caldo de feijão",{min:30,exige:["pressao","temperar-feijao"],
+  ing:[I(3,"xíc","feijão cozido com caldo"),I(1,"xíc","água quente"),I(.5,"","cebola picada"),I(3,"dente","alho picado"),I(2,"c. sopa","azeite"),I(1,"c. chá","sal"),I(2,"c. sopa","cheiro-verde picado")],ut:["Liquidificador","Panela média","Concha"],
+  passos:[P("Bata o feijão morno com a água no liquidificador, enchendo só até a metade e segurando a tampa com um pano.",null,60,"creme liso"),
+    P("Refogue a cebola e o alho no azeite.",2,150,"alho dourado claro"),
+    P("Junte o feijão batido e ferva em fogo baixo, mexendo e raspando o fundo.",1,600,"caldo grosso"),
+    P("Acerte o sal no final e sirva com o cheiro-verde.")]});
+R("r-panqueca","Panqueca de carne",{min:60,exige:["virar","dourar","reduzir"],
+  ing:[I(1,"xíc","farinha de trigo"),I(1,"xíc","leite"),I(2,"","ovos"),I(400,"g","carne moída"),I(400,"g","tomate pelado em lata"),I(1,"","cebola picada"),I(2,"dente","alho picado"),I(100,"g","queijo muçarela ralado"),I(2,"c. sopa","óleo"),I(1.5,"c. chá","sal")],ut:["Liquidificador","Frigideira antiaderente","Concha","Panela larga","Refratário"],
+  passos:[P("Bata a farinha, o leite, os ovos e uma pitada de sal no liquidificador. Deixe descansar.",null,600),
+    P("Doure a carne em uma colher de óleo até a água secar.",3,420,"carne marrom, som de fritura"),
+    P("Junte a cebola e o alho e refogue.",2,120,"cebola macia"),
+    P("Junte metade do tomate e o sal e reduza.",1,600,"recheio com molho curto"),
+    P("Unte a frigideira, despeje meia concha de massa e gire para cobrir o fundo.",2,60,"a borda solta e a superfície fica opaca"),
+    P("Vire com a espátula e doure o outro lado. Repita até acabar a massa.",2,30),
+    P("Recheie, enrole, arrume no refratário, cubra com o resto do tomate e o queijo."),
+    P("Leve ao forno a 220 graus.",null,600,"queijo derretido e dourado")]});
+R("r-fricasse","Fricassê de frango",{min:60,exige:["pressao","engrossar","gratinar"],
+  ing:[I(500,"g","peito de frango"),I(1,"","lata de milho escorrido"),I(200,"g","creme de leite"),I(200,"g","requeijão cremoso"),I(150,"g","queijo muçarela ralado"),I(.5,"","cebola picada"),I(1,"c. sopa","manteiga"),I(1,"c. chá","sal"),I(100,"g","batata palha")],ut:["Panela de pressão","Liquidificador","Panela média","Refratário","Dois garfos"],
+  passos:[P("Cozinhe o frango na pressão com três xícaras de água e metade do sal.",1,900,"15 minutos depois de pegar pressão; espere o pino baixar sozinho"),
+    P("Desfie o frango com dois garfos.",null,null,"fios soltos, brancos por inteiro"),
+    P("Bata no liquidificador o milho, o creme de leite e o requeijão."),
+    P("Refogue a cebola na manteiga, junte o frango e o creme batido. Aqueça em fogo baixo, sem ferver.",1,180,"creme quente e grosso"),
+    P("Passe para o refratário, cubra com o queijo e leve ao forno a 220 graus.",null,900,"queijo dourado e borbulhando"),
+    P("Espalhe a batata palha por cima na hora de servir.")]});
+/*CONTEUDO-FIM*/
+
+// ---------- utilitários ----------
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dataBR=k=>k?k.split("-").reverse().join("/"):"";
+const LS={
+  get(k,p){try{const v=localStorage.getItem("cozinha-"+k);return v==null?p:JSON.parse(v)}catch{return p}},
+  set(k,v){try{localStorage.setItem("cozinha-"+k,JSON.stringify(v))}catch{}},
+  del(k){try{localStorage.removeItem("cozinha-"+k)}catch{}}
+};
+
+function toast(msg,op={}){
+  const el=document.createElement("div");el.className="toast";el.innerHTML=`<span>${esc(msg)}</span>`;
+  const ac=op.undo?{rotulo:"Desfazer",fn:op.undo}:op.acao;
+  if(ac){const b=document.createElement("button");b.type="button";b.textContent=ac.rotulo;b.onclick=()=>{el.remove();ac.fn()};el.append(b)}
+  $("#toasts").append(el);setTimeout(()=>el.remove(),op.ms||(ac?8000:4500));
+}
+// Diálogo único do app. onOk devolve false para manter aberto; okLabel nulo deixa só "Fechar".
+// op.calmo: a confirmação desfaz algo, então não leva o tomate de "próxima ação".
+function openDlg(titulo,html,onOk,okLabel,op={}){
+  const d=$("#dlg");$("#dlg-tit").textContent=titulo;$("#dlg-corpo").innerHTML=html;
+  const ok=$("#dlg-ok"),nao=$("#dlg-nao");
+  ok.hidden=!onOk;ok.textContent=okLabel||"Salvar";nao.textContent=op.nao||(onOk?"Cancelar":"Fechar");
+  ok.className=op.calmo?"btn contorno":"btn acao";
+  ok.onclick=()=>{if(!onOk||onOk(d)!==false)d.close()};nao.onclick=()=>d.close();$("#dlg-x").onclick=()=>d.close();
+  $("#dlg-corpo").scrollTop=0;
+  if(!d.open)d.showModal();
+  return d;
+}
+
+// ---------- dados ----------
+const COLS=["progresso","receitas","favoritas","compras","conversas","config"];
+const S={};COLS.forEach(c=>S[c]={});
+let modo="carregando",db=null,SAMPLE=null;
+function aviso(t){const el=$("#aviso");el.textContent=t;el.hidden=!t}
+// Toda escrita passa por put/del: atualiza a tela primeiro, depois persiste.
+async function put(col,id,dados){
+  S[col]={...S[col],[id]:dados};refresh();
+  if(modo==="claude"){try{await db.collection(col).doc(id).set(dados)}catch(e){toast(e&&e.code==="quota_exceeded"?"Espaço cheio: apague receitas criadas antigas.":"Não salvou na sua conta. Tente de novo.")}}
+  else LS.set("local",S);
+}
+async function del(col,id){
+  const o={...S[col]};delete o[id];S[col]=o;refresh();
+  if(modo==="claude"){try{await db.collection(col).doc(id).delete()}catch{toast("Não apagou. Tente de novo.")}}
+  else LS.set("local",S);
+}
+async function initStore(){
+  const c=window.claude;
+  try{db=c?await c.use("db"):null}catch{db=null}
+  if(db){
+    modo="claude";const pend=new Set(COLS);
+    const t=setTimeout(()=>{if(pend.size)aviso("Seus dados ainda não chegaram. O que aparece pode estar desatualizado.")},10000);
+    COLS.forEach(col=>db.collection(col).onSnapshot(snap=>{
+      const o={};snap.docs.forEach(d=>o[d.id]=d.data());S[col]=o;
+      if(!snap.metadata.fromCache){pend.delete(col);if(!pend.size){clearTimeout(t);aviso("")}}
+      refresh();
+    },()=>{clearTimeout(t);aviso("Sem conexão com seus dados. O progresso pode não ser salvo agora.")}));
+  }else{
+    modo="local";const L=LS.get("local",null);
+    if(L)COLS.forEach(k=>{if(L[k]&&typeof L[k]==="object")S[k]=L[k]});
+    aviso("Modo local: o progresso fica só neste navegador, e a ajuda do Claude não está disponível.");
+  }
+  try{SAMPLE=c?await c.use("sample"):null}catch{SAMPLE=null}
+  refresh();
+}
+const porc=()=>{const p=S.config.geral&&S.config.geral.porcoes;return p>=1&&p<=6?p:3};
+
+// ---------- regras do curso ----------
+const ORDEM=MODULOS.flatMap(m=>m.aulas);
+function estadoAula(id){const p=S.progresso[id];return p&&p.estado?p.estado:"nova"}
+const sabe=id=>{const e=estadoAula(id);return e==="feita"||e==="pulada"};
+function proximaAula(){return ORDEM.find(id=>estadoAula(id)==="nova")||ORDEM.find(id=>estadoAula(id)==="repetir")||null}
+function tecnicasSabidas(){const s=new Set();ORDEM.forEach(id=>{if(sabe(id))AULAS[id].ensina.forEach(t=>s.add(t))});return s}
+function avaliar(id,nota,anotacao){
+  if(LS.get("pendente",null)===id)LS.del("pendente");
+  const p=S.progresso[id]||{};
+  if(!AULAS[id]){put("progresso",id,{...p,estado:"feita",nota,anotacao:anotacao||"",data:hoje(),vezes:(p.vezes||0)+1});toast(nota==="bom"?"Prato feito. Bom apetite!":"Anotado. Da próxima vez, confira os sinais de pronto com calma.");return}
+  const estado=nota==="bom"||p.estado==="feita"?"feita":"repetir";
+  const antes=moduloFeito(AULAS[id].modulo),tecAntes=tecnicasSabidas(),livroAntes=new Set(LIVRO.filter(aberta).map(r=>r.id));
+  put("progresso",id,{...p,estado,nota,anotacao:anotacao||"",data:hoje(),vezes:(p.vezes||0)+1,diagnostico:""});
+  const mod=MODULOS.find(m=>m.id===AULAS[id].modulo),fechouModulo=!antes&&moduloFeito(mod.id);
+  // Concluir uma aula pela primeira vez merece uma tela própria; repetir só confirma.
+  if(estado==="feita"&&p.estado!=="feita"){
+    const tec=[...tecnicasSabidas()].filter(t=>!tecAntes.has(t)).map(t=>TECNICAS[t].nome);
+    const abriu=LIVRO.filter(r=>aberta(r)&&!livroAntes.has(r.id));
+    setTimeout(()=>telaConcluida(id,tec,abriu,fechouModulo?mod:null),60);
+    return;
+  }
+  if(fechouModulo)toast(`Módulo concluído: ${mod.titulo}.`,SAMPLE?{acao:{rotulo:"Criar receita nova",fn:()=>AC["nova-receita"]()}}:{});
+  else toast(nota==="bom"?"Aula concluída.":"Anotado. A aula fica na lista para repetir.");
+}
+const listaE=xs=>xs.length<2?(xs[0]||""):xs.slice(0,-1).join(", ")+" e "+xs[xs.length-1];
+function telaConcluida(id,tec,abriu,mod){
+  const a=AULAS[id],prox=proximaAula(),primeira=ORDEM.filter(sabe).length===1,lista=listaE;
+  openDlg(primeira?"Seu primeiro prato":"Prato feito",`<p class="prosa">Você fez <b>${esc(a.receita.titulo||a.titulo)}</b>${primeira?" sozinho, do começo ao fim":""}.</p>
+    <ul class="ganhos">
+      ${tec.length?`<li><span>${tec.length>1?"Técnicas novas":"Técnica nova"}</span><b>${esc(lista(tec))}</b></li>`:""}
+      ${mod?`<li><span>Módulo concluído</span><b>${esc(mod.titulo)}</b></li>`:""}
+      ${abriu.length?`<li><span>Abriu no livro</span><b>${abriu.slice(0,3).map(r=>esc(r.titulo)).join(", ")}${abriu.length>3?` e mais ${abriu.length-3}`:""}</b></li>`:""}
+      ${prox?`<li><span>Próxima aula</span><b>${esc(AULAS[prox].titulo)}</b></li>`:""}
+    </ul>`,prox?()=>{go("aula",prox)}:null,prox?"Abrir a próxima aula":null,{nao:"Fechar"});
+}
+function pular(id){const p=S.progresso[id]||{};put("progresso",id,{...p,estado:"pulada",data:hoje()});toast("Aula marcada como já sabida.",{undo:()=>p.estado?put("progresso",id,p):del("progresso",id)})}
+function moduloFeito(mid){const m=MODULOS.find(x=>x.id===mid);return m.aulas.length>0&&m.aulas.every(sabe)}
+function aulaQueEnsina(t){return ORDEM.find(id=>AULAS[id].ensina.includes(t))||null}
+function aberta(r){if(!r.exige||S.receitas[r.id])return true;const s=tecnicasSabidas();return r.exige.every(t=>s.has(t))}
+function faltam(r){const s=tecnicasSabidas(),ids=[];(r.exige||[]).forEach(t=>{if(!s.has(t)){const a=aulaQueEnsina(t);if(a&&!ids.includes(a))ids.push(a)}});return ids}
+function receitaDe(id){return (AULAS[id]&&AULAS[id].receita)||LIVRO.find(r=>r.id===id)||S.receitas[id]||null}
+
+// ---------- receita: textos ----------
+const FOGO=["","fogo baixo","fogo médio","fogo alto"];
+const CHAMA='<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1c1 3.5 5 5.5 5 10.5A5 5 0 0 1 8 19a5 5 0 0 1-5-7.5c0-2 1.2-3 2-4.5.3 1.5 1 2.3 1.8 2.6C6.5 6.5 7 3.5 8 1z"/></svg>';
+function fogoHTML(n,g){return n?`<span class="fogo${g?" g":""}" role="img" aria-label="${FOGO[n]}">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}">${CHAMA}</i>`).join("")}<b>${FOGO[n]}</b></span>`:""}
+function fmtTempo(s){if(s<60)return s+" s";const m=Math.round(s/60);return m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"")}
+function fmtMin(m){return m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"")}
+function fmtNum(v,u,item){
+  if(u==="g"||u==="ml")return String(v>=100?Math.round(v/10)*10:v>=20?Math.round(v/5)*5:Math.max(1,Math.round(v)));
+  if(!u&&/^ovos?\b/i.test(item||""))return String(Math.max(1,Math.round(v)));
+  return escalar(v,1,1);
+}
+const un=(u,v)=>u==="dente"?(v>1?"dentes de":"dente de"):u;
+function ingHTML(i,p,base){const q=i.q==null?"":fmtNum(i.q*p/base,i.u,i.item);return esc([q,un(i.u,i.q*p/base),i.item].filter(Boolean).join(" "))+(i.obs?` <span class="obs">(${esc(i.obs)})</span>`:"")}
+function blocoReceita(r){
+  const p=porc();
+  return `<div class="rec-meta"><span class="tag">${fmtMin(r.minutos)}</span>
+    <span class="porc"><button class="iconbtn" data-ac="porc" data-d="-1" aria-label="Menos porções"${p<=1?" disabled":""}>−</button><b>${p} ${p>1?"porções":"porção"}</b><button class="iconbtn" data-ac="porc" data-d="1" aria-label="Mais porções"${p>=6?" disabled":""}>+</button></span></div>
+  <div class="duas">
+    <section class="sec"><h2 class="h-sec">Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${ingHTML(i,p,r.porcoes||3)}</li>`).join("")}</ul></section>
+    <section class="sec"><h2 class="h-sec">Utensílios</h2><ul class="uts">${(r.utensilios||[]).map(u=>`<li>${esc(u)}</li>`).join("")||'<li class="muted">Nada além do básico.</li>'}</ul></section>
+  </div>
+  <section class="sec"><h2 class="h-sec">Passos</h2><ol class="passos">${r.passos.map(s=>`<li><span>${esc(s.txt)}</span>${s.fogo||s.timer||s.pronto?`<span class="extra">${fogoHTML(s.fogo)}${s.timer?`<span>timer de ${fmtTempo(s.timer)}</span>`:""}${s.pronto?`<span class="sinal"><b>Pronto quando:</b> ${esc(s.pronto)}</span>`:""}</span>`:""}</li>`).join("")}</ol></section>`;
+}
+
+// ---------- rotas ----------
+const V={};let cur=null,curArg=null;
+const NAV=[["inicio","Início",'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>'],
+  ["curso","Curso",'<path d="M6 4v16M6 6h9l-2 3 2 3H6"/>'],
+  ["receitas","Receitas",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/>'],
+  ["compras","Compras",'<path d="M4 8h16l-2 11H6zM9 8l3-5 3 5"/>'],
+  ["tecnicas","Técnicas",'<path d="M4 20L15 9M13 4c4 0 7 3 7 7l-5 1-3-3z"/>']];
+function nav(){
+  const base=cur==="aula"?"curso":cur==="receita"?"receitas":cur;
+  $("#nav").innerHTML=NAV.map(([v,r,ic])=>`<button type="button" data-ac="go" data-v="${v}"${base===v?' aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${r}</button>`).join("");
+  $("#nav").hidden=cur==="cozinhar";
+}
+function rota(){const h=location.hash.slice(1);if(h.startsWith("aula-"))return["aula",h.slice(5)];if(h.startsWith("receita-"))return["receita",h.slice(8)];return[V[h]?h:"inicio",null]}
+function go(v,arg){const h=arg?v+"-"+arg:v;if(location.hash.slice(1)!==h)location.hash=h;else mostrar(v,arg)}
+function mostrar(v,arg){
+  if(cur==="cozinhar"&&v!=="cozinhar")dormir();
+  cur=v;curArg=arg;const el=$("#view");el.innerHTML="";
+  document.body.classList.toggle("cozinhando",v==="cozinhar");
+  V[v].mount(el,arg);V[v].update();nav();window.scrollTo(0,0);
+}
+function refresh(){if(cur)V[cur].update()}
+addEventListener("hashchange",()=>{const[v,a]=rota();mostrar(v,a)});
+
+// ---------- ações (um ouvinte só, por data-ac) ----------
+const AC={};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ac]");if(!b||b.disabled)return;const f=AC[b.dataset.ac];if(f)f(b.dataset,b,e)});
+AC.go=d=>go(d.v,d.id);
+AC.tema=()=>{const r=document.documentElement;const escuro=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=escuro?"light":"dark";LS.set("tema",r.dataset.theme)};
+AC.porc=d=>{const n=Math.min(6,Math.max(1,porc()+(+d.d)));put("config","geral",{...(S.config.geral||{}),porcoes:n})};
+AC.pular=d=>pular(d.id);
+AC.fav=d=>{if(S.favoritas[d.id])del("favoritas",d.id);else put("favoritas",d.id,{data:hoje()})};
+AC.avaliar=d=>dlgAvaliar(d.id);
+AC["compras-add"]=d=>{const r=receitaDe(d.id);if(r)paraCompras(r,porc())};
+
+// O registro começa sem resposta: "Ficou bom" precisa ser escolhido, não aceito por distração.
+function dlgAvaliar(id){
+  const p=S.progresso[id]||{},aula=!!AULAS[id];
+  openDlg("Como ficou?",`<div class="notas" role="radiogroup" aria-label="Como ficou o prato">
+    <label><input type="radio" name="nota" id="nota-bom" value="bom"><span>Ficou bom<small>${aula?"Eu serviria de novo. Conclui a aula.":"Eu serviria de novo."}</small></span></label>
+    <label><input type="radio" name="nota" id="nota-medio" value="medio"><span>Mais ou menos<small>Deu para comer, mas algo saiu do ponto.</small></span></label>
+    <label><input type="radio" name="nota" id="nota-errado" value="errado"><span>Deu errado<small>${aula?"Acontece. Fica na lista para repetir.":"Acontece. Anote o que houve para acertar da próxima."}</small></span></label></div>
+    <p class="nota erro" id="nota-erro" role="alert" hidden>Escolha uma das três opções para salvar.</p>
+    <label class="campo" for="nota-txt">O que aconteceu? (opcional)<textarea class="inp" id="nota-txt" placeholder="${esc(p.anotacao?"Da última vez: "+p.anotacao:"Ex.: o arroz ficou empapado no fundo")}"></textarea></label>`,
+  d=>{const n=$("input[name=nota]:checked",d);if(!n){$("#nota-erro",d).hidden=false;return false}avaliar(id,n.value,$("#nota-txt",d).value.trim().slice(0,500))},"Salvar");
+}
+// Aviso de prato terminado sem registro: aparece até ele dizer como ficou.
+function avisoPendente(id){
+  const pend=LS.get("pendente",null);if(!pend||(id&&pend!==id))return"";
+  const r=receitaDe(pend);if(!r)return"";
+  return `<div class="painel acoes" style="justify-content:space-between"><span>${id?"Você terminou este prato e ainda não disse como ficou.":`Você terminou <b>${esc(r.titulo)}</b> e ainda não disse como ficou.`}</span><button class="btn soft" data-ac="avaliar" data-id="${esc(pend)}">Registrar como ficou</button></div>`;
+}
+
+// ---------- Início ----------
+V.inicio={
+  mount(el){el.innerHTML='<div id="in-corpo" class="view"></div>'},
+  update(){
+    const h=new Date().getHours(),oi=h<5?"Boa noite":h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+    const feitas=ORDEM.filter(sabe).length,prox=proximaAula(),rep=ORDEM.filter(id=>estadoAula(id)==="repetir"&&id!==prox);
+    const pratos=Object.values(S.progresso).reduce((n,p)=>n+(p.vezes||0),0),tec=tecnicasSabidas().size;
+    const cz=CZ&&receitaDe(CZ.id);
+    let topo,depois="";
+    if(cz){
+      // No meio de uma refeição, a próxima coisa a fazer é voltar ao fogão.
+      const ts=CZ.timers||[],corre=ts.filter(t=>!t.tocou).sort((a,b)=>a.fim-b.fim)[0],acabou=ts.find(t=>t.tocou);
+      topo=`<section class="aro"><h2 class="h-pag">${esc(cz.titulo)}</h2>
+        <p class="meta">Você parou ${CZ.passo?`no passo ${CZ.passo} de ${cz.passos.length}`:"antes de começar"}.</p>
+        ${acabou?`<p class="tempo-inicio fim">O tempo do passo ${acabou.passo} acabou. Confira o ponto.</p>`:corre?`<p class="tempo-inicio">Timer do passo ${corre.passo}: <b data-tfim="${corre.fim}">${relogio(corre.fim-Date.now())}</b></p>`:""}
+        <div class="acoes"><button class="btn acao" data-ac="go" data-v="cozinhar">Continuar cozinhando</button></div></section>`;
+      if(prox)depois=`<div class="painel acoes" style="justify-content:space-between"><span>Próxima aula: <b>${esc(AULAS[prox].titulo)}</b></span><button class="btn soft" data-ac="go" data-v="aula" data-id="${prox}">Abrir a aula</button></div>`;
+    }else if(prox){const a=AULAS[prox],m=MODULOS.find(x=>x.id===a.modulo),novo=estadoAula(prox)==="nova";
+      topo=`<section class="aro"><h2 class="h-pag">${esc(a.titulo)}</h2>
+        <p class="meta">${novo?(feitas?"Próxima aula":"Sua primeira aula"):"Para repetir"} · ${esc(m.titulo)} · ${fmtMin(a.receita.minutos)}</p>
+        <p class="prosa">${esc(a.ideia.split(". ")[0])}.</p>
+        <div class="acoes"><button class="btn acao" data-ac="go" data-v="aula" data-id="${prox}">Abrir a aula</button></div></section>`}
+    else topo=`<section class="aro"><h2 class="h-pag">Você cozinha sozinho, Flavio.</h2><p class="prosa">Todas as aulas do curso estão feitas, e o livro de receitas está inteiro aberto.</p><div class="acoes"><button class="btn acao" data-ac="go" data-v="receitas">Abrir o livro</button></div></section>`;
+    $("#in-corpo").innerHTML=`<h1 class="h-pag">${oi}, Flavio</h1>
+      ${avisoPendente()}${topo}${depois}
+      ${!feitas&&!pratos?`<p class="nota prosa">Cada aula concluída vira uma técnica que você sabe, e as técnicas abrem receitas no livro.</p>`:`<section class="sec"><h2 class="h-sec">O que você já sabe</h2>
+        <div class="numeros"><div><b>${feitas} de ${ORDEM.length}</b><span>aulas</span></div><div><b>${tec}</b><span>técnicas</span></div><div><b>${pratos}</b><span>${pratos===1?"prato feito":"pratos feitos"}</span></div></div>
+        <div class="barra" role="img" aria-label="${feitas} de ${ORDEM.length} aulas"><i style="width:${ORDEM.length?feitas/ORDEM.length*100:0}%"></i></div></section>`}
+      ${rep.length?`<section class="sec"><h2 class="h-sec">Para repetir</h2><div class="lista">${rep.map(linhaAula).join("")}</div></section>`:""}`;
+  }
+};
+function linhaAula(id){
+  const a=AULAS[id],e=estadoAula(id),prox=proximaAula()===id&&e==="nova",p=S.progresso[id];
+  const sinal={feita:"✓",pulada:"✓",repetir:"↻",nova:""}[e];
+  const rot={feita:"feita",pulada:"já sabia",repetir:"repetir",nova:prox?"próxima":""}[e];
+  return `<button type="button" class="linha" data-ac="go" data-v="aula" data-id="${id}"><span class="marca-est ${prox?"prox":e}" aria-hidden="true">${sinal}</span>
+    <span class="cresce"><span class="t">${esc(a.titulo)}</span><br><span class="m">${fmtMin(a.receita.minutos)}${p&&p.vezes?` · feita ${p.vezes}×`:""}</span></span>
+    ${rot?`<span class="tag ${e==="repetir"?"warn":e==="nova"?"bad":"good"}">${rot}</span>`:""}</button>`;
+}
+
+// ---------- Curso ----------
+V.curso={
+  mount(el){el.innerHTML='<h1 class="h-pag">Curso</h1><div id="cu-corpo" class="view"></div>'},
+  update(){
+    // Com o curso em andamento, a próxima aula fica no topo em vez de escondida no meio dos módulos.
+    const prox=proximaAula(),feitas=ORDEM.filter(sabe).length,pm=prox&&MODULOS.find(x=>x.id===AULAS[prox].modulo);
+    const topo=prox&&feitas?`<div class="painel acoes" style="justify-content:space-between"><span>Próxima aula: <b>${esc(AULAS[prox].titulo)}</b><br><span class="nota">Módulo ${MODULOS.indexOf(pm)+1}: ${esc(pm.titulo)}</span></span><button class="btn acao" data-ac="go" data-v="aula" data-id="${prox}">Abrir a aula</button></div>`:"";
+    $("#cu-corpo").innerHTML=topo+MODULOS.map((m,i)=>{const f=m.aulas.filter(sabe).length;
+      return `<section class="sec"><div class="sec-topo"><h2 class="h-sec">${i+1}. ${esc(m.titulo)}</h2><span class="nota">${m.aulas.length?`${f} de ${m.aulas.length}`:"em breve"}</span></div>
+        <p class="nota prosa">${esc(m.resumo)}</p>${m.aulas.length?`<div class="lista">${m.aulas.map(linhaAula).join("")}</div>`:""}</section>`}).join("");
+  }
+};
+
+// ---------- Aula ----------
+const DG={busy:null};
+V.aula={
+  mount(el,id){
+    if(!AULAS[id]){el.innerHTML='<p class="vazio">Essa aula não existe. <button class="linkbtn" data-ac="go" data-v="curso">Ver o curso</button></p>';return}
+    el.innerHTML='<div id="au-corpo" class="view"></div>';
+  },
+  update(){
+    const a=AULAS[curArg],box=$("#au-corpo");if(!a||!box)return;
+    const m=MODULOS.find(x=>x.id===a.modulo),e=estadoAula(a.id),p=S.progresso[a.id]||{};
+    const notaTxt={bom:"Ficou bom",medio:"Mais ou menos",errado:"Deu errado"}[p.nota];
+    box.innerHTML=`<div class="cab"><button class="linkbtn voltar" data-ac="go" data-v="curso">← Curso</button>
+        <h1 class="h-pag">${esc(a.titulo)}</h1><p class="meta">Módulo ${MODULOS.indexOf(m)+1}: ${esc(m.titulo)}</p>
+        <p class="meta">Você aprende: ${esc(listaE(a.ensina.map(t=>TECNICAS[t].nome)))}</p></div>
+      ${avisoPendente(a.id)}
+      ${p.vezes?`<div class="hist ${e==="repetir"?"repetir":""}"><b>${notaTxt||"Feita"} em ${dataBR(p.data)}${p.vezes>1?` · ${p.vezes} vezes`:""}</b>
+        ${p.anotacao?`<span>“${esc(p.anotacao)}”</span>`:""}
+        ${DG.busy===a.id?`<div class="diag" id="au-diag">Pensando…</div>`:p.diagnostico?`<div class="diag">${esc(p.diagnostico)}</div>`:""}
+        ${SAMPLE&&p.nota&&p.nota!=="bom"&&!p.diagnostico&&DG.busy!==a.id?`<div><button class="btn soft sm" data-ac="diag" data-id="${a.id}">Perguntar ao Claude o que deu errado</button></div>`:""}</div>`:""}
+      <section class="sec"><h2 class="h-sec">A ideia</h2><div class="prosa"><p>${esc(a.ideia)}</p></div></section>
+      <section class="sec"><h2 class="h-sec">O que observar</h2><ul class="observar prosa">${a.observar.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></section>
+      <div class="acoes"><button class="btn acao" data-ac="cozinhar" data-id="${a.id}">${CZ&&CZ.id===a.id&&CZ.passo>0?"Continuar cozinhando":"Cozinhar agora"}</button>
+        <button class="btn soft" data-ac="compras-add" data-id="${a.id}">Pôr na lista de compras</button>
+        ${SAMPLE?`<button class="btn soft" data-ac="duvida" data-id="${a.id}">Tirar uma dúvida</button>`:""}</div>
+      ${blocoReceita(a.receita)}
+      <section class="sec"><h2 class="h-sec">Se der errado</h2><ul class="erros prosa">${a.erros.map(x=>`<li><b>${esc(x.problema)}</b>${esc(x.conserto)}</li>`).join("")}</ul></section>
+      <div class="acoes"><button class="btn contorno" data-ac="avaliar" data-id="${a.id}">${p.vezes?"Fiz de novo: registrar":"Já cozinhei: registrar como ficou"}</button>
+        ${e==="nova"?`<button class="btn contorno" data-ac="pular" data-id="${a.id}">Já sei fazer isso</button>`:""}</div>`;
+  }
+};
+
+// ---------- Receitas ----------
+const RC={aba:(a=>a==="fechadas"?"proximas":a)(LS.get("aba","abertas")),busy:false};
+AC.aba=d=>{RC.aba=d.a;LS.set("aba",d.a);refresh()};
+function linhaReceita(r,fechada){
+  const p=S.progresso[r.id],f=fechada?faltam(r):[];
+  return `<button type="button" class="linha" data-ac="go" data-v="receita" data-id="${esc(r.id)}"><span class="cresce"><span class="t">${esc(r.titulo)}</span><br>
+    <span class="m">${fmtMin(r.minutos)}${fechada?` · falta: ${f.map(id=>esc(AULAS[id].titulo)).join(", ")}`:p&&p.vezes?` · feita ${p.vezes}×`:""}</span></span>
+    ${S.favoritas[r.id]?'<span class="tag good">favorita</span>':""}${S.receitas[r.id]?'<span class="tag">do Claude</span>':""}</button>`;
+}
+V.receitas={
+  mount(el){el.innerHTML='<h1 class="h-pag">Receitas</h1><div id="rc-corpo" class="view"></div>'},
+  update(){
+    const abertas=LIVRO.filter(aberta),fechadas=LIVRO.filter(r=>!aberta(r)),criadas=Object.values(S.receitas).sort((a,b)=>(b.criada||"").localeCompare(a.criada||""));
+    const favs=Object.keys(S.favoritas).map(receitaDe).filter(Boolean);
+    const n=k=>`<span class="n">${k}</span>`;
+    const abas=[["abertas",`Abertas${n(abertas.length)}`],["favoritas",`Favoritas${n(favs.length)}`],["criadas",`Criadas${n(criadas.length)}`],["proximas",`Próximas${n(fechadas.length)}`]];
+    if(!abas.some(([a])=>a===RC.aba))RC.aba="abertas";
+    let corpo;
+    if(RC.aba==="proximas")corpo=fechadas.length?`<p class="nota prosa">Estas receitas abrem quando você concluir as aulas das técnicas que elas usam. Dá para ver e cozinhar antes, se quiser.</p><div class="lista">${fechadas.map(r=>linhaReceita(r,true)).join("")}</div>`:'<p class="vazio">Nenhuma receita esperando: o livro inteiro está aberto.</p>';
+    else if(RC.aba==="criadas")corpo=`${SAMPLE?`<div class="acoes"><button class="btn acao" data-ac="nova-receita"${RC.busy?" disabled":""}>${RC.busy?"O Claude está escrevendo…":"Pedir receita nova ao Claude"}</button></div>`:""}
+      ${criadas.length?`<div class="lista">${criadas.map(r=>linhaReceita(r)).join("")}</div>`:`<p class="vazio">${SAMPLE?"Peça uma receita com o que você tem em casa. O Claude só usa técnicas que você já concluiu.":"As receitas criadas pelo Claude aparecem aqui quando você abre o app dentro do Claude."}</p>`}`;
+    else if(RC.aba==="favoritas")corpo=favs.length?`<div class="lista">${favs.map(r=>linhaReceita(r)).join("")}</div>`:'<p class="vazio">Marque uma receita como favorita para ela aparecer aqui.</p>';
+    else corpo=abertas.length?`<div class="lista">${abertas.map(r=>linhaReceita(r)).join("")}</div>`:'<p class="vazio">As receitas abrem conforme você conclui as aulas. A primeira abre depois das duas primeiras aulas do curso.</p>';
+    $("#rc-corpo").innerHTML=`<div class="abas" role="tablist" aria-label="Partes do livro">${abas.map(([a,r])=>`<button type="button" role="tab" id="aba-${a}" aria-controls="rc-painel" data-ac="aba" data-a="${a}" aria-selected="${RC.aba===a}" tabindex="${RC.aba===a?0:-1}">${r}</button>`).join("")}</div>
+      <div class="view" id="rc-painel" role="tabpanel" aria-labelledby="aba-${RC.aba}">${corpo}</div>`;
+  }
+};
+V.receita={
+  mount(el){el.innerHTML='<div id="re-corpo" class="view"></div>'},
+  update(){
+    const r=receitaDe(curArg),box=$("#re-corpo");if(!box)return;
+    if(!r){box.innerHTML=`<p class="vazio">${modo==="carregando"?"Carregando a receita…":"Essa receita não existe mais."} <button class="linkbtn" data-ac="go" data-v="receitas">Ver o livro</button></p>`;return}
+    const f=faltam(r),criada=!!S.receitas[r.id],p=S.progresso[r.id];
+    box.innerHTML=`<div class="cab"><button class="linkbtn voltar" data-ac="go" data-v="receitas">← Receitas</button>
+        <h1 class="h-pag">${esc(r.titulo)}</h1>${criada?`<p class="meta">Criada pelo Claude${r.origem?` · ${esc(r.origem)}`:""}</p>`:""}
+        ${r.exige&&r.exige.length?`<p class="meta">Técnicas: ${esc(listaE(r.exige.map(t=>TECNICAS[t]?TECNICAS[t].nome:t)))}</p>`:""}
+        ${p&&p.vezes?`<span class="nota">Você já fez ${p.vezes}×, a última em ${dataBR(p.data)}${p.nota?` (${{bom:"ficou bom",medio:"mais ou menos",errado:"deu errado"}[p.nota]})`:""}.</span>`:""}</div>
+      ${avisoPendente(r.id)}
+      ${!criada&&f.length?`<div class="painel"><b>Esta receita usa técnicas que você ainda não viu.</b><p class="nota">Aulas que faltam: ${f.map(id=>`<button class="linkbtn" data-ac="go" data-v="aula" data-id="${id}">${esc(AULAS[id].titulo)}</button>`).join(", ")}. Você pode cozinhar mesmo assim.</p></div>`:""}
+      <div class="acoes"><button class="btn acao" data-ac="cozinhar" data-id="${esc(r.id)}">${CZ&&CZ.id===r.id&&CZ.passo>0?"Continuar cozinhando":"Cozinhar agora"}</button>
+        <button class="btn soft" data-ac="compras-add" data-id="${esc(r.id)}">Pôr na lista de compras</button>
+        <button class="btn soft" data-ac="fav" data-id="${esc(r.id)}" aria-pressed="${!!S.favoritas[r.id]}">${S.favoritas[r.id]?"Tirar das favoritas":"Favoritar"}</button>
+        ${SAMPLE?`<button class="btn soft" data-ac="adaptar" data-id="${esc(r.id)}"${RC.busy?" disabled":""}>Adaptar com o Claude</button><button class="btn soft" data-ac="duvida" data-id="${esc(r.id)}">Tirar uma dúvida</button>`:""}
+        ${criada?`<button class="btn contorno" data-ac="apagar-receita" data-id="${esc(r.id)}">Apagar</button>`:""}</div>
+      ${blocoReceita(r)}`;
+  }
+};
+AC["apagar-receita"]=d=>{const r=S.receitas[d.id];if(!r)return;del("receitas",d.id);if(S.favoritas[d.id])del("favoritas",d.id);go("receitas");toast("Receita apagada.",{undo:()=>put("receitas",d.id,r)})};
+
+// ---------- Compras ----------
+const chave=(item,u)=>item.trim().toLowerCase()+"|"+(u||"");
+// No mercado se compra a cebola, não a cebola picada: o preparo sai do nome.
+const PREPARO=/\s+(bem\s+)?(picad|ralad|fatiad|cortad|amassad|esmagad|batid|derretid|peneirad|espremid|lavad|descascad|em cubos|em rodelas|em tiras|em pedaços|em fatias|em gomos|sem pele|sem semente)[\s\S]*$/i;
+const nomeCompra=item=>{const n=item.replace(PREPARO,"").trim();return n||item};
+// "2 cebolas", "3 limões": coisa contada acima de um vai para o plural na primeira palavra.
+const plural=(item,q,u)=>u||q==null||q<=1?item:item.replace(/^(\S+)/,w=>/s$/i.test(w)?w:/ão$/i.test(w)?w.slice(0,-2)+"ões":/[aeiou]$/i.test(w)?w+"s":/[rz]$/i.test(w)?w+"es":w);
+function paraCompras(r,p){
+  const base=r.porcoes||3;let n=0;const lista={...S.compras},fora=[];
+  r.ingredientes.forEach(i=>{
+    // Água, sal e óleo são da despensa: não entram na lista.
+    const b=i.item.match(/^(água|sal|óleo)(?=\s|$)/i);
+    if(b){const k=b[1].toLowerCase();if(!fora.includes(k))fora.push(k);return}
+    // Sem unidade é coisa contada (cebola, ovo): meia cebola na receita é uma cebola no mercado.
+    let q=i.q==null?null:i.q*p/base;if(q!=null&&!i.u)q=Math.ceil(q-0.001);i={...i,item:nomeCompra(i.item)};
+    const ja=Object.entries(lista).find(([,c])=>!c.feito&&chave(c.item,c.u)===chave(i.item,i.u));
+    if(ja){const c=ja[1];const novo={...c,q:c.q!=null&&q!=null?c.q+q:c.q??q,origem:c.origem&&c.origem!==r.titulo?"várias receitas":r.titulo};lista[ja[0]]=novo;put("compras",ja[0],novo)}
+    else{const id=uid()+n;const novo={item:i.item,q,u:i.u||"",feito:false,origem:r.titulo,ordem:Date.now()+n};lista[id]=novo;put("compras",id,novo)}
+    n++;
+  });
+  const e=a=>a.length<2?a[0]:a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+  const nota=fora.length?` ${e(fora).replace(/^./,c=>c.toUpperCase())} ${fora.length>1?"ficaram":"ficou"} de fora.`:"";
+  toast(`${n} ${n===1?"item":"itens"} na lista de compras.${nota}`,{acao:{rotulo:"Ver lista",fn:()=>go("compras")}});
+}
+V.compras={
+  mount(el){
+    el.innerHTML=`<h1 class="h-pag">Compras</h1>
+      <div class="frow"><input class="inp" id="cp-novo" placeholder="Acrescentar um item" aria-label="Novo item da lista" maxlength="80"><button class="btn acao" data-ac="compra-nova">Acrescentar</button></div>
+      <div id="cp-corpo" class="view"></div>`;
+    $("#cp-novo").addEventListener("keydown",e=>{if(e.key==="Enter")AC["compra-nova"]()});
+  },
+  update(){
+    const box=$("#cp-corpo");if(!box)return;
+    const itens=Object.entries(S.compras).sort((a,b)=>(a[1].ordem||0)-(b[1].ordem||0));
+    const lin=([id,c])=>`<div class="compra ${c.feito?"feito":""}"><label><input type="checkbox" id="cp-${esc(id)}" data-compra="${esc(id)}"${c.feito?" checked":""}><span>${esc([c.q==null?"":fmtNum(c.q,c.u,c.item),un(c.u,c.q),plural(c.item,c.q,c.u)].filter(Boolean).join(" "))}</span></label><button class="xbtn" data-ac="compra-del" data-id="${esc(id)}" aria-label="Tirar ${esc(c.item)} da lista">×</button></div>`;
+    const falta=itens.filter(x=>!x[1].feito),ok=itens.filter(x=>x[1].feito);
+    box.innerHTML=itens.length?`${falta.length?`<div class="lista">${falta.map(lin).join("")}</div>`:'<p class="vazio">Tudo comprado.</p>'}
+      ${ok.length?`<section class="sec"><div class="sec-topo"><h2 class="h-sec">No carrinho</h2><button class="linkbtn" data-ac="compras-limpar">Limpar os riscados</button></div><div class="lista">${ok.map(lin).join("")}</div></section>`:""}`
+      :'<p class="vazio">A lista está vazia. Abra uma aula ou receita e toque em “Pôr na lista de compras”.</p>';
+  }
+};
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.compra;if(id&&S.compras[id])put("compras",id,{...S.compras[id],feito:e.target.checked})});
+AC["compra-nova"]=()=>{const inp=$("#cp-novo"),t=inp.value.trim();if(!t)return;put("compras",uid(),{item:t.slice(0,80),q:null,u:"",feito:false,origem:"",ordem:Date.now()});inp.value="";inp.focus()};
+AC["compra-del"]=d=>{const c=S.compras[d.id];if(!c)return;del("compras",d.id);toast("Item tirado da lista.",{undo:()=>put("compras",d.id,c)})};
+AC["compras-limpar"]=()=>{const ok=Object.entries(S.compras).filter(x=>x[1].feito);ok.forEach(([id])=>del("compras",id));toast("Riscados apagados.",{undo:()=>ok.forEach(([id,c])=>put("compras",id,c))})};
+
+// ---------- Técnicas ----------
+const TC={q:""};
+V.tecnicas={
+  mount(el){
+    el.innerHTML=`<h1 class="h-pag">Técnicas</h1>
+      <input class="inp" id="tc-q" type="search" placeholder="Procurar: refogar, selar, al dente…" aria-label="Procurar uma técnica">
+      <div id="tc-corpo" class="view"></div>
+      <section class="sec"><h2 class="h-sec">Os três fogos</h2><div class="rolagem"><table class="med"><tbody>
+        <tr><td>${fogoHTML(1)}</td><td>Chama pequena. Líquidos tremem com poucas bolhas. Para ovo mexido, molhos e arroz depois de ferver.</td></tr>
+        <tr><td>${fogoHTML(2)}</td><td>Chama na metade. A gordura chia quando a comida entra. Para refogar, grelhar frango e fritar ovo.</td></tr>
+        <tr><td>${fogoHTML(3)}</td><td>Chama no máximo, sem passar da borda da panela. Para ferver água, selar carne e saltear rápido.</td></tr></tbody></table></div></section>
+      <section class="sec"><h2 class="h-sec">Medidas</h2><div class="rolagem"><table class="med"><thead><tr><th>Medida</th><th>Quanto é</th></tr></thead><tbody>
+        <tr><td>1 xícara (xíc)</td><td>240 ml. Encha e passe uma faca para nivelar.</td></tr>
+        <tr><td>1 colher de sopa (c. sopa)</td><td>15 ml, rasa. Três colheres de chá.</td></tr>
+        <tr><td>1 colher de chá (c. chá)</td><td>5 ml, rasa.</td></tr>
+        <tr><td>1 pitada</td><td>O que cabe entre o polegar e dois dedos.</td></tr>
+        <tr><td>1 xíc de arroz cru</td><td>Cerca de 185 g. Rende 3 xícaras cozido.</td></tr>
+        <tr><td>1 xíc de farinha de trigo</td><td>Cerca de 120 g.</td></tr>
+        <tr><td>1 xíc de açúcar</td><td>Cerca de 180 g.</td></tr>
+        <tr><td>1 dente de alho</td><td>Cerca de 1 colher de chá picado.</td></tr></tbody></table></div></section>
+      <section class="sec"><h2 class="h-sec">Ponto seguro</h2><ul class="observar prosa">
+        <li>Frango: branco por inteiro na parte mais grossa, com o suco transparente. Nenhum rosado.</li>
+        <li>Carne moída: sem nenhuma parte rosada.</li>
+        <li>Tábua e faca que tocaram carne crua: lave antes de cortar o que vai ser comido cru.</li>
+        <li>Panela de pressão: só abra quando o pino baixar sozinho e não sair mais vapor.</li></ul></section>`;
+    $("#tc-q").value=TC.q;$("#tc-q").addEventListener("input",e=>{TC.q=e.target.value;V.tecnicas.update()});
+  },
+  update(){
+    const box=$("#tc-corpo");if(!box)return;
+    const q=TC.q.trim().toLowerCase(),s=tecnicasSabidas();
+    const bate=([,t])=>!q||(t.nome+" "+t.def).toLowerCase().includes(q);
+    const linha=([id,t])=>{const a=aulaQueEnsina(id);
+      return `<div class="linha"><span class="marca-est ${s.has(id)?"feita":""}" aria-hidden="true">${s.has(id)?"✓":""}</span><span class="cresce"><span class="t">${esc(t.nome)}</span><br><span class="m">${esc(t.def)}</span>
+        ${a?`<br><button class="linkbtn" data-ac="go" data-v="aula" data-id="${a}">${s.has(id)?"Rever":"Aprender"} na aula “${esc(AULAS[a].titulo)}”</button>`:""}</span></div>`};
+    // Agrupadas pelo módulo da aula que ensina cada técnica, na ordem do curso.
+    const grupos=MODULOS.map((m,i)=>({i,m,L:Object.entries(TECNICAS).filter(x=>{const a=aulaQueEnsina(x[0]);return a&&AULAS[a].modulo===m.id&&bate(x)})})).filter(g=>g.L.length);
+    box.innerHTML=grupos.length?grupos.map(g=>`<section class="sec"><h2 class="h-sec">${g.i+1}. ${esc(g.m.titulo)}</h2><div class="lista">${g.L.map(linha).join("")}</div></section>`).join("")
+      :'<p class="vazio">Nenhuma técnica com esse nome.</p>';
+  }
+};
+
+// ---------- Modo cozinhar ----------
+// CZ fica no navegador: {id, passo (0 = separar tudo), porcoes, ok:{índice:true}, timers:[{rotulo, passo, fim, tocou}]}
+let CZ=LS.get("cozinhando",null),wl=null,audio=null;
+const salvaCZ=()=>CZ?LS.set("cozinhando",CZ):LS.del("cozinhando");
+async function acordar(){try{if(navigator.wakeLock&&cur==="cozinhar"&&document.visibilityState==="visible")wl=await navigator.wakeLock.request("screen")}catch{}}
+function dormir(){try{if(wl)wl.release()}catch{}wl=null}
+document.addEventListener("visibilitychange",()=>{acordar();tique()});
+function bip(){
+  try{if(!audio)return;const t0=audio.currentTime;[0,.35,.7].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.3,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.28);o.connect(g).connect(audio.destination);o.start(t0+d);o.stop(t0+d+.3)})}catch{}
+  try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch{}
+}
+function ligaSom(){try{if(!audio){const A=window.AudioContext||window.webkitAudioContext;if(A)audio=new A()}if(audio&&audio.state==="suspended")audio.resume()}catch{}}
+const relogio=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+// Nome curto de um passo, para identificar o timer: o começo da frase, cortado na primeira pausa.
+function resumoPasso(txt){const t=String(txt).split(/[.,;:]/)[0].trim();return t.length<=34?t:t.slice(0,32).replace(/\s+\S*$/,"")+"…"}
+// Os timers guardam o instante de término; o tique só lê o relógio, então aba em segundo plano não atrasa.
+function tique(){
+  if(!CZ||!CZ.timers||!CZ.timers.length)return;
+  const agora=Date.now(),r=receitaDe(CZ.id);let mudou=false;
+  // No modo cozinhar o aviso vermelho no topo já diz tudo; o toast só aparece fora dele.
+  CZ.timers.forEach(t=>{if(!t.tocou&&agora>=t.fim){t.tocou=true;mudou=true;bip();const s=r&&r.passos[t.passo-1];
+    if(cur!=="cozinhar")toast(`Acabou o tempo do passo ${t.passo}${r?` de ${r.titulo}`:""}.${s&&s.pronto?` Confira: ${s.pronto}.`:""}`,{ms:12000,acao:{rotulo:"Ver",fn:()=>go("cozinhar")}})}});
+  // Um diálogo aberto no fogão cobriria o aviso: o tempo que acabou fala mais alto.
+  if(mudou){salvaCZ();if(cur==="cozinhar"){const d=$("#dlg");if(d.open)d.close();V.cozinhar.update()}else if(cur==="inicio")refresh()}
+  $$("[data-tfim]").forEach(el=>{el.textContent=relogio(+el.dataset.tfim-agora)});
+}
+setInterval(tique,500);
+
+// Começar outra receita no meio de uma pergunta antes: trocar apaga o passo e os timers da atual.
+AC.cozinhar=d=>{
+  const nova=receitaDe(d.id);if(!nova)return;
+  ligaSom();
+  const velha=CZ&&CZ.id!==d.id&&receitaDe(CZ.id);
+  const comecar=()=>{CZ={id:d.id,passo:0,porcoes:porc(),ok:{},timers:[]};salvaCZ();go("cozinhar")};
+  if(velha&&(CZ.passo>0||CZ.timers.length)){
+    const correndo=CZ.timers.filter(t=>!t.tocou).length;
+    openDlg("Trocar de receita?",`<p>Você está no meio de <b>${esc(velha.titulo)}</b>${CZ.passo?`, no passo ${CZ.passo} de ${velha.passos.length}`:""}${correndo?`, com ${correndo>1?correndo+" timers correndo":"um timer correndo"}`:""}.</p><p>Se começar <b>${esc(nova.titulo)}</b>, esse progresso${CZ.timers.length?" e os timers":""} se perdem.</p>`,()=>{comecar()},"Trocar de receita",{calmo:true,nao:"Manter "+velha.titulo});
+    return;
+  }
+  if(!CZ||CZ.id!==d.id)return comecar();
+  salvaCZ();go("cozinhar");
+};
+AC["cz-sair"]=()=>{const id=CZ&&CZ.id;if(id&&AULAS[id])go("aula",id);else if(id)go("receita",id);else go("inicio")};
+function irPasso(k){
+  const r=CZ&&receitaDe(CZ.id);if(!r)return;
+  k=Math.max(0,Math.min(r.passos.length,k));if(k===CZ.passo)return;
+  CZ.passo=k;CZ.conf=null;salvaCZ();V.cozinhar.update();window.scrollTo(0,0);
+}
+const ultimoPasso=()=>{const r=CZ&&receitaDe(CZ.id);return !r||CZ.passo>=r.passos.length};
+AC["cz-ant"]=()=>{if(CZ)irPasso(CZ.passo-1)};
+AC["cz-prox"]=()=>{if(CZ){ligaSom();irPasso(CZ.passo+1)}};
+AC["cz-ir"]=d=>irPasso(+d.p);
+// Ao terminar, o prato fica "pendente" até ele dizer como ficou, mesmo se fechar o diálogo.
+AC["cz-fim"]=()=>{
+  const id=CZ&&CZ.id;if(!id)return;
+  CZ=null;salvaCZ();LS.set("pendente",id);
+  go(AULAS[id]?"aula":"receita",id);dlgAvaliar(id);
+};
+// Reiniciar um timer que está correndo pede um segundo toque em até 4 segundos.
+AC["cz-timer"]=()=>{
+  const r=CZ&&receitaDe(CZ.id);if(!r)return;const s=r.passos[CZ.passo-1];if(!s||!s.timer)return;
+  ligaSom();
+  const meu=CZ.timers.find(t=>t.passo===CZ.passo&&!t.tocou);
+  if(meu&&!(CZ.conf&&CZ.conf.passo===CZ.passo&&Date.now()-CZ.conf.em<4000)){
+    CZ.conf={passo:CZ.passo,em:Date.now()};V.cozinhar.update();
+    setTimeout(()=>{if(CZ&&CZ.conf&&Date.now()-CZ.conf.em>=4000){CZ.conf=null;if(cur==="cozinhar")V.cozinhar.update()}},4100);
+    return;
+  }
+  CZ.conf=null;
+  CZ.timers=CZ.timers.filter(t=>t.passo!==CZ.passo);
+  CZ.timers.push({passo:CZ.passo,nome:resumoPasso(s.txt),fim:Date.now()+s.timer*1000,tocou:false});
+  CZ.timers.sort((a,b)=>a.fim-b.fim);
+  salvaCZ();V.cozinhar.update();
+};
+// O sinal ainda não apareceu: mais um pouco no mesmo timer, sem recomeçar do zero.
+AC["timer-mais"]=d=>{
+  if(!CZ)return;const t=CZ.timers[+d.i];if(!t)return;ligaSom();
+  t.fim=Date.now()+(+d.m)*60000;t.tocou=false;CZ.timers.sort((a,b)=>a.fim-b.fim);salvaCZ();V.cozinhar.update();
+};
+AC["timer-x"]=d=>{
+  if(!CZ)return;const i=+d.i,t=CZ.timers[i];if(!t)return;
+  CZ.timers.splice(i,1);salvaCZ();V.cozinhar.update();
+  if(!t.tocou)toast(`Timer do passo ${t.passo} cancelado.`,{undo:()=>{if(!CZ)return;CZ.timers.push(t);CZ.timers.sort((a,b)=>a.fim-b.fim);salvaCZ();if(cur==="cozinhar")V.cozinhar.update()}});
+};
+AC["cz-ing"]=()=>{const r=CZ&&receitaDe(CZ.id);if(!r)return;openDlg("Ingredientes",`<ul class="ing">${r.ingredientes.map(i=>`<li>${ingHTML(i,CZ.porcoes,r.porcoes||3)}</li>`).join("")}</ul>`,null)};
+// Ajuda no fogão: o que pode dar errado nesta receita, sem sair do modo cozinhar.
+function errosDa(r){
+  if(AULAS[r.id])return{erros:AULAS[r.id].erros,obs:AULAS[r.id].observar};
+  const aulas=ORDEM.filter(id=>AULAS[id].ensina.some(t=>(r.exige||[]).includes(t)));
+  return{erros:aulas.flatMap(id=>AULAS[id].erros).slice(0,8),obs:[]};
+}
+// Os problemas que dividem palavras com o passo atual vêm primeiro: no passo de refogar, "o alho amargou" sobe.
+const semAcento=t=>String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const raizes=t=>new Set(semAcento(t).split(/[^a-z]+/).filter(w=>w.length>=4).map(w=>w.slice(0,5)));
+function ordenaPorPasso(erros,s){
+  const p=raizes(s.txt+" "+(s.pronto||""));
+  const nota=x=>[...raizes(x.problema+" "+x.conserto)].filter(w=>p.has(w)).length;
+  return erros.map((x,i)=>({x,i,n:nota(x)})).sort((a,b)=>b.n-a.n||a.i-b.i).map(o=>o.x);
+}
+// Só as regras de segurança que valem para esta receita.
+function pontoSeguro(r){
+  const t=semAcento(r.ingredientes.map(i=>i.item).join(" ")+" "+(r.utensilios||[]).join(" ")+" "+r.passos.map(s=>s.txt).join(" "));
+  const out=[];
+  if(/frango|carne|peito|coxa|file|bife|patinho|acem|musculo/.test(t))out.push("Frango e carne: nenhuma parte rosada por dentro. Na dúvida, corte o pedaço mais grosso e olhe.");
+  if(/pressao/.test(t))out.push("Panela de pressão: só abra quando o pino baixar sozinho e não sair mais vapor.");
+  if(/oleo|azeite|fritar|frite/.test(t))out.push("Óleo pegando fogo: desligue o fogo e tampe a panela. Nunca jogue água.");
+  if(/forno|refratario|assadeira|forma/.test(t))out.push("Forno: use luva para tirar e apoie a forma quente numa tábua, nunca direto na pia.");
+  if(/faca|pique|picad|corte|fatie/.test(t))out.push("Faca: dobre a ponta dos dedos da mão que segura o alimento e corte devagar.");
+  if(r.passos.some(s=>s.fogo)&&out.length<3)out.push("Antes de sair de perto do fogão, desligue o fogo.");
+  if(!out.length)out.push("Lave as mãos antes de começar e depois de mexer em ovo cru.");
+  return out;
+}
+AC["cz-ajuda"]=()=>{
+  const r=CZ&&receitaDe(CZ.id);if(!r)return;
+  const{erros:todos,obs}=errosDa(r),s=CZ.passo?r.passos[CZ.passo-1]:null;
+  const erros=s?ordenaPorPasso(todos,s):todos,seg=pontoSeguro(r);
+  openDlg("Deu problema?",`${s&&s.pronto?`<div class="cz-pronto"><span class="sobre">Este passo está pronto quando</span>${esc(s.pronto)}</div>`:""}
+    ${erros.length?`<section class="ajuda-sec"><h3>O que aconteceu?</h3><div class="sintomas">${erros.map(x=>`<details><summary>${esc(x.problema)}</summary><p>${esc(x.conserto)}</p></details>`).join("")}</div></section>`:""}
+    ${obs.length?`<section class="ajuda-sec"><div class="sintomas"><details><summary>O que observar nesta aula</summary><ul>${obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></details></div></section>`:""}
+    <section class="ajuda-sec"><h3>Ponto seguro</h3><ul>${seg.map(x=>`<li>${x}</li>`).join("")}</ul></section>
+    ${SAMPLE?`<div><button class="btn soft" type="button" data-ac="duvida" data-id="${esc(r.id)}">Perguntar ao Claude</button></div>`:""}`,null);
+};
+document.addEventListener("change",e=>{const i=e.target.dataset&&e.target.dataset.czok;if(i!=null&&CZ){CZ.ok=CZ.ok||{};CZ.ok[i]=e.target.checked;salvaCZ()}});
+// Teclado: setas trocam de passo no modo cozinhar e de aba em qualquer lista de abas.
+document.addEventListener("keydown",e=>{
+  const tab=e.target.closest&&e.target.closest('[role="tab"]');
+  if(tab&&["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){
+    e.preventDefault();const ts=$$('[role="tab"]',tab.parentElement);let i=ts.indexOf(tab);
+    i=e.key==="Home"?0:e.key==="End"?ts.length-1:(i+(e.key==="ArrowRight"?1:-1)+ts.length)%ts.length;
+    const id=ts[i].id;ts[i].click();setTimeout(()=>{const n=document.getElementById(id);if(n)n.focus()});return;
+  }
+  if(cur!=="cozinhar"||$("#dlg").open||(e.target.closest&&e.target.closest("input,textarea,select,button")))return;
+  if(e.key==="ArrowRight"&&!ultimoPasso()){e.preventDefault();AC["cz-prox"]()}
+  else if(e.key==="ArrowLeft"){e.preventDefault();AC["cz-ant"]()}
+});
+// Deslizar o dedo sobre o passo troca de passo; nunca termina a receita por engano.
+let toque=null;
+document.addEventListener("touchstart",e=>{toque=cur==="cozinhar"&&e.touches.length===1&&e.target.closest("#cz-corpo")?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+document.addEventListener("touchend",e=>{
+  if(!toque)return;const t=e.changedTouches[0],dx=t.clientX-toque.x,dy=t.clientY-toque.y;toque=null;
+  if(Math.abs(dx)<70||Math.abs(dy)>50)return;
+  if(dx<0){if(!ultimoPasso())AC["cz-prox"]()}else AC["cz-ant"]();
+},{passive:true});
+
+V.cozinhar={
+  mount(el){
+    el.innerHTML=`<header class="cz-topo"><button class="iconbtn" data-ac="cz-sair" aria-label="Sair do modo cozinhar">✕</button>
+        <div class="cz-tit"><b id="cz-nome"></b><span id="cz-prog"></span></div></header>
+      <div class="cz-timers" id="cz-timers"></div><main class="cz-corpo" id="cz-corpo"></main>
+      <footer class="cz-pe" id="cz-pe"><div class="cz-ferr"><button class="btn soft" data-ac="cz-ing">Ingredientes</button><button class="btn soft" data-ac="cz-ajuda">Deu problema?</button></div>
+        <div class="cz-nav"><button class="btn soft grande" data-ac="cz-ant" id="cz-ant">Anterior</button><button class="btn acao grande" data-ac="cz-prox" id="cz-prox">Próximo</button></div></footer>`;
+    acordar();
+  },
+  update(){
+    const box=$("#cz-corpo");if(!box)return;
+    const r=CZ&&receitaDe(CZ.id);
+    if(!r){box.innerHTML=`<p class="vazio">${CZ&&modo==="carregando"?"Carregando a receita…":"Nenhuma receita em andamento."} <button class="linkbtn" data-ac="go" data-v="inicio">Voltar ao início</button></p>`;$("#cz-pe").hidden=true;$("#cz-timers").innerHTML="";return}
+    $("#cz-pe").hidden=false;
+    const n=r.passos.length,k=CZ.passo,agora=Date.now();
+    $("#cz-nome").textContent=r.titulo;$("#cz-prog").textContent=k?`Passo ${k} de ${n}`:"Antes de começar";
+    // A pílula só mostra o tempo; cancelar é o × dela, com desfazer.
+    $("#cz-timers").innerHTML=CZ.timers.map((t,i)=>{const nome=t.nome||t.rotulo||"";
+      if(t.tocou){const s=r.passos[t.passo-1];
+        // Depois que ele já passou daquele passo, o aviso encolhe para uma linha e o passo atual volta a mandar.
+        if(t.passo<k)return `<div class="relogio fim curto" role="status"><span class="nome"><b>Passo ${t.passo}: acabou</b></span><button type="button" class="relogio-ir" data-ac="cz-ir" data-p="${t.passo}">Ver o passo</button><button type="button" class="relogio-x" data-ac="timer-x" data-i="${i}" aria-label="Dispensar o aviso do passo ${t.passo}">×</button></div>`;
+        return `<div class="relogio fim" role="status"><span class="nome"><b>Passo ${t.passo}: acabou o tempo</b><span>${esc(s&&s.pronto?"Confira: "+s.pronto:nome)}</span></span>${t.passo!==k?`<button type="button" class="relogio-ir" data-ac="cz-ir" data-p="${t.passo}">Ver o passo</button>`:""}<button type="button" class="relogio-x" data-ac="timer-x" data-i="${i}" aria-label="Dispensar o aviso do passo ${t.passo}">×</button>
+          <div class="relogio-mais"><span>Ainda não?</span><button type="button" class="relogio-ir" data-ac="timer-mais" data-i="${i}" data-m="1" aria-label="Mais 1 minuto no passo ${t.passo}">+1 min</button><button type="button" class="relogio-ir" data-ac="timer-mais" data-i="${i}" data-m="3" aria-label="Mais 3 minutos no passo ${t.passo}">+3 min</button></div></div>`}
+      // O passo que está na tela não precisa do próprio resumo; os outros, sim.
+      return `<div class="relogio"><span class="nome"><b>${t.passo===k?"Este passo":"Passo "+t.passo}</b>${t.passo===k?"":`<span>${esc(nome)}</span>`}</span><b class="tempo" role="timer" data-tfim="${t.fim}">${relogio(t.fim-agora)}</b><button type="button" class="relogio-x" data-ac="timer-x" data-i="${i}" aria-label="Cancelar o timer do passo ${t.passo}: ${esc(nome)}">×</button></div>`}).join("");
+    const ant=$("#cz-ant"),prox=$("#cz-prox");ant.disabled=k===0;
+    if(k===0){
+      box.innerHTML=`<h1 class="h-pag">Separe tudo antes de acender o fogo</h1><p class="nota">Para ${CZ.porcoes} ${CZ.porcoes>1?"porções":"porção"}. Leia os ${n} passos uma vez e marque o que já está na bancada. Para trocar de passo, toque em Próximo ou deslize o dedo para o lado.</p>
+        <ul class="cz-lista">${r.ingredientes.map((i,x)=>`<li><label><input type="checkbox" id="czi-${x}" data-czok="i${x}"${CZ.ok&&CZ.ok["i"+x]?" checked":""}><span>${ingHTML(i,CZ.porcoes,r.porcoes||3)}</span></label></li>`).join("")}
+        ${(r.utensilios||[]).map((u,x)=>`<li><label><input type="checkbox" id="czu-${x}" data-czok="u${x}"${CZ.ok&&CZ.ok["u"+x]?" checked":""}><span>${esc(u)}</span></label></li>`).join("")}</ul>
+        <ol class="passos">${r.passos.map(s=>`<li><span>${esc(s.txt)}</span></li>`).join("")}</ol>`;
+      prox.textContent="Começar";prox.dataset.ac="cz-prox";return;
+    }
+    const s=r.passos[k-1],meu=CZ.timers.find(t=>t.passo===k&&!t.tocou),acabou=CZ.timers.some(t=>t.passo===k&&t.tocou);
+    const conf=meu&&CZ.conf&&CZ.conf.passo===k&&agora-CZ.conf.em<4000;
+    box.innerHTML=`${s.fogo?`<div>${fogoHTML(s.fogo,true)}</div>`:""}
+      <p class="cz-passo">${esc(s.txt)}</p>
+      ${s.pronto?`<div class="cz-pronto${acabou?" agora":""}"><span class="sobre">Pronto quando</span>${esc(s.pronto)}</div>`:""}
+      ${s.timer?`<div><button class="btn contorno grande" style="flex:none" data-ac="cz-timer">${meu?(conf?"Toque de novo para reiniciar":"Timer correndo"):`Iniciar timer de ${fmtTempo(s.timer)}`}</button></div>`:""}`;
+    if(k===n){prox.textContent="Terminei";prox.dataset.ac="cz-fim"}else{prox.textContent="Próximo";prox.dataset.ac="cz-prox"}
+  }
+};
+
+// ---------- Claude dentro do app ----------
+const REGRAS=`Você é o professor de cozinha de um curso para um único aluno, o Flavio, que mora em Natal (RN) e está aprendendo a cozinhar do zero. Regras fixas:
+- Responda em português do Brasil, simples e direto, sem markdown.
+- O Flavio não come carne de porco nem derivados (bacon, linguiça de porco, presunto, calabresa, banha, toucinho). Nunca sugira esses ingredientes.
+- Segurança alimentar conservadora: frango e carne moída sempre totalmente cozidos; panela de pressão só se abre depois que o pino baixa sozinho; nada de improvisar com óleo quente.
+- Use só técnicas que ele já concluiu. Equipamento da casa: fogão, forno, airfryer, micro-ondas, panelas comuns e panela de pressão.`;
+const FORMATO=`Responda só com um objeto JSON, neste formato:
+{"titulo":string,"minutos":number,"exige":[ids de técnicas da lista acima],"ingredientes":[{"q":number ou null,"u":"xíc"|"c. sopa"|"c. chá"|"g"|"ml"|"dente"|"","item":string,"obs":string opcional}],"utensilios":[string],"passos":[{"txt":string,"fogo":null|1|2|3,"timer":segundos ou null,"pronto":string opcional}]}
+Quantidades para 3 pessoas. "q" é null para "a gosto". "fogo": 1 baixo, 2 médio, 3 alto, null quando o passo não vai ao fogo. Cada passo é uma ação só; em "pronto" diga o sinal de olho, ouvido ou nariz que mostra que o passo terminou. Entre 4 e 12 passos.`;
+function msgErro(e){const c=e&&e.code;return c==="cancelled"?"":c==="not_granted"||c==="sampling_disabled"||c==="capability_disabled"?"O Claude não está liberado nesta página.":c==="rate_limited"?"Muitos pedidos agora. Espere um pouco e tente de novo.":c==="session_expired"?"Entre de novo na sua conta para usar o Claude.":c==="refused"?"O Claude não respondeu a esse pedido. Tente pedir de outro jeito.":"O Claude não respondeu. Tente de novo."}
+function ctxReceita(r){return `${r.titulo} (${r.porcoes||3} porções)\nIngredientes: ${r.ingredientes.map(i=>[i.q==null?"":i.q,un(i.u,i.q),i.item].filter(Boolean).join(" ")).join("; ")}\nPassos:\n${r.passos.map((s,i)=>`${i+1}. ${s.txt}${s.fogo?` [${FOGO[s.fogo]}]`:""}${s.pronto?` (pronto quando: ${s.pronto})`:""}`).join("\n")}`}
+function listaTecnicas(){const s=tecnicasSabidas();return [...s].map(t=>`${t}: ${TECNICAS[t].nome}`).join("\n")||"(nenhuma ainda: só montar, misturar e esquentar)"}
+
+/*VALIDAR-INI*/
+const PORCO=/\bporcos?\b|su[ií]n[oa]|bacon|presunto|calabresa|\bbanha\b|lingui[cç]a|toucinho|torresmo|pernil|\blombo\b|salame|mortadela|salsicha|pancet+a|costelinha/i;
+// Aceita uma receita vinda do Claude só se estiver completa, dentro das técnicas concluídas e sem porco.
+function validarReceita(o){
+  if(!o||typeof o!=="object"||Array.isArray(o))return null;
+  const s=(v,n)=>String(v??"").trim().slice(0,n);
+  const titulo=s(o.titulo,80);if(!titulo)return null;
+  const sab=tecnicasSabidas(),exige=Array.isArray(o.exige)?o.exige.map(String):[];
+  if(exige.some(t=>!TECNICAS[t]||!sab.has(t)))return null;
+  const ingredientes=(Array.isArray(o.ingredientes)?o.ingredientes:[]).map(i=>i&&typeof i==="object"?{q:typeof i.q==="number"&&i.q>0&&isFinite(i.q)?i.q:null,u:s(i.u,16),item:s(i.item,80),...(i.obs?{obs:s(i.obs,80)}:{})}:null).filter(i=>i&&i.item).slice(0,30);
+  const passos=[];
+  for(const p of Array.isArray(o.passos)?o.passos:[]){
+    if(!p||typeof p!=="object")continue;
+    const fogo=p.fogo==null?null:p.fogo;if(![null,1,2,3].includes(fogo))return null;
+    const txt=s(p.txt,600);if(!txt)continue;
+    const timer=typeof p.timer==="number"&&isFinite(p.timer)&&p.timer>0?Math.min(Math.round(p.timer),14400):null;
+    passos.push({txt,fogo,timer,...(p.pronto?{pronto:s(p.pronto,200)}:{})});
+  }
+  if(!ingredientes.length||passos.length<2)return null;
+  const r={titulo,porcoes:3,minutos:Math.min(Math.max(Math.round(+o.minutos)||30,1),600),ingredientes,utensilios:(Array.isArray(o.utensilios)?o.utensilios:[]).map(u=>s(u,60)).filter(Boolean).slice(0,15),passos:passos.slice(0,25),exige};
+  if(PORCO.test(JSON.stringify([r.titulo,r.ingredientes,r.passos,r.utensilios])))return null;
+  return r;
+}
+/*VALIDAR-FIM*/
+
+async function criarReceita(prompt,origem){
+  if(!SAMPLE||RC.busy)return;
+  RC.busy=true;refresh();toast("O Claude está escrevendo a receita. Pode levar um minuto.");
+  try{
+    const o=await SAMPLE.json(prompt,{cache:false});
+    const r=validarReceita(o);
+    if(!r){toast("A receita veio incompleta ou fora do seu nível. Peça de novo.");return}
+    const id="g-"+uid();
+    await put("receitas",id,{...r,id,criada:new Date().toISOString(),origem});
+    toast(`Receita nova: ${r.titulo}.`,{acao:{rotulo:"Abrir",fn:()=>go("receita",id)}});
+  }catch(e){const m=e&&e.code==="invalid_json"?"A receita veio em formato estranho. Peça de novo.":msgErro(e);if(m)toast(m)}
+  finally{RC.busy=false;refresh()}
+}
+function receitaNova(pedido){return criarReceita(`${REGRAS}\n\nTécnicas que o Flavio já concluiu (id: nome):\n${listaTecnicas()}\n\nCrie UMA receita nova para ele, usando só essas técnicas.\nPedido dele: ${pedido||"uma receita diferente das que já fiz, no meu nível"}\n\n${FORMATO}`,"pedido seu")}
+function adaptar(r,pedido){return criarReceita(`${REGRAS}\n\nTécnicas que o Flavio já concluiu (id: nome):\n${listaTecnicas()}\n\nReceita original:\n${ctxReceita(r)}\n\nAdapte esta receita conforme o pedido, mantendo o que funciona e trocando só o necessário. Em "exige" use só ids da lista.\nPedido dele: ${pedido}\n\n${FORMATO}`,"adaptada de "+r.titulo)}
+AC["nova-receita"]=()=>{if(!SAMPLE)return;openDlg("Receita nova no seu nível",`<label class="campo" for="nr-txt">O que você quer cozinhar, ou o que tem em casa?<textarea class="inp" id="nr-txt" placeholder="Ex.: tenho frango, batata e cenoura. Quero algo para o jantar."></textarea></label><p class="nota">O Claude usa só as técnicas das aulas que você concluiu.</p>`,d=>{const t=$("#nr-txt",d).value.trim().slice(0,600);RC.aba="criadas";LS.set("aba","criadas");receitaNova(t)},"Criar receita")};
+AC.adaptar=d=>{const r=receitaDe(d.id);if(!r||!SAMPLE)return;openDlg("Adaptar: "+r.titulo,`<label class="campo" for="ad-txt">O que precisa mudar?<textarea class="inp" id="ad-txt" placeholder="Ex.: não tenho creme de leite. Ou: quero fazer na airfryer."></textarea></label><p class="nota">A versão adaptada entra no livro como uma receita nova; a original não muda.</p>`,dl=>{const t=$("#ad-txt",dl).value.trim().slice(0,600);if(!t)return false;adaptar(r,t)},"Adaptar")};
+
+AC.diag=async d=>{
+  const a=AULAS[d.id],p=S.progresso[d.id];if(!a||!p||!SAMPLE||DG.busy)return;
+  DG.busy=d.id;refresh();
+  try{
+    const {text}=await SAMPLE(`${REGRAS}\n\nO Flavio fez a aula "${a.titulo}" e avaliou o resultado como "${p.nota==="errado"?"deu errado":"mais ou menos"}".\nO que ele anotou: ${p.anotacao||"(não anotou nada)"}\n\nReceita da aula:\n${ctxReceita(a.receita)}\n\nErros comuns desta aula:\n${a.erros.map(x=>`- ${x.problema}: ${x.conserto}`).join("\n")}\n\nDiga, em no máximo 5 frases, a causa mais provável e o que ele deve mudar na próxima tentativa. Se a anotação não der para saber, diga o que observar da próxima vez.`,
+      {cache:false,onText:({text})=>{const el=$("#au-diag");if(el)el.textContent=text}});
+    DG.busy=null;const p2=S.progresso[d.id]||p;put("progresso",d.id,{...p2,diagnostico:text.slice(0,2000)});
+  }catch(e){DG.busy=null;refresh();const m=msgErro(e);if(m)toast(m)}
+};
+
+const DV={busy:false};
+AC.duvida=d=>{
+  const id=d.id||(CZ&&CZ.id),r=id&&receitaDe(id);if(!r||!SAMPLE)return;
+  const passo=cur==="cozinhar"&&CZ&&CZ.passo>0?CZ.passo:null;
+  const conv=()=>(S.conversas[id]&&S.conversas[id].msgs)||[];
+  openDlg("Dúvida: "+r.titulo,`<div class="chat" id="dv-chat"></div>
+    <div class="frow"><textarea class="inp" id="dv-txt" rows="2" style="min-height:52px" aria-label="Sua dúvida" placeholder="Ex.: o alho escureceu, continuo?"></textarea><button class="btn acao" id="dv-env" type="button">Perguntar</button></div>
+    <p class="nota" id="dv-st"></p>`,null);
+  const chat=$("#dv-chat"),st=$("#dv-st");
+  const pinta=()=>{chat.innerHTML=conv().slice(-8).map(m=>`<div class="bolha ${m.r==="u"?"u":"c"}">${esc(m.t)}</div>`).join("")||`<p class="nota">Pergunte o que quiser sobre ${passo?"este passo":"esta receita"}.</p>`;chat.scrollTop=chat.scrollHeight};
+  pinta();
+  $("#dv-env").onclick=async()=>{
+    const inp=$("#dv-txt"),t=inp.value.trim().slice(0,800);if(!t||DV.busy)return;
+    DV.busy=true;st.textContent="";inp.value="";
+    const hist=conv().slice(-10);
+    chat.insertAdjacentHTML("beforeend",`<div class="bolha u">${esc(t)}</div><div class="bolha c" id="dv-resp">Pensando…</div>`);chat.scrollTop=chat.scrollHeight;
+    const turnos=[{role:"user",content:`${REGRAS}\n\nReceita em andamento:\n${ctxReceita(r)}${passo?`\n\nEle está agora no passo ${passo}: ${r.passos[passo-1].txt}`:""}\n\nResponda às dúvidas dele em no máximo 6 frases curtas. Ele pode estar com a panela no fogo: comece pelo que fazer agora.`},
+      ...hist.map(m=>({role:m.r==="u"?"user":"assistant",content:m.t})),{role:"user",content:t}];
+    try{
+      const {text}=await SAMPLE(turnos,{cache:false,onText:({text})=>{const el=$("#dv-resp");if(el){el.textContent=text;chat.scrollTop=chat.scrollHeight}}});
+      await put("conversas",id,{msgs:[...hist,{r:"u",t},{r:"c",t:text.slice(0,3000)}].slice(-20),atualizada:hoje()});
+      if($("#dv-chat"))pinta();
+    }catch(e){const el=$("#dv-resp");if(el)el.remove();inp.value=t;st.textContent=msgErro(e)}
+    finally{DV.busy=false}
+  };
+};
+
+// ---------- início ----------
+const tema=LS.get("tema",null);if(tema==="dark"||tema==="light")document.documentElement.dataset.theme=tema;
+{const[v,a]=rota();mostrar(v,a)}
+initStore();
+})();
+</script>
