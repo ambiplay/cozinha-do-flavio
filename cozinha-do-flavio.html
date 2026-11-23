@@ -227,6 +227,15 @@ dialog::backdrop{background:rgba(8,16,12,.55)}
 .bolha{padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%}
 .bolha.u{align-self:flex-end;background:var(--verde);color:var(--verde-ink)}
 .bolha.c{align-self:flex-start;background:var(--chip)}
+.bolha .fonte{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.bolha .linkbtn.fonte{color:var(--verde);padding-block:6px}
+.bolha .tambem{margin-top:8px;white-space:normal}
+.bolha .tambem summary{min-height:44px;font-weight:600}
+.bolha .tambem .so{padding:10px 0;border-bottom:1px solid var(--line)}
+.escolhas{display:flex;flex-wrap:wrap;gap:8px}
+.escolha{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--chip);color:var(--ink);font-weight:600;font-size:15px;border:1px solid var(--line)}
+.escolha[aria-pressed="true"]{background:var(--verde);color:var(--verde-ink);border-color:var(--verde)}
+.escolha:focus-visible{outline:3px solid var(--tomate);outline-offset:2px}
 
 /* avisos rápidos */
 .toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
@@ -1132,7 +1141,7 @@ async function initStore(){
   }else{
     modo="local";const L=LS.get("local",null);
     if(L)COLS.forEach(k=>{if(L[k]&&typeof L[k]==="object")S[k]=L[k]});
-    aviso("Modo local: o progresso fica só neste navegador, e a ajuda do Claude não está disponível.");
+    aviso("");try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
   }
   try{SAMPLE=c?await c.use("sample"):null}catch{SAMPLE=null}
   refresh();
@@ -1160,7 +1169,7 @@ function avaliar(id,nota,anotacao){
     setTimeout(()=>telaConcluida(id,tec,abriu,fechouModulo?mod:null),60);
     return;
   }
-  if(fechouModulo)toast(`Módulo concluído: ${mod.titulo}.`,SAMPLE?{acao:{rotulo:"Criar receita nova",fn:()=>AC["nova-receita"]()}}:{});
+  if(fechouModulo)toast(`Módulo concluído: ${mod.titulo}.`,{acao:{rotulo:SAMPLE?"Criar receita nova":"O que dá pra fazer",fn:()=>AC["nova-receita"]()}});
   else toast(nota==="bom"?"Aula concluída.":"Anotado. A aula fica na lista para repetir.");
 }
 const listaE=xs=>xs.length<2?(xs[0]||""):xs.slice(0,-1).join(", ")+" e "+xs[xs.length-1];
@@ -1328,12 +1337,12 @@ V.aula={
       ${p.vezes?`<div class="hist ${e==="repetir"?"repetir":""}"><b>${notaTxt||"Feita"} em ${dataBR(p.data)}${p.vezes>1?` · ${p.vezes} vezes`:""}</b>
         ${p.anotacao?`<span>“${esc(p.anotacao)}”</span>`:""}
         ${DG.busy===a.id?`<div class="diag" id="au-diag">Pensando…</div>`:p.diagnostico?`<div class="diag">${esc(p.diagnostico)}</div>`:""}
-        ${SAMPLE&&p.nota&&p.nota!=="bom"&&!p.diagnostico&&DG.busy!==a.id?`<div><button class="btn soft sm" data-ac="diag" data-id="${a.id}">Perguntar ao Claude o que deu errado</button></div>`:""}</div>`:""}
+        ${p.nota&&p.nota!=="bom"&&!p.diagnostico&&DG.busy!==a.id?`<div><button class="btn soft sm" data-ac="diag" data-id="${a.id}">${SAMPLE?"Perguntar ao Claude o que deu errado":"O que deu errado?"}</button></div>`:""}</div>`:""}
       <section class="sec"><h2 class="h-sec">A ideia</h2><div class="prosa"><p>${esc(a.ideia)}</p></div></section>
       <section class="sec"><h2 class="h-sec">O que observar</h2><ul class="observar prosa">${a.observar.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></section>
       <div class="acoes"><button class="btn acao" data-ac="cozinhar" data-id="${a.id}">${CZ&&CZ.id===a.id&&CZ.passo>0?"Continuar cozinhando":"Cozinhar agora"}</button>
         <button class="btn soft" data-ac="compras-add" data-id="${a.id}">Pôr na lista de compras</button>
-        ${SAMPLE?`<button class="btn soft" data-ac="duvida" data-id="${a.id}">Tirar uma dúvida</button>`:""}</div>
+        <button class="btn soft" data-ac="duvida" data-id="${a.id}">Tirar uma dúvida</button></div>
       ${blocoReceita(a.receita)}
       <section class="sec"><h2 class="h-sec">Se der errado</h2><ul class="erros prosa">${a.erros.map(x=>`<li><b>${esc(x.problema)}</b>${esc(x.conserto)}</li>`).join("")}</ul></section>
       <div class="acoes"><button class="btn contorno" data-ac="avaliar" data-id="${a.id}">${p.vezes?"Fiz de novo: registrar":"Já cozinhei: registrar como ficou"}</button>
@@ -1348,7 +1357,7 @@ function linhaReceita(r,fechada){
   const p=S.progresso[r.id],f=fechada?faltam(r):[];
   return `<button type="button" class="linha" data-ac="go" data-v="receita" data-id="${esc(r.id)}"><span class="cresce"><span class="t">${esc(r.titulo)}</span><br>
     <span class="m">${fmtMin(r.minutos)}${fechada?` · falta: ${f.map(id=>esc(AULAS[id].titulo)).join(", ")}`:p&&p.vezes?` · feita ${p.vezes}×`:""}</span></span>
-    ${S.favoritas[r.id]?'<span class="tag good">favorita</span>':""}${S.receitas[r.id]?'<span class="tag">do Claude</span>':""}</button>`;
+    ${S.favoritas[r.id]?'<span class="tag good">favorita</span>':""}${S.receitas[r.id]?`<span class="tag">${/^adaptada/.test(S.receitas[r.id].origem||"")?"adaptada":"do Claude"}</span>`:""}</button>`;
 }
 V.receitas={
   mount(el){el.innerHTML='<h1 class="h-pag">Receitas</h1><div id="rc-corpo" class="view"></div>'},
@@ -1360,8 +1369,8 @@ V.receitas={
     if(!abas.some(([a])=>a===RC.aba))RC.aba="abertas";
     let corpo;
     if(RC.aba==="proximas")corpo=fechadas.length?`<p class="nota prosa">Estas receitas abrem quando você concluir as aulas das técnicas que elas usam. Dá para ver e cozinhar antes, se quiser.</p><div class="lista">${fechadas.map(r=>linhaReceita(r,true)).join("")}</div>`:'<p class="vazio">Nenhuma receita esperando: o livro inteiro está aberto.</p>';
-    else if(RC.aba==="criadas")corpo=`${SAMPLE?`<div class="acoes"><button class="btn acao" data-ac="nova-receita"${RC.busy?" disabled":""}>${RC.busy?"O Claude está escrevendo…":"Pedir receita nova ao Claude"}</button></div>`:""}
-      ${criadas.length?`<div class="lista">${criadas.map(r=>linhaReceita(r)).join("")}</div>`:`<p class="vazio">${SAMPLE?"Peça uma receita com o que você tem em casa. O Claude só usa técnicas que você já concluiu.":"As receitas criadas pelo Claude aparecem aqui quando você abre o app dentro do Claude."}</p>`}`;
+    else if(RC.aba==="criadas")corpo=`<div class="acoes"><button class="btn acao" data-ac="nova-receita"${RC.busy?" disabled":""}>${SAMPLE?(RC.busy?"O Claude está escrevendo…":"Pedir receita nova ao Claude"):"O que dá pra fazer com o que tenho"}</button></div>
+      ${criadas.length?`<div class="lista">${criadas.map(r=>linhaReceita(r)).join("")}</div>`:`<p class="vazio">${SAMPLE?"Peça uma receita com o que você tem em casa. O Claude só usa técnicas que você já concluiu.":"As receitas que você adaptar aparecem aqui. Para adaptar, abra uma receita e toque em Adaptar."}</p>`}`;
     else if(RC.aba==="favoritas")corpo=favs.length?`<div class="lista">${favs.map(r=>linhaReceita(r)).join("")}</div>`:'<p class="vazio">Marque uma receita como favorita para ela aparecer aqui.</p>';
     else corpo=abertas.length?`<div class="lista">${abertas.map(r=>linhaReceita(r)).join("")}</div>`:'<p class="vazio">As receitas abrem conforme você conclui as aulas. A primeira abre depois das duas primeiras aulas do curso.</p>';
     $("#rc-corpo").innerHTML=`<div class="abas" role="tablist" aria-label="Partes do livro">${abas.map(([a,r])=>`<button type="button" role="tab" id="aba-${a}" aria-controls="rc-painel" data-ac="aba" data-a="${a}" aria-selected="${RC.aba===a}" tabindex="${RC.aba===a?0:-1}">${r}</button>`).join("")}</div>
@@ -1383,7 +1392,7 @@ V.receita={
       <div class="acoes"><button class="btn acao" data-ac="cozinhar" data-id="${esc(r.id)}">${CZ&&CZ.id===r.id&&CZ.passo>0?"Continuar cozinhando":"Cozinhar agora"}</button>
         <button class="btn soft" data-ac="compras-add" data-id="${esc(r.id)}">Pôr na lista de compras</button>
         <button class="btn soft" data-ac="fav" data-id="${esc(r.id)}" aria-pressed="${!!S.favoritas[r.id]}">${S.favoritas[r.id]?"Tirar das favoritas":"Favoritar"}</button>
-        ${SAMPLE?`<button class="btn soft" data-ac="adaptar" data-id="${esc(r.id)}"${RC.busy?" disabled":""}>Adaptar com o Claude</button><button class="btn soft" data-ac="duvida" data-id="${esc(r.id)}">Tirar uma dúvida</button>`:""}
+        ${SAMPLE?`<button class="btn soft" data-ac="adaptar" data-id="${esc(r.id)}"${RC.busy?" disabled":""}>Adaptar com o Claude</button>`:(()=>{const o=opcoesAdaptar(r);return o.trocas.length||o.equipamentos.length?`<button class="btn soft" data-ac="adaptar" data-id="${esc(r.id)}">Adaptar</button>`:""})()}<button class="btn soft" data-ac="duvida" data-id="${esc(r.id)}">Tirar uma dúvida</button>
         ${criada?`<button class="btn contorno" data-ac="apagar-receita" data-id="${esc(r.id)}">Apagar</button>`:""}</div>
       ${blocoReceita(r)}`;
   }
@@ -1597,7 +1606,7 @@ AC["cz-ajuda"]=()=>{
     ${erros.length?`<section class="ajuda-sec"><h3>O que aconteceu?</h3><div class="sintomas">${erros.map(x=>`<details><summary>${esc(x.problema)}</summary><p>${esc(x.conserto)}</p></details>`).join("")}</div></section>`:""}
     ${obs.length?`<section class="ajuda-sec"><div class="sintomas"><details><summary>O que observar nesta aula</summary><ul>${obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></details></div></section>`:""}
     <section class="ajuda-sec"><h3>Ponto seguro</h3><ul>${seg.map(x=>`<li>${x}</li>`).join("")}</ul></section>
-    ${SAMPLE?`<div><button class="btn soft" type="button" data-ac="duvida" data-id="${esc(r.id)}">Perguntar ao Claude</button></div>`:""}`,null);
+    <div><button class="btn soft" type="button" data-ac="duvida" data-id="${esc(r.id)}">${SAMPLE?"Perguntar ao Claude":"Fazer uma pergunta"}</button></div>`,null);
 };
 document.addEventListener("change",e=>{const i=e.target.dataset&&e.target.dataset.czok;if(i!=null&&CZ){CZ.ok=CZ.ok||{};CZ.ok[i]=e.target.checked;salvaCZ()}});
 // Teclado: setas trocam de passo no modo cozinhar e de aba em qualquer lista de abas.
@@ -1798,12 +1807,12 @@ const PERGUNTAS=[
   {p:"Posso fazer para mais pessoas?",r:"Pode: na receita, mude o número de porções, de 1 a 6, e as quantidades se ajustam sozinhas. O tempo de fogo quase não muda; o que muda é o tamanho da panela.",palavras:["porcoes","mais pessoas","dobrar","pessoas","quantidade"]},
   {p:"A receita deu errado, o que faço?",r:"Avalie a aula como \"mais ou menos\" ou \"deu errado\" e toque em \"O que deu errado?\". O app mostra os erros mais comuns daquela receita e como consertar.",palavras:["errado","deu errado","falhou","ruim","estragou"]}
 ];
-function semAcento(t){return String(t??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()}
+function tirarAcento(t){return String(t??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()}
 const SUFIXOS=["amente","ando","endo","indo","ados","adas","idos","idas","ado","ada","ido","ida","ou","ar","er","ir","am","em","os","as","es","o","a","e","s"];
 function raiz(w){for(const s of SUFIXOS)if(w.endsWith(s)&&w.length-s.length>=3)return w.slice(0,w.length-s.length).slice(0,6);return w.slice(0,6)}
 // Texto -> lista de raízes, sem palavras vazias, com sinônimos trocados pela forma canônica.
 function normalizar(txt){
-  return semAcento(txt).replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/).filter(w=>w&&!PARADAS.has(w))
+  return tirarAcento(txt).replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/).filter(w=>w&&!PARADAS.has(w))
     .flatMap(w=>(SINONIMOS[w]||w).split(" ")).map(raiz).filter(w=>w.length>=2);
 }
 function entrada(texto,resposta,fonte,extra){
@@ -1862,7 +1871,7 @@ const TROCAS=[
   {item:"leite de coco",por:"creme de leite",regra:"mesma",curto:"creme de leite",g:"m",obs:"fica sem o perfume do coco"},
   {item:"^manteiga$",por:"óleo",regra:"x0.8",curto:"óleo",g:"m",obs:"use um pouco menos que a manteiga",nao:["pao-na-chapa","pure","escondidinho"]},
   {item:"^azeite$",por:"óleo",regra:"mesma",curto:"óleo",g:"m",obs:"o sabor fica mais neutro"},
-  {item:"^óleo$",por:"azeite",regra:"mesma",curto:"azeite",g:"m",obs:"para fritar em bastante óleo, prefira o óleo mesmo",nao:["pipoca","ovo-frito"]},
+  {item:"^óleo$",por:"azeite",regra:"mesma",curto:"azeite",g:"m",obs:"funciona igual para refogar e dourar",nao:["pipoca","ovo-frito"]},
   {item:"^lim(ão|ões)$|suco de limão",por:"vinagre",regra:"x0.5",obs:"vinagre é mais forte: use metade",nao:["limonada","guacamole"]},
   {item:"cheiro-verde|salsinha|coentro|cebolinha",por:"outra erva verde que tiver (salsinha, cebolinha ou coentro)",regra:"mesma",obs:"ou deixe de fora: só muda o perfume"},
   {item:"tomate pelado",por:"tomates maduros picados",regra:"ver obs",curto:"tomate picado",g:"m",obs:"5 tomates maduros para cada lata; cozinhe 5 minutos a mais"},
@@ -1956,21 +1965,21 @@ function opcoesAdaptar(r){
 // O que dá pra fazer com o que tem em casa. Não inventa receita: só aponta as do curso.
 const BASICOS=["sal","óleo","azeite","água","açúcar","alho","cebola","pimenta-do-reino"];
 const CHIPS=["ovos","frango","carne moída","carne","batata","cenoura","tomate","arroz","feijão","macarrão","queijo","leite","brócolis","abobrinha","limão","pão","atum","milho"];
-const chave=t=>normalizar(t);
+const chaveAj=t=>normalizar(t);
 const contem=(ing,q)=>q.length&&q.every(w=>ing.includes(w));
-function ehBasico(item){const n=chave(item);return BASICOS.some(b=>contem(n,chave(b)))}
+function ehBasico(item){const n=chaveAj(item);return BASICOS.some(b=>contem(n,chaveAj(b)))}
 function separarIngredientes(txt){return String(txt??"").split(/,|;|\n|\s+e\s+/i).map(s=>s.trim().toLowerCase()).filter(Boolean)}
 function ingredientesComuns(receitas){
-  return CHIPS.filter(c=>receitas.filter(r=>r.ingredientes.some(i=>contem(chave(i.item),chave(c)))).length>=2).slice(0,16);
+  return CHIPS.filter(c=>receitas.filter(r=>r.ingredientes.some(i=>contem(chaveAj(i.item),chaveAj(c)))).length>=2).slice(0,16);
 }
 function sugerir(tenho,receitas,sab){
-  const qs=tenho.map(chave).filter(q=>q.length);
+  const qs=tenho.map(chaveAj).filter(q=>q.length);
   const agora=[],depois=[];
   if(!qs.length)return {agora,depois};
   for(const r of receitas){
     const principais=r.ingredientes.filter(i=>!ehBasico(i.item));
     if(!principais.length)continue;
-    const faltam=principais.filter(i=>!qs.some(q=>contem(chave(i.item),q))).map(i=>i.item);
+    const faltam=principais.filter(i=>!qs.some(q=>contem(chaveAj(i.item),q))).map(i=>i.item);
     const cobertura=(principais.length-faltam.length)/principais.length;
     if(cobertura<0.5)continue;
     const aprender=(r.exige||[]).filter(t=>!sab.has(t));
@@ -2010,11 +2019,12 @@ async function criarReceita(prompt,origem){
 }
 function receitaNova(pedido){return criarReceita(`${REGRAS}\n\nTécnicas que o Flavio já concluiu (id: nome):\n${listaTecnicas()}\n\nCrie UMA receita nova para ele, usando só essas técnicas.\nPedido dele: ${pedido||"uma receita diferente das que já fiz, no meu nível"}\n\n${FORMATO}`,"pedido seu")}
 function adaptar(r,pedido){return criarReceita(`${REGRAS}\n\nTécnicas que o Flavio já concluiu (id: nome):\n${listaTecnicas()}\n\nReceita original:\n${ctxReceita(r)}\n\nAdapte esta receita conforme o pedido, mantendo o que funciona e trocando só o necessário. Em "exige" use só ids da lista.\nPedido dele: ${pedido}\n\n${FORMATO}`,"adaptada de "+r.titulo)}
-AC["nova-receita"]=()=>{if(!SAMPLE)return;openDlg("Receita nova no seu nível",`<label class="campo" for="nr-txt">O que você quer cozinhar, ou o que tem em casa?<textarea class="inp" id="nr-txt" placeholder="Ex.: tenho frango, batata e cenoura. Quero algo para o jantar."></textarea></label><p class="nota">O Claude usa só as técnicas das aulas que você concluiu.</p>`,d=>{const t=$("#nr-txt",d).value.trim().slice(0,600);RC.aba="criadas";LS.set("aba","criadas");receitaNova(t)},"Criar receita")};
-AC.adaptar=d=>{const r=receitaDe(d.id);if(!r||!SAMPLE)return;openDlg("Adaptar: "+r.titulo,`<label class="campo" for="ad-txt">O que precisa mudar?<textarea class="inp" id="ad-txt" placeholder="Ex.: não tenho creme de leite. Ou: quero fazer na airfryer."></textarea></label><p class="nota">A versão adaptada entra no livro como uma receita nova; a original não muda.</p>`,dl=>{const t=$("#ad-txt",dl).value.trim().slice(0,600);if(!t)return false;adaptar(r,t)},"Adaptar")};
+AC["nova-receita"]=()=>{if(!SAMPLE)return sugerirAj();openDlg("Receita nova no seu nível",`<label class="campo" for="nr-txt">O que você quer cozinhar, ou o que tem em casa?<textarea class="inp" id="nr-txt" placeholder="Ex.: tenho frango, batata e cenoura. Quero algo para o jantar."></textarea></label><p class="nota">O Claude usa só as técnicas das aulas que você concluiu.</p>`,d=>{const t=$("#nr-txt",d).value.trim().slice(0,600);RC.aba="criadas";LS.set("aba","criadas");receitaNova(t)},"Criar receita")};
+AC.adaptar=d=>{if(!SAMPLE)return adaptarAj(d);const r=receitaDe(d.id);if(!r)return;openDlg("Adaptar: "+r.titulo,`<label class="campo" for="ad-txt">O que precisa mudar?<textarea class="inp" id="ad-txt" placeholder="Ex.: não tenho creme de leite. Ou: quero fazer na airfryer."></textarea></label><p class="nota">A versão adaptada entra no livro como uma receita nova; a original não muda.</p>`,dl=>{const t=$("#ad-txt",dl).value.trim().slice(0,600);if(!t)return false;adaptar(r,t)},"Adaptar")};
 
 AC.diag=async d=>{
-  const a=AULAS[d.id],p=S.progresso[d.id];if(!a||!p||!SAMPLE||DG.busy)return;
+  if(!SAMPLE)return diagAj(d);
+  const a=AULAS[d.id],p=S.progresso[d.id];if(!a||!p||DG.busy)return;
   DG.busy=d.id;refresh();
   try{
     const {text}=await SAMPLE(`${REGRAS}\n\nO Flavio fez a aula "${a.titulo}" e avaliou o resultado como "${p.nota==="errado"?"deu errado":"mais ou menos"}".\nO que ele anotou: ${p.anotacao||"(não anotou nada)"}\n\nReceita da aula:\n${ctxReceita(a.receita)}\n\nErros comuns desta aula:\n${a.erros.map(x=>`- ${x.problema}: ${x.conserto}`).join("\n")}\n\nDiga, em no máximo 5 frases, a causa mais provável e o que ele deve mudar na próxima tentativa. Se a anotação não der para saber, diga o que observar da próxima vez.`,
@@ -2025,7 +2035,8 @@ AC.diag=async d=>{
 
 const DV={busy:false};
 AC.duvida=d=>{
-  const id=d.id||(CZ&&CZ.id),r=id&&receitaDe(id);if(!r||!SAMPLE)return;
+  if(!SAMPLE)return duvidaAj(d);
+  const id=d.id||(CZ&&CZ.id),r=id&&receitaDe(id);if(!r)return;
   const passo=cur==="cozinhar"&&CZ&&CZ.passo>0?CZ.passo:null;
   const conv=()=>(S.conversas[id]&&S.conversas[id].msgs)||[];
   openDlg("Dúvida: "+r.titulo,`<div class="chat" id="dv-chat"></div>
@@ -2048,6 +2059,90 @@ AC.duvida=d=>{
     }catch(e){const el=$("#dv-resp");if(el)el.remove();inp.value=t;st.textContent=msgErro(e)}
     finally{DV.busy=false}
   };
+};
+
+// ---------- Ajudante na tela (quando o Claude não está disponível) ----------
+let BASE_AJ=null;
+const baseAj=()=>BASE_AJ||(BASE_AJ=montarBase(TECNICAS,AULAS,LIVRO));
+const AJ={adaptar:[],diag:null};
+AC["dlg-go"]=d=>{$("#dlg").close();go(d.v,d.id)};
+const linkFonte=f=>f&&f.id&&AULAS[f.id]?`<button type="button" class="linkbtn fonte" data-ac="dlg-go" data-v="aula" data-id="${esc(f.id)}">Da aula: ${esc(f.titulo)}</button>`:f&&f.titulo?`<span class="fonte">${esc(f.titulo)}</span>`:"";
+function bolhaAj(m){
+  return `<div class="bolha c">${esc(m.t)}${linkFonte(m.f)}${m.x&&m.x.length?`<div class="sintomas tambem"><span class="fonte">Também pode ajudar:</span>${m.x.map(e=>e.p===e.r?`<p class="so">${esc(e.r)}</p>`:`<details><summary>${esc(e.p)}</summary><p>${esc(e.r)}</p></details>`).join("")}</div>`:""}</div>`;
+}
+function duvidaAj(d){
+  const id=d.id||(CZ&&CZ.id),r=id&&receitaDe(id);if(!r)return;
+  const passo=cur==="cozinhar"&&CZ&&CZ.id===id&&CZ.passo>0?r.passos[CZ.passo-1]:null;
+  const conv=()=>(S.conversas[id]&&S.conversas[id].msgs)||[];
+  openDlg("Dúvida: "+r.titulo,`<div class="chat" id="dv-chat"></div>
+    <div class="frow"><textarea class="inp" id="dv-txt" rows="2" style="min-height:52px" aria-label="Sua dúvida" placeholder="Ex.: o alho escureceu, continuo?"></textarea><button class="btn acao" id="dv-env" type="button">Perguntar</button></div>
+    <p class="nota">O Ajudante responde com o que está nas aulas do curso.</p>`,null);
+  const chat=$("#dv-chat");
+  const pinta=()=>{chat.innerHTML=conv().slice(-8).map(m=>m.r==="u"?`<div class="bolha u">${esc(m.t)}</div>`:bolhaAj(m)).join("")||`<p class="nota">Pergunte o que quiser sobre ${passo?"este passo":"esta receita"}.</p>`;chat.scrollTop=chat.scrollHeight};
+  pinta();
+  $("#dv-env").onclick=()=>{
+    const inp=$("#dv-txt"),t=inp.value.trim().slice(0,800);if(!t)return;inp.value="";
+    const res=buscar(t,baseAj(),{aulaId:AULAS[id]?id:(r.base&&AULAS[r.base]?r.base:null),passo});
+    const c=res.achou
+      ?{r:"c",t:res.principal.resposta,f:res.principal.fonte,x:res.extras.map(e=>({p:e.texto,r:e.resposta}))}
+      :{r:"c",t:`Não achei uma resposta para isso no curso.${passo&&passo.pronto?` Neste passo, o ponto certo é: ${passo.pronto}.`:""} Tente com outras palavras, ou veja "Se der errado" na aula.`,f:AULAS[id]?{id,titulo:AULAS[id].titulo}:null};
+    put("conversas",id,{msgs:[...conv(),{r:"u",t},c].slice(-20),atualizada:hoje()});
+    if($("#dv-chat"))pinta();
+  };
+}
+function adaptarAj(d){
+  const r=receitaDe(d.id);if(!r)return;
+  const o=opcoesAdaptar(r);
+  AJ.adaptar=[...o.trocas.map(t=>({tipo:"troca",...t})),...o.equipamentos.map(e=>({tipo:"equipamento",equipamento:e}))];
+  const item=(esc_,i)=>`<button type="button" class="linha" data-ac="ad-esc" data-i="${i}"><span class="cresce"><span class="t">${esc_.t}</span><br><span class="m">${esc_.m}</span></span></button>`;
+  const trocas=AJ.adaptar.map((x,i)=>x.tipo==="troca"?item({t:`Não tenho ${esc(r.ingredientes[x.indice].item)}`,m:`Use ${esc(x.troca.por)}: ${esc(x.troca.obs)}`},i):"").join("");
+  const equip=AJ.adaptar.map((x,i)=>x.tipo==="equipamento"?item({t:esc(x.equipamento.rotulo),m:esc(x.equipamento.nao)},i):"").join("");
+  openDlg("Adaptar: "+r.titulo,`${trocas?`<section class="ajuda-sec"><h3>Não tenho…</h3><div class="lista">${trocas}</div></section>`:""}
+    ${equip?`<section class="ajuda-sec"><h3>Quero fazer…</h3><div class="lista">${equip}</div></section>`:""}
+    <p class="nota">A versão adaptada entra no livro como uma receita nova; a original não muda.</p>`,null);
+  AJ.receita=r;
+}
+AC["ad-esc"]=d=>{
+  const esc_=AJ.adaptar[+d.i],r=AJ.receita;if(!esc_||!r)return;
+  const n=adaptarReceita(r,esc_),v=validarReceita(n,new Set(Object.keys(TECNICAS)));
+  if(!v){toast("Essa troca não deu certo nesta receita.");return}
+  const id="g-"+uid();
+  put("receitas",id,{...v,id,base:n.base,feito:n.feito,criada:new Date().toISOString(),origem:"adaptada de "+r.titulo});
+  $("#dlg").close();RC.aba="criadas";LS.set("aba","criadas");
+  toast(`Receita nova: ${v.titulo}.`,{acao:{rotulo:"Abrir",fn:()=>go("receita",id)}});
+};
+function sugerirAj(){
+  const comuns=ingredientesComuns([...Object.values(AULAS).map(a=>a.receita),...LIVRO]);
+  openDlg("O que dá pra fazer com o que tenho",`<p class="nota">Toque no que você tem em casa. Sal, óleo, alho e cebola já contam.</p>
+    <div class="escolhas" id="sg-chips">${comuns.map(c=>`<button type="button" class="escolha" data-ac="sg-chip" aria-pressed="false">${esc(c)}</button>`).join("")}</div>
+    <label class="campo" for="sg-txt">Outra coisa? Separe por vírgula.<input class="inp" id="sg-txt" placeholder="Ex.: atum, milho"></label>
+    <div id="sg-res" aria-live="polite"></div>`,()=>{mostrarSugestoes();return false},"Ver receitas");
+}
+AC["sg-chip"]=(d,b)=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");
+function mostrarSugestoes(){
+  const tenho=[...document.querySelectorAll('#sg-chips [aria-pressed="true"]')].map(b=>b.textContent).concat(separarIngredientes($("#sg-txt").value));
+  const el=$("#sg-res");
+  if(!tenho.length){el.innerHTML=`<p class="nota">Escolha pelo menos um ingrediente.</p>`;return}
+  const rs=[...Object.values(AULAS).map(a=>a.receita),...LIVRO];
+  const {agora,depois}=sugerir(tenho,rs,tecnicasSabidas());
+  const linha=s=>`<button type="button" class="linha" data-ac="dlg-go" data-v="${AULAS[s.id]?"aula":"receita"}" data-id="${esc(s.id)}"><span class="cresce"><span class="t">${esc(s.titulo)}</span><br><span class="m">${s.faltam.length?"Falta: "+esc(listaE(s.faltam)):"Você tem tudo"}${s.aulas?` · Aprenda antes: ${esc(listaE(s.aulas.slice(0,2).map(a=>AULAS[a].titulo)))}`:""}</span></span></button>`;
+  el.innerHTML=!agora.length&&!depois.length?`<p class="vazio">Nenhuma receita do curso usa a maior parte disso. Tente juntar mais um ingrediente.</p>`
+    :`${agora.length?`<section class="ajuda-sec"><h3>Dá para fazer agora</h3><div class="lista">${agora.slice(0,8).map(linha).join("")}</div></section>`:""}
+     ${depois.length?`<section class="ajuda-sec"><h3>Precisa aprender antes</h3><div class="lista">${depois.slice(0,5).map(linha).join("")}</div></section>`:""}`;
+  el.scrollIntoView({block:"nearest"});
+}
+function diagAj(d){
+  const a=AULAS[d.id],p=S.progresso[d.id];if(!a||!p)return;
+  const prov=diagnosticar(p.anotacao||"",a.erros),ordem=[...prov,...a.erros.map((_,i)=>i).filter(i=>!prov.includes(i))];
+  AJ.diag=d.id;
+  openDlg("O que deu errado?",`<p class="nota">Toque no que mais parece com o que aconteceu.</p>
+    <div class="lista">${ordem.map(i=>`<button type="button" class="linha" data-ac="dg-esc" data-i="${i}"><span class="cresce"><span class="t">${esc(a.erros[i].problema)}</span></span></button>`).join("")}
+    <button type="button" class="linha" data-ac="dg-esc" data-i="-1"><span class="cresce"><span class="t">Outra coisa</span></span></button></div>`,null);
+}
+AC["dg-esc"]=d=>{
+  const a=AULAS[AJ.diag],p=S.progresso[AJ.diag];if(!a||!p)return;
+  const i=+d.i,txt=i>=0?`${a.erros[i].problema} ${a.erros[i].conserto}`:`Da próxima vez, observe:\n${a.observar.map(o=>"• "+o).join("\n")}`;
+  put("progresso",AJ.diag,{...p,diagnostico:txt.slice(0,2000)});$("#dlg").close();
 };
 
 // ---------- início ----------

@@ -214,3 +214,8 @@ test("diagnosticar acha o erro pela anotação", () => {
   assert.deepEqual(A.diagnosticar("", e), []);
   assert.deepEqual(A.diagnosticar("não sei", e), []);
 });
+
+test("o script inteiro do app carrega (sem nomes repetidos)", () => {
+  const s = html.slice(html.lastIndexOf("<script>") + 8, html.lastIndexOf("</script>"));
+  assert.doesNotThrow(() => new Function(s));
+});
