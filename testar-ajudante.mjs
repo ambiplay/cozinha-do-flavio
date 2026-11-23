@@ -103,3 +103,75 @@ test("perguntas reais têm resposta certa", () => {
   }
   assert.deepEqual(falhas, []);
 });
+
+// ---------- Adaptar ----------
+const todasReceitas = () => [...Object.values(A.AULAS).map((a) => ({ ...a.receita, id: a.id })), ...A.LIVRO];
+const todas = () => new Set(Object.keys(A.TECNICAS));
+
+test("toda adaptação oferecida gera receita válida, mesmo com tudo trancado", () => {
+  A.setSab(new Set());
+  let n = 0;
+  for (const r of todasReceitas()) {
+    const o = A.opcoesAdaptar(r);
+    for (const t of o.trocas) { n++; assert.ok(A.validarReceita(A.adaptarReceita(r, { tipo: "troca", ...t }), todas()), `${r.id}: ${t.troca.por}`); }
+    for (const e of o.equipamentos) { n++; assert.ok(A.validarReceita(A.adaptarReceita(r, { tipo: "equipamento", equipamento: e }), todas()), `${r.id}: ${e.id}`); }
+  }
+  assert.ok(n > 40, `só ${n} opções`);
+});
+
+test("creme de leite tem troca e a troca aparece nos passos", () => {
+  const r = todasReceitas().find((x) => x.id === "strogonoff");
+  const t = A.opcoesAdaptar(r).trocas.find((x) => x.troca.por === "requeijão cremoso");
+  assert.ok(t);
+  const n = A.adaptarReceita(r, { tipo: "troca", ...t });
+  assert.equal(n.ingredientes[t.indice].item, "requeijão cremoso");
+  assert.ok(!JSON.stringify(n.passos).toLowerCase().includes("creme de leite"));
+  assert.equal(r.ingredientes[t.indice].item.includes("creme de leite"), true, "a original não muda");
+});
+
+test("forno vira airfryer: 20 graus a menos e 80% do tempo", () => {
+  const r = todasReceitas().find((x) => x.id === "frango-assado");
+  const e = A.opcoesAdaptar(r).equipamentos.find((x) => x.id === "airfryer");
+  const n = A.adaptarReceita(r, { tipo: "equipamento", equipamento: e });
+  assert.match(n.passos[1].txt, /180 graus/);
+  assert.equal(n.passos[3].timer, 2400);
+  assert.ok(!/forno/i.test(JSON.stringify(n.passos)));
+  assert.ok(n.utensilios.includes("Airfryer"));
+});
+
+test("panela de pressão no picadinho", () => {
+  const r = todasReceitas().find((x) => x.id === "r-picadinho");
+  const e = A.opcoesAdaptar(r).equipamentos.find((x) => x.id === "pressao");
+  const n = A.adaptarReceita(r, { tipo: "equipamento", equipamento: e });
+  assert.equal(n.passos[2].timer, 900);
+  assert.match(n.passos[3].txt, /pressão sair toda/);
+  assert.ok(n.exige.includes("pressao"));
+});
+
+test("dá para adaptar uma receita já adaptada, sem repetir a mesma troca de equipamento", () => {
+  const r = todasReceitas().find((x) => x.id === "frango-assado");
+  const e = A.opcoesAdaptar(r).equipamentos[0];
+  const n1 = A.adaptarReceita(r, { tipo: "equipamento", equipamento: e });
+  const o = A.opcoesAdaptar(n1);
+  assert.equal(o.equipamentos.length, 0);
+  assert.ok(o.trocas.length > 0);
+  const n2 = A.adaptarReceita(n1, { tipo: "troca", ...o.trocas[0] });
+  assert.ok(A.validarReceita(n2, todas()));
+});
+
+test("trocas nunca trazem porco nem limão na limonada", () => {
+  for (const t of A.TROCAS) assert.ok(!A.PORCO.test(t.por + " " + t.obs), t.por);
+  const lim = todasReceitas().find((x) => x.id === "limonada");
+  assert.ok(!A.opcoesAdaptar(lim).trocas.some((t) => t.troca.por === "vinagre"));
+});
+
+test("a troca acerta o artigo nos passos", () => {
+  const r = todasReceitas().find((x) => x.id === "brocolis-alho");
+  const t = A.opcoesAdaptar(r).trocas.find((x) => x.troca.por === "couve-flor");
+  const txt = JSON.stringify(A.adaptarReceita(r, { tipo: "troca", ...t }).passos);
+  assert.match(txt, /a couve-flor/);
+  assert.doesNotMatch(txt, /o couve-flor/);
+  const m = todasReceitas().find((x) => x.id === "ovo-mexido");
+  const tm = A.opcoesAdaptar(m).trocas.find((x) => x.troca.por === "óleo");
+  assert.match(JSON.stringify(A.adaptarReceita(m, { tipo: "troca", ...tm }).passos), /Aqueça o óleo/);
+});

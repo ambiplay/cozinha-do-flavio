@@ -1680,11 +1680,11 @@ function listaTecnicas(){const s=tecnicasSabidas();return [...s].map(t=>`${t}: $
 /*VALIDAR-INI*/
 const PORCO=/\bporcos?\b|su[ií]n[oa]|bacon|presunto|calabresa|\bbanha\b|lingui[cç]a|toucinho|torresmo|pernil|\blombo\b|salame|mortadela|salsicha|pancet+a|costelinha/i;
 // Aceita uma receita vinda do Claude só se estiver completa, dentro das técnicas concluídas e sem porco.
-function validarReceita(o){
+function validarReceita(o,sab=tecnicasSabidas()){
   if(!o||typeof o!=="object"||Array.isArray(o))return null;
   const s=(v,n)=>String(v??"").trim().slice(0,n);
   const titulo=s(o.titulo,80);if(!titulo)return null;
-  const sab=tecnicasSabidas(),exige=Array.isArray(o.exige)?o.exige.map(String):[];
+  const exige=Array.isArray(o.exige)?o.exige.map(String):[];
   if(exige.some(t=>!TECNICAS[t]||!sab.has(t)))return null;
   const ingredientes=(Array.isArray(o.ingredientes)?o.ingredientes:[]).map(i=>i&&typeof i==="object"?{q:typeof i.q==="number"&&i.q>0&&isFinite(i.q)?i.q:null,u:s(i.u,16),item:s(i.item,80),...(i.obs?{obs:s(i.obs,80)}:{})}:null).filter(i=>i&&i.item).slice(0,30);
   const passos=[];
@@ -1852,6 +1852,106 @@ function buscar(pergunta,base,ctx={}){
   const principal=pont[0].e;
   const extras=pont.slice(1).filter(x=>ok(x)&&x.e.resposta!==principal.resposta).slice(0,2).map(x=>x.e);
   return {achou:true,principal,extras};
+}
+// Trocas de ingrediente. item: expressão do nome na receita; por: o que usar; regra: "mesma" (mesma quantidade),
+// "x0.8" (fator) ou "ver obs" (a quantidade vai na observação); curto: troca também o nome nos passos; nao: receitas onde não serve.
+const TROCAS=[
+  {item:"creme de leite",por:"requeijão cremoso",regra:"mesma",curto:"requeijão",g:"m",obs:"misture fora do fogo, para não talhar"},
+  {item:"creme de leite",por:"leite, manteiga e amido de milho",regra:"ver obs",curto:"leite engrossado",g:"m",obs:"para cada caixinha: 1 xícara de leite, 1 colher de sopa de manteiga e 1 colher de chá de amido; mexa no fogo até engrossar"},
+  {item:"requeijão cremoso",por:"creme de leite",regra:"mesma",curto:"creme de leite",g:"m",obs:"fica menos salgado; prove o sal"},
+  {item:"leite de coco",por:"creme de leite",regra:"mesma",curto:"creme de leite",g:"m",obs:"fica sem o perfume do coco"},
+  {item:"^manteiga$",por:"óleo",regra:"x0.8",curto:"óleo",g:"m",obs:"use um pouco menos que a manteiga",nao:["pao-na-chapa","pure","escondidinho"]},
+  {item:"^azeite$",por:"óleo",regra:"mesma",curto:"óleo",g:"m",obs:"o sabor fica mais neutro"},
+  {item:"^óleo$",por:"azeite",regra:"mesma",curto:"azeite",g:"m",obs:"para fritar em bastante óleo, prefira o óleo mesmo",nao:["pipoca","ovo-frito"]},
+  {item:"^lim(ão|ões)$|suco de limão",por:"vinagre",regra:"x0.5",obs:"vinagre é mais forte: use metade",nao:["limonada","guacamole"]},
+  {item:"cheiro-verde|salsinha|coentro|cebolinha",por:"outra erva verde que tiver (salsinha, cebolinha ou coentro)",regra:"mesma",obs:"ou deixe de fora: só muda o perfume"},
+  {item:"tomate pelado",por:"tomates maduros picados",regra:"ver obs",curto:"tomate picado",g:"m",obs:"5 tomates maduros para cada lata; cozinhe 5 minutos a mais"},
+  {item:"extrato de tomate",por:"molho de tomate pronto",regra:"ver obs",curto:"molho de tomate",g:"m",obs:"3 colheres de sopa de molho para cada colher de extrato"},
+  {item:"queijo muçarela",por:"queijo prato",regra:"mesma",curto:"queijo prato",g:"m",obs:"derrete igual"},
+  {item:"queijo parmesão",por:"queijo meia-cura ralado",regra:"mesma",curto:"queijo ralado",g:"m",obs:"tem menos sal; prove no fim"},
+  {item:"queijo coalho",por:"queijo minas padrão",regra:"mesma",curto:"queijo minas",g:"m",obs:"derrete um pouco mais"},
+  {item:"peito de frango",por:"sobrecoxa de frango sem osso e sem pele",regra:"mesma",curto:"sobrecoxa",g:"f",obs:"demora uns minutos a mais; confira se não está rosado por dentro"},
+  {item:"alcatra ou contrafilé",por:"bifes de patinho",regra:"mesma",obs:"é mais magro: não passe do ponto"},
+  {item:"^carne moída",por:"frango moído",regra:"mesma",curto:"frango moído",g:"m",obs:"cozinha mais rápido; doure bem"},
+  {item:"^(espaguete|penne|macarrão (parafuso|curto)|espaguete ou penne)$",por:"outro macarrão que tiver",regra:"mesma",obs:"siga o tempo do pacote"},
+  {item:"páprica doce",por:"colorau",regra:"mesma",curto:"colorau",g:"m",obs:"dá a mesma cor, com sabor mais suave"},
+  {item:"abobrinha",por:"chuchu",regra:"mesma",curto:"chuchu",g:"m",obs:"corte do mesmo tamanho"},
+  {item:"brócolis",por:"couve-flor",regra:"mesma",curto:"couve-flor",g:"f",obs:"cozinha no mesmo tempo"},
+  {item:"champignon",por:"milho verde escorrido",regra:"mesma",curto:"milho",g:"m",obs:"ou deixe de fora"},
+  {item:"amido de milho",por:"farinha de trigo",regra:"x2",curto:"farinha de trigo",g:"f",obs:"use o dobro e cozinhe 2 minutos a mais, mexendo"},
+  {item:"pães de hambúrguer",por:"pão francês",regra:"mesma",curto:"pão",g:"m",obs:"abra ao meio e aqueça na frigideira"}
+];
+// Trocas de equipamento, só nas receitas em que foram conferidas.
+const EQUIPAMENTO=[
+  {id:"airfryer",de:"forno",para:"airfryer",rotulo:"Na airfryer, em vez do forno",titulo:"na airfryer",receitas:["frango-assado"],
+   nao:"Não serve para bolo nem para refratário grande.",utensilio:[/assadeira/i,"Airfryer"],
+   passo(p){
+     if(!/forno|assadeira|\basse\b/i.test(p.txt))return p;
+     const art={o:"a",do:"da",no:"na",ao:"à"};
+     let txt=p.txt.replace(/(\d+) graus/g,(_,n)=>`${+n-20} graus`)
+       .replace(/\b(o|do|no|ao) forno\b/gi,(_,a)=>`${art[a.toLowerCase()]} airfryer`)
+       .replace(/na grade do meio|na grade de cima/gi,"no cesto, em uma camada só")
+       .replace(/, sem abrir a porta na primeira meia hora/gi,", sacudindo o cesto na metade do tempo")
+       .replace(/na assadeira/gi,"no cesto da airfryer");
+     if(/no cesto da airfryer/.test(txt))txt+=" Se não couber em uma camada, faça em duas levas.";
+     const timer=p.timer&&/\basse\b/i.test(p.txt)?Math.max(60,Math.round(p.timer*0.8/60)*60):p.timer;
+     return {...p,txt,timer};
+   }},
+  {id:"pressao",de:"panela",para:"panela de pressão",rotulo:"Na panela de pressão",titulo:"na pressão",receitas:["r-picadinho"],
+   nao:"Só para carne de cozimento longo.",utensilio:[/panela .*tampa/i,"Panela de pressão"],exige:"pressao",
+   passos(ps){
+     let aberta=false;
+     return ps.map(p=>{
+       if(!aberta&&p.fogo===1&&p.timer>=1800&&/tamp/i.test(p.txt)){
+         aberta=true;
+         return {...p,txt:p.txt.replace(/,? ?tampe\.?$/i,".")+" Feche a panela de pressão. Quando começar a chiar, baixe o fogo e marque o tempo.",timer:Math.max(600,Math.round(p.timer/2/60)*60)};
+       }
+       if(aberta===true&&p.fogo){aberta="feito";return {...p,txt:"Desligue o fogo, espere a pressão sair toda (a válvula para de chiar) e abra a panela. Depois: "+p.txt.charAt(0).toLowerCase()+p.txt.slice(1)}}
+       return p;
+     });
+   }}
+];
+const idBase=r=>r.base||r.id;
+const ARTIGO={m:{a:"o",o:"o",da:"do",do:"do",na:"no",no:"no","à":"ao",ao:"ao"},f:{a:"a",o:"a",da:"da",do:"da",na:"na",no:"na","à":"à",ao:"à"}};
+// Troca o nome nos passos acertando o artigo ("a manteiga" vira "o óleo").
+function trocarNoTexto(txt,t){
+  const nome=t.item.replace(/^\^|\$/g,"");
+  const s=txt.replace(new RegExp("(^|\\s)(a|o|da|do|na|no|à|ao)\\s+(?:"+nome+")","gi"),(_,sp,art)=>{
+    const n=ARTIGO[t.g||"m"][art.toLowerCase()];
+    return sp+(art[0]!==art[0].toLowerCase()?n[0].toUpperCase()+n.slice(1):n)+" "+t.curto;
+  }).replace(new RegExp(nome,"gi"),t.curto);
+  return s.replace(/(d)erreta o óleo/gi,(_,d)=>(d==="D"?"A":"a")+"queça o óleo");
+}
+function trocaServe(t,r,i){return new RegExp(t.item,"i").test(i.item)&&!(t.nao||[]).includes(idBase(r))}
+// Monta a receita adaptada (ainda sem validar).
+function adaptarReceita(r,esc){
+  const n={...r,base:idBase(r),feito:[...(r.feito||[])],ingredientes:r.ingredientes.map(i=>({...i})),passos:r.passos.map(p=>({...p})),utensilios:[...(r.utensilios||[])],exige:[...(r.exige||[])]};
+  delete n.id;
+  if(esc.tipo==="troca"){
+    const t=esc.troca,i=n.ingredientes[esc.indice];
+    const fator=/^x([\d.]+)$/.exec(t.regra);
+    n.ingredientes[esc.indice]={q:t.regra==="ver obs"?null:(fator&&i.q?Math.round(i.q*+fator[1]*100)/100:i.q),u:t.regra==="ver obs"?"":i.u,item:t.por,obs:t.obs};
+    if(t.curto)n.passos=n.passos.map(p=>({...p,txt:trocarNoTexto(p.txt,t)}))
+    n.titulo=`${r.titulo} (com ${t.curto||t.por.split(" (")[0]})`.slice(0,80);
+  }else{
+    const e=esc.equipamento;
+    n.passos=e.passos?e.passos(n.passos):n.passos.map(p=>e.passo(p));
+    const u=n.utensilios.findIndex(x=>e.utensilio[0].test(x));
+    if(u>=0)n.utensilios[u]=e.utensilio[1];else n.utensilios.push(e.utensilio[1]);
+    if(e.exige&&!n.exige.includes(e.exige))n.exige.push(e.exige);
+    n.feito.push(e.id);
+    n.titulo=`${r.titulo} (${e.titulo})`.slice(0,80);
+  }
+  return n;
+}
+// Só oferece o que gera uma receita válida. Vale para receitas ainda trancadas.
+function opcoesAdaptar(r){
+  const todas=new Set(Object.keys(TECNICAS));
+  const ok=esc=>!!validarReceita(adaptarReceita(r,esc),todas);
+  const trocas=[];
+  r.ingredientes.forEach((i,indice)=>TROCAS.forEach(troca=>{if(trocaServe(troca,r,i)&&ok({tipo:"troca",indice,troca}))trocas.push({indice,troca})}));
+  const equipamentos=EQUIPAMENTO.filter(e=>e.receitas.includes(idBase(r))&&!(r.feito||[]).includes(e.id)&&ok({tipo:"equipamento",equipamento:e}));
+  return {trocas,equipamentos};
 }
 /*AJUDANTE-FIM*/
 
