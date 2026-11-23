@@ -24,6 +24,7 @@ A fixed, ordered curriculum written into the app, with Claude inside the tool as
 
 ## Operating Context
 
+- Installed on his Android phone as an offline app (since 2026-11-23): https://ambiplay.github.io/cozinha-do-flavio-app/. He wanted to use the course outside claude.ai and without internet. There, an Ajudante built only from the course's own text replaces Claude: it answers from lessons, swaps checked ingredients and equipment, points to existing recipes for what he has at home, and lists a lesson's common mistakes. It never invents recipes. Progress moves between versions with a copy (export/import).
 - Published as a private claude.ai artifact: https://claude.ai/artifact/UGZkCadv3AYCXj9rGknRyS. Progress persists through `window.claude` capabilities (`db` and `sample`). Outside Claude the app runs in local mode: progress stays in that browser's localStorage and the Claude features are hidden.
 - The kitchen: stove, oven, airfryer, microwave, ordinary pans and a pressure cooker.
 - The ritual: open the app, see the next lesson, read the idea and what to watch for, put the ingredients on the shopping list, cook in cooking mode one step at a time, then record how it turned out.

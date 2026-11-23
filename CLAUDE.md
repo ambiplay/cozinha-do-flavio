@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**Cozinha do Flavio**: a step-by-step cooking course app for one user (Flavio, a Brazilian beginner who has never cooked alone). The whole app is one file, `cozinha-do-flavio.html`, published as a private claude.ai artifact at https://claude.ai/artifact/UGZkCadv3AYCXj9rGknRyS with the runtime capabilities `db` and `sample`. There is no build step, no package.json and no git repo.
+**Cozinha do Flavio**: a step-by-step cooking course app for one user (Flavio, a Brazilian beginner who has never cooked alone). The whole app is one file, `cozinha-do-flavio.html`, published as a private claude.ai artifact at https://claude.ai/artifact/UGZkCadv3AYCXj9rGknRyS with the runtime capabilities `db` and `sample`. The same file is also built into an installable offline app (PWA) at https://ambiplay.github.io/cozinha-do-flavio-app/ (public repo `ambiplay/cozinha-do-flavio-app`, generated files only). This source repo is private (`ambiplay/cozinha-do-flavio`). No package.json, no npm dependencies.
 
 - The UI copy is Brazilian Portuguese. Talk to the user in Brazilian Portuguese too.
 - The project docs (`PRODUCT.md`, `DESIGN.md`) are in English.
@@ -13,7 +13,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-node verificar-conteudo.mjs   # validates the course content block; run before every publish
+node verificar-conteudo.mjs          # validates the course content and the Ajudante block; run before every publish
+node --test testar-ajudante.mjs      # Ajudante tests (search, swaps, suggestions, progress copy, whole-script parse)
+node montar-app.mjs                  # builds the PWA into app/ (gitignored; never hand-edit app/)
+node testar-app-offline.mjs          # real Edge via DevTools protocol: offline open, update, progress kept, fonts (needs Edge + Python)
+node publicar-app.mjs                # tests, builds and pushes app/ to ../cozinha-do-flavio-app (GitHub Pages)
 ```
 
 To publish, call the Artifact tool with `file_path` = `cozinha-do-flavio.html`. From a new conversation, first read the artifact and then pass the URL above as `url`; publishing without the `url` creates a separate artifact. Omit `capabilities` so the existing `db` and `sample` are kept.
@@ -48,6 +52,13 @@ The file is CSS, then markup, then one classic `<script>` whose code is wrapped 
 - **Cooking mode (`V.cozinhar`):**
   - `tique()` runs every 500ms, compares the clock with each timer's `fim`, and updates every `[data-tfim]` element.
   - A finished timer becomes a tomato-coloured tile with the step's done-sign and +1/+3 min buttons. It shrinks to an outline pill once the user has moved past that step.
+- **Ajudante** (offline help, used whenever `SAMPLE` is null): a self-contained block between `/*AJUDANTE-INI*/` and `/*AJUDANTE-FIM*/` with only data and pure functions, so `testar-ajudante.mjs` evaluates it in Node together with the content and validation blocks. Names in it must not collide with the app script (the parse test catches it).
+  - `PERGUNTAS` (beginner Q&A, ≤ 4 sentences, optional `aula` link), `SINONIMOS`, `normalizar`/`montarBase`/`buscar` (word overlap weighted by rarity; says "Não achei" under the threshold instead of guessing).
+  - `TROCAS` (ingredient swaps with gender `g` for article agreement in steps, `nao` = recipes where a swap doesn't apply) and `EQUIPAMENTO` (airfryer/pressure conversions, only for the recipe ids listed). `opcoesAdaptar` offers only swaps whose result passes `validarReceita(r, allTechniques)`. Adapted recipes keep `base` (original id) and `feito` (applied equipment).
+  - `sugerir` ("O que dá pra fazer": existing recipes only, never invented), `diagnosticar` (orders a lesson's `erros` by the note), `lerCopia` (checks an imported progress copy).
+  - UI entry points: `duvidaAj`, `adaptarAj`, `sugerirAj`, `diagAj`. Each Claude handler (`AC.duvida`, `AC.adaptar`, `AC["nova-receita"]`, `AC.diag`) starts with `if(!SAMPLE)return …Aj(d)`.
+- **Progress copy:** "Seu progresso" on Início. Export downloads a JSON file in the installed app; inside claude.ai downloads never work, so it shows the text to copy. Import replaces every collection after a confirm.
+- **Installable app:** `montar-app.mjs` wraps the fragment with a head, swaps Google Fonts for `app-fontes/*.woff2`, writes `manifest.webmanifest` and a cache-first `sw.js` whose cache name is a hash of the sources (a new build replaces the old cache on the next online visit).
 - **Claude features** (`SAMPLE`, only inside claude.ai):
   - Answering questions, adapting a recipe, generating a new recipe, diagnosing a failed dish.
   - Generated recipes must pass `validarReceita` (between `/*VALIDAR-INI*/` and `/*VALIDAR-FIM*/`), which rejects pork, unknown or not-yet-learned techniques, and incomplete recipes.
