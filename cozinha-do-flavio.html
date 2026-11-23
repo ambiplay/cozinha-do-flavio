@@ -1294,7 +1294,9 @@ V.inicio={
       ${!feitas&&!pratos?`<p class="nota prosa">Cada aula concluída vira uma técnica que você sabe, e as técnicas abrem receitas no livro.</p>`:`<section class="sec"><h2 class="h-sec">O que você já sabe</h2>
         <div class="numeros"><div><b>${feitas} de ${ORDEM.length}</b><span>aulas</span></div><div><b>${tec}</b><span>técnicas</span></div><div><b>${pratos}</b><span>${pratos===1?"prato feito":"pratos feitos"}</span></div></div>
         <div class="barra" role="img" aria-label="${feitas} de ${ORDEM.length} aulas"><i style="width:${ORDEM.length?feitas/ORDEM.length*100:0}%"></i></div></section>`}
-      ${rep.length?`<section class="sec"><h2 class="h-sec">Para repetir</h2><div class="lista">${rep.map(linhaAula).join("")}</div></section>`:""}`;
+      ${rep.length?`<section class="sec"><h2 class="h-sec">Para repetir</h2><div class="lista">${rep.map(linhaAula).join("")}</div></section>`:""}
+      <section class="sec"><h2 class="h-sec">Seu progresso</h2><p class="nota prosa">${modo==="claude"?"Fica salvo na sua conta do Claude.":"Fica salvo neste aparelho."} Para levar para outro celular ou navegador, salve uma cópia aqui e carregue lá.</p>
+        <div class="acoes"><button class="btn soft" data-ac="exportar">Salvar cópia do progresso</button><button class="btn soft" data-ac="importar">Carregar cópia</button></div></section>`;
   }
 };
 function linhaAula(id){
@@ -2002,6 +2004,22 @@ function diagnosticar(anotacao,erros){
     return {i,s:q.reduce((s,w)=>s+(p.includes(w)?1:c.includes(w)?0.5:0),0)};
   }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.i);
 }
+// Cópia do progresso: confere o arquivo antes de qualquer coisa ser substituída.
+const COLS_COPIA=["progresso","receitas","favoritas","compras","conversas","config"];
+function lerCopia(txt){
+  const nao=motivo=>({ok:false,motivo});
+  let o;try{o=JSON.parse(String(txt??""))}catch{return nao("Este arquivo não é uma cópia do Cozinha do Flavio.")}
+  if(!o||typeof o!=="object"||Array.isArray(o)||o.app!=="cozinha-do-flavio")return nao("Este arquivo não é uma cópia do Cozinha do Flavio.");
+  if(!o.dados||typeof o.dados!=="object"||Array.isArray(o.dados))return nao("A cópia está vazia ou incompleta.");
+  const dados={};
+  for(const c of COLS_COPIA){
+    const v=o.dados[c];
+    if(v==null){dados[c]={};continue}
+    if(typeof v!=="object"||Array.isArray(v))return nao("A cópia está danificada e não foi carregada.");
+    dados[c]=v;
+  }
+  return {ok:true,dados,exportado:typeof o.exportado==="string"?o.exportado:null};
+}
 /*AJUDANTE-FIM*/
 
 async function criarReceita(prompt,origem){
@@ -2143,6 +2161,33 @@ AC["dg-esc"]=d=>{
   const a=AULAS[AJ.diag],p=S.progresso[AJ.diag];if(!a||!p)return;
   const i=+d.i,txt=i>=0?`${a.erros[i].problema} ${a.erros[i].conserto}`:`Da próxima vez, observe:\n${a.observar.map(o=>"• "+o).join("\n")}`;
   put("progresso",AJ.diag,{...p,diagnostico:txt.slice(0,2000)});$("#dlg").close();
+};
+
+// ---------- cópia do progresso ----------
+AC.exportar=()=>{
+  const txt=JSON.stringify({app:"cozinha-do-flavio",versao:1,exportado:new Date().toISOString(),dados:Object.fromEntries(COLS.map(c=>[c,S[c]]))});
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=`cozinha-do-flavio-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch{}
+  openDlg("Cópia do progresso",`<p class="prosa">O arquivo foi para os downloads. Se ele não aparecer, copie o texto abaixo e guarde num lugar seguro, como um e-mail para você mesmo.</p>
+    <textarea class="inp" id="ex-txt" rows="4" readonly aria-label="Texto da cópia">${esc(txt)}</textarea>
+    <div class="acoes"><button class="btn soft" type="button" id="ex-copiar">Copiar o texto</button><span class="nota" id="ex-st" aria-live="polite"></span></div>`,null);
+  $("#ex-copiar").onclick=async()=>{const t=$("#ex-txt");try{await navigator.clipboard.writeText(t.value);$("#ex-st").textContent="Copiado."}catch{t.select();$("#ex-st").textContent="Selecionei o texto: use Copiar do celular."}};
+};
+AC.importar=()=>{
+  openDlg("Carregar cópia",`<label class="campo" for="im-arq">Escolha o arquivo da cópia<input class="inp" type="file" id="im-arq" accept=".json,application/json"></label>
+    <label class="campo" for="im-txt">Ou cole o texto da cópia<textarea class="inp" id="im-txt" rows="3"></textarea></label>
+    <p class="nota" id="im-st" aria-live="polite"></p>`,d=>{
+      const r=lerCopia($("#im-txt",d).value.trim());
+      if(!r.ok){$("#im-st",d).textContent=r.motivo;return false}
+      const n=Object.keys(r.dados.progresso).length,m=Object.keys(r.dados.receitas).length;
+      setTimeout(()=>openDlg("Substituir o progresso?",`<p class="prosa">A cópia tem ${n} ${n===1?"aula registrada":"aulas registradas"} e ${m} ${m===1?"receita criada":"receitas criadas"}${r.exportado?`, salva em ${dataBR(r.exportado.slice(0,10))}`:""}. O que está neste aparelho agora será trocado por ela.</p>`,()=>{
+        for(const c of COLS){
+          for(const id of Object.keys(S[c]))if(!(id in r.dados[c]))del(c,id);
+          for(const [id,v] of Object.entries(r.dados[c]))put(c,id,v);
+        }
+        toast("Progresso carregado.");
+      },"Carregar"),0);
+    },"Continuar");
+  $("#im-arq").onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const fr=new FileReader();fr.onload=()=>{$("#im-txt").value=String(fr.result||"");$("#im-st").textContent="Arquivo lido. Toque em Continuar."};fr.onerror=()=>{$("#im-st").textContent="Não consegui ler esse arquivo."};fr.readAsText(fl)};
 };
 
 // ---------- início ----------

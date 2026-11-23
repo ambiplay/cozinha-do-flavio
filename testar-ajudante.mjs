@@ -219,3 +219,22 @@ test("o script inteiro do app carrega (sem nomes repetidos)", () => {
   const s = html.slice(html.lastIndexOf("<script>") + 8, html.lastIndexOf("</script>"));
   assert.doesNotThrow(() => new Function(s));
 });
+
+// ---------- Cópia do progresso ----------
+test("lerCopia aceita só uma cópia do app", () => {
+  const boa = JSON.stringify({ app: "cozinha-do-flavio", versao: 1, exportado: "2026-11-23T10:00:00Z",
+    dados: { progresso: { "ovo-cozido": { estado: "feita" } }, receitas: {}, favoritas: {}, compras: {}, conversas: {}, config: {} } });
+  const r = A.lerCopia(boa);
+  assert.equal(r.ok, true);
+  assert.equal(r.dados.progresso["ovo-cozido"].estado, "feita");
+  for (const ruim of ["", "{", "[]", "null", JSON.stringify({ app: "outro", dados: {} }), JSON.stringify({ app: "cozinha-do-flavio" }),
+    JSON.stringify({ app: "cozinha-do-flavio", dados: { progresso: [] } }), JSON.stringify({ app: "cozinha-do-flavio", dados: { progresso: "x" } })]) {
+    const x = A.lerCopia(ruim);
+    assert.equal(x.ok, false, ruim);
+    assert.ok(x.motivo && /[a-zà-ú]/.test(x.motivo), ruim);
+  }
+  // coleções desconhecidas são ignoradas; faltando, viram vazias
+  const parcial = A.lerCopia(JSON.stringify({ app: "cozinha-do-flavio", versao: 1, dados: { progresso: {}, estranho: { a: 1 } } }));
+  assert.equal(parcial.ok, true);
+  assert.deepEqual(Object.keys(parcial.dados).sort(), ["compras", "config", "conversas", "favoritas", "progresso", "receitas"]);
+});
