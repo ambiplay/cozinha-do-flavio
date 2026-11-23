@@ -1701,6 +1701,82 @@ function validarReceita(o){
   return r;
 }
 /*VALIDAR-FIM*/
+/*AJUDANTE-INI*/
+// Ajudante: a ajuda offline do app. Só dados e funções puras (sem DOM, sem S),
+// para rodar sem o Claude e ser testado no Node (testar-ajudante.mjs).
+const PARADAS=new Set("a o as os um uma uns umas de do da dos das d e em no na nos nas num numa para pra pro por pelo pela com sem que se eu me meu minha meus minhas mim ele ela eles elas voce isso isto esse essa este esta aquele aquela ai la aqui ja mais muito muita bem so tambem ate ou mas como quando qual quais quanto quanta quantos quantas onde porque pq por que quem tem ter tenho tinha ta tah esta estao estava estar fica ficou ficar foi ser sao era sei saber faco fazer fiz faz posso pode podia devo deve preciso precisa vai vou nao sim ao aos as agora entao tipo coisa coisas algum alguma ainda nem lhe".split(" "));
+const SINONIMOS={
+  frigideira:"panela",cacarola:"panela",
+  queimado:"queimou",queimada:"queimou",queimando:"queimou",preto:"queimou",pretinho:"queimou",torrou:"queimou",
+  cru:"cru",crua:"cru",mal:"cru",
+  grudado:"grudou",grudada:"grudou",grudando:"grudou",pegou:"grudou",
+  salgada:"salgado",salgou:"salgado",
+  oleo:"oleo",gordura:"oleo",
+  geladeira:"geladeira",freezer:"geladeira",
+  xicara:"xicara",copo:"xicara",
+  fogao:"fogo",chama:"fogo",boca:"fogo",
+  airfrier:"airfryer","air":"airfryer",fritadeira:"airfryer",
+  pressao:"pressao"
+};
+const PERGUNTAS=[
+  {p:"Como sei que o óleo está quente?",r:"Pingue uma gota de água ou encoste a ponta de uma colher de pau no óleo: se borbulhar em volta, está quente. Óleo soltando fumaça passou do ponto; tire do fogo um minuto.",palavras:["oleo","quente","esquentar"],aula:"ovo-frito"},
+  {p:"O alho queimou, e agora?",r:"Jogue fora e comece de novo: alho queimado deixa tudo amargo. Da próxima, fogo baixo e tire assim que ficar dourado claro.",palavras:["alho","queimou","amargo"],aula:"alho-e-oleo"}
+];
+function semAcento(t){return String(t??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()}
+const SUFIXOS=["amente","ando","endo","indo","ados","adas","idos","idas","ado","ada","ido","ida","ou","ar","er","ir","am","em","os","as","es","o","a","e","s"];
+function raiz(w){for(const s of SUFIXOS)if(w.endsWith(s)&&w.length-s.length>=3)return w.slice(0,w.length-s.length).slice(0,6);return w.slice(0,6)}
+// Texto -> lista de raízes, sem palavras vazias, com sinônimos trocados pela forma canônica.
+function normalizar(txt){
+  return semAcento(txt).replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/).filter(w=>w&&!PARADAS.has(w))
+    .map(w=>raiz(SINONIMOS[w]||w)).filter(w=>w.length>=2);
+}
+function entrada(texto,resposta,fonte,extra){
+  return {texto,resposta,fonte,palavras:[...new Set(normalizar(texto+" "+(extra||"")))],palavrasR:[...new Set(normalizar(resposta))]};
+}
+// Junta tudo o que o curso sabe em uma lista pesquisável.
+function montarBase(TECNICAS,AULAS,LIVRO){
+  const b=[];
+  for(const [id,t] of Object.entries(TECNICAS))b.push(entrada(t.nome,t.def,{tipo:"tecnica",id,titulo:t.nome}));
+  for(const a of Object.values(AULAS)){
+    const f={tipo:"aula",id:a.id,titulo:a.titulo};
+    (a.erros||[]).forEach(e=>b.push(entrada(e.problema,e.conserto,f)));
+    (a.observar||[]).forEach(o=>b.push(entrada(o,o,f)));
+  }
+  for(const q of PERGUNTAS){
+    const a=q.aula&&AULAS[q.aula];
+    b.push(entrada(q.p,q.r,a?{tipo:"aula",id:a.id,titulo:a.titulo}:{tipo:"pergunta",id:null,titulo:"Perguntas comuns"},(q.palavras||[]).join(" ")));
+  }
+  return b;
+}
+function idfDe(base){
+  if(base.__idf)return base.__idf;
+  const df={};base.forEach(e=>e.palavras.concat(e.palavrasR).forEach(w=>df[w]=(df[w]||0)+1));
+  const n=base.length,idf=w=>Math.log(1+n/(1+(df[w]||0)));
+  Object.defineProperty(base,"__idf",{value:idf});return idf;
+}
+// Procura a melhor resposta. ctx: {aulaId?, passo?: {txt, pronto}}.
+function buscar(pergunta,base,ctx={}){
+  const q=[...new Set(normalizar(pergunta))];
+  const nada={achou:false,principal:null,extras:[]};
+  if(!q.length)return nada;
+  const idf=idfDe(base);
+  const lista=base.slice();
+  if(ctx.passo&&ctx.passo.pronto)lista.push(entrada(ctx.passo.txt,`Neste passo, o ponto certo é: ${ctx.passo.pronto}.`,{tipo:"passo",id:null,titulo:"Passo atual"},ctx.passo.pronto));
+  const total=q.reduce((s,w)=>s+idf(w),0);
+  const pont=lista.map(e=>{
+    let s=0,hits=0;
+    for(const w of q){if(e.palavras.includes(w)){s+=idf(w);hits++}else if(e.palavrasR.includes(w)){s+=idf(w)*0.5;hits++}}
+    if(ctx.aulaId&&e.fonte.id===ctx.aulaId)s*=1.5;
+    if(e.fonte.tipo==="passo")s*=2;
+    return {e,s,hits};
+  }).filter(x=>x.hits>0).sort((a,b)=>b.s-a.s);
+  const ok=x=>x&&x.s>=2.5&&x.s/total>=0.4;
+  if(!ok(pont[0]))return nada;
+  const principal=pont[0].e;
+  const extras=pont.slice(1).filter(x=>ok(x)&&x.e.resposta!==principal.resposta).slice(0,2).map(x=>x.e);
+  return {achou:true,principal,extras};
+}
+/*AJUDANTE-FIM*/
 
 async function criarReceita(prompt,origem){
   if(!SAMPLE||RC.busy)return;

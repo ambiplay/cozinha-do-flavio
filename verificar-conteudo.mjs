@@ -103,5 +103,33 @@ else {
   if (validarReceita(troca({ titulo: "Arroz para 3 porções" })) === null) falha('validarReceita recusou a palavra "porções"');
 }
 
+// Ajudante: a ajuda offline. Tudo o que ele diz foi escrito antes e é conferido aqui.
+const aj = html.match(/\/\*AJUDANTE-INI\*\/([\s\S]*?)\/\*AJUDANTE-FIM\*\//);
+if (!aj) falha("bloco do Ajudante não encontrado");
+else {
+  const PORCO = /\bporcos?\b|su[ií]n[oa]|bacon|presunto|calabresa|\bbanha\b|lingui[cç]a|toucinho|torresmo|pernil|\blombo\b|salame|mortadela|salsicha|pancet+a|costelinha/i;
+  let AJ;
+  try {
+    AJ = new Function("TECNICAS", "AULAS", "LIVRO", "PORCO", "validarReceita", aj[1] +
+      "\n;return {PERGUNTAS,TROCAS:typeof TROCAS==='undefined'?[]:TROCAS,EQUIPAMENTO:typeof EQUIPAMENTO==='undefined'?[]:EQUIPAMENTO}")(TECNICAS, AULAS, LIVRO, PORCO, () => null);
+  } catch (e) { falha("bloco do Ajudante não roda: " + e.message); }
+  if (AJ) {
+    const p = JSON.stringify(AJ.PERGUNTAS) + JSON.stringify(AJ.TROCAS) + JSON.stringify(AJ.EQUIPAMENTO.map((e) => ({ ...e })));
+    const pm = p.match(PORCO);
+    if (pm) falha(`Ajudante fala de porco: "${pm[0]}"`);
+    AJ.PERGUNTAS.forEach((q, i) => {
+      if (!q.p || !q.r) falha(`PERGUNTAS[${i}] sem pergunta ou resposta`);
+      if (q.aula && !AULAS[q.aula]) falha(`PERGUNTAS[${i}] aponta para aula inexistente "${q.aula}"`);
+      const frases = (q.r || "").split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length;
+      if (frases > 4) falha(`PERGUNTAS[${i}] tem ${frases} frases (máximo 4): ${q.p}`);
+    });
+    const nomes = [...Object.values(AULAS).map((a) => a.receita), ...LIVRO].flatMap((r) => r.ingredientes.map((i) => i.item));
+    for (const t of AJ.TROCAS) {
+      const re = new RegExp(t.item, "i");
+      if (!nomes.some((n) => re.test(n))) falha(`TROCAS: "${t.item}" não aparece em nenhuma receita`);
+    }
+  }
+}
+
 if (erros.length) { console.error("FALHOU:\n- " + erros.join("\n- ")); process.exit(1); }
 console.log(`conteúdo ok: ${MODULOS.filter((x) => x.aulas.length).length} módulos com aulas, ${ids.size - LIVRO.length} aulas, ${LIVRO.length} receitas no livro, ${Object.keys(TECNICAS).length} técnicas`);

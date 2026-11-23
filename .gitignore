@@ -6,3 +6,7 @@ desktop.ini
 # Estado local de ferramentas
 .archify/
 node_modules/
+
+# Saída gerada e rascunho do plano
+app/
+.superpowers/
