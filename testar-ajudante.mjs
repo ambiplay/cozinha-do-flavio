@@ -238,3 +238,10 @@ test("lerCopia aceita só uma cópia do app", () => {
   assert.equal(parcial.ok, true);
   assert.deepEqual(Object.keys(parcial.dados).sort(), ["compras", "config", "conversas", "favoritas", "progresso", "receitas"]);
 });
+
+test("lerCopia descarta receita criada mal formada", () => {
+  const boa = { id: "g-1", titulo: "Boa", porcoes: 3, minutos: 10, ingredientes: [{ q: 1, u: "", item: "ovo" }], utensilios: [], passos: [{ txt: "a", fogo: null, timer: null }, { txt: "b", fogo: 1, timer: 60 }], exige: [] };
+  const r = A.lerCopia(JSON.stringify({ app: "cozinha-do-flavio", versao: 1, dados: { receitas: { "g-1": boa, "g-2": { titulo: "sem passos" }, "g-3": null } } }));
+  assert.equal(r.ok, true);
+  assert.deepEqual(Object.keys(r.dados.receitas), ["g-1"]);
+});

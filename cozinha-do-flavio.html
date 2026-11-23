@@ -2018,6 +2018,9 @@ function lerCopia(txt){
     if(typeof v!=="object"||Array.isArray(v))return nao("A cópia está danificada e não foi carregada.");
     dados[c]=v;
   }
+  // Receita criada sem o mínimo para a tela (título, ingredientes, dois passos) fica de fora.
+  const inteira=r=>r&&typeof r==="object"&&typeof r.titulo==="string"&&Array.isArray(r.ingredientes)&&r.ingredientes.length&&Array.isArray(r.passos)&&r.passos.length>=2&&r.passos.every(p=>p&&typeof p.txt==="string");
+  dados.receitas=Object.fromEntries(Object.entries(dados.receitas).filter(([,r])=>inteira(r)));
   return {ok:true,dados,exportado:typeof o.exportado==="string"?o.exportado:null};
 }
 /*AJUDANTE-FIM*/
