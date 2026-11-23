@@ -1704,23 +1704,99 @@ function validarReceita(o){
 /*AJUDANTE-INI*/
 // Ajudante: a ajuda offline do app. Só dados e funções puras (sem DOM, sem S),
 // para rodar sem o Claude e ser testado no Node (testar-ajudante.mjs).
-const PARADAS=new Set("a o as os um uma uns umas de do da dos das d e em no na nos nas num numa para pra pro por pelo pela com sem que se eu me meu minha meus minhas mim ele ela eles elas voce isso isto esse essa este esta aquele aquela ai la aqui ja mais muito muita bem so tambem ate ou mas como quando qual quais quanto quanta quantos quantas onde porque pq por que quem tem ter tenho tinha ta tah esta estao estava estar fica ficou ficar foi ser sao era sei saber faco fazer fiz faz posso pode podia devo deve preciso precisa vai vou nao sim ao aos as agora entao tipo coisa coisas algum alguma ainda nem lhe".split(" "));
+const PARADAS=new Set("a o as os um uma uns umas de do da dos das d e em no na nos nas num numa para pra pro por pelo pela com sem que se eu me meu minha meus minhas mim ele ela eles elas voce isso isto esse essa este esta aquele aquela ai la aqui ja mais muito muita bem so tambem ate ou mas como quando qual quais quanto quanta quantos quantas onde porque pq por que quem tem ter tenho tinha ta tah esta estao estava estar fica ficou ficar foi ser sao era sei saber faco fazer fiz faz posso pode podia devo deve preciso precisa vai vou nao sim ao aos as agora entao tipo coisa coisas algum alguma ainda nem lhe tudo todo toda".split(" "));
 const SINONIMOS={
   frigideira:"panela",cacarola:"panela",
   queimado:"queimou",queimada:"queimou",queimando:"queimou",preto:"queimou",pretinho:"queimou",torrou:"queimou",
   cru:"cru",crua:"cru",mal:"cru",
-  grudado:"grudou",grudada:"grudou",grudando:"grudou",pegou:"grudou",
+  grudado:"grudou",grudada:"grudou",grudando:"grudou",
   salgada:"salgado",salgou:"salgado",
   oleo:"oleo",gordura:"oleo",
   geladeira:"geladeira",freezer:"geladeira",
   xicara:"xicara",copo:"xicara",
   fogao:"fogo",chama:"fogo",boca:"fogo",
   airfrier:"airfryer","air":"airfryer",fritadeira:"airfryer",
-  pressao:"pressao"
+  pressao:"pressao",microondas:"micro ondas",queimei:"queimadura",queimadura:"queimadura"
 };
 const PERGUNTAS=[
-  {p:"Como sei que o óleo está quente?",r:"Pingue uma gota de água ou encoste a ponta de uma colher de pau no óleo: se borbulhar em volta, está quente. Óleo soltando fumaça passou do ponto; tire do fogo um minuto.",palavras:["oleo","quente","esquentar"],aula:"ovo-frito"},
-  {p:"O alho queimou, e agora?",r:"Jogue fora e comece de novo: alho queimado deixa tudo amargo. Da próxima, fogo baixo e tire assim que ficar dourado claro.",palavras:["alho","queimou","amargo"],aula:"alho-e-oleo"}
+  // Fogo e óleo
+  {p:"Como sei que o óleo está quente?",r:"Encoste a ponta de um palito ou colher de pau no óleo: se borbulhar em volta, está quente. Óleo soltando fumaça passou do ponto; tire do fogo um minuto.",palavras:["oleo","quente","esquentou","ponto do oleo"],aula:"ovo-frito"},
+  {p:"O óleo está soltando fumaça.",r:"Tire a panela do fogo agora e espere um minuto. Óleo fumaçando queima a comida e deixa gosto ruim. Volte com fogo mais baixo.",palavras:["fumaca","oleo","fumacando"]},
+  {p:"Pegou fogo na panela.",r:"Desligue o fogo e cubra a panela com a tampa ou uma assadeira para abafar. Nunca jogue água em óleo pegando fogo: ele espirra e o fogo aumenta. Deixe tampado até esfriar.",palavras:["fogo","chamas","incendio","pegou fogo","labareda"]},
+  {p:"O que é fogo baixo, médio e alto?",r:"Fogo baixo: a chama mal aparece embaixo da panela. Fogo médio: a chama vai até a metade do caminho da borda. Fogo alto: a chama cobre todo o fundo, sem subir pelos lados.",palavras:["fogo baixo","fogo medio","fogo alto","chama","intensidade"]},
+  {p:"Por que esquentar a panela antes?",r:"Panela quente faz a comida dourar em vez de cozinhar no próprio suco, e gruda menos. Espere um ou dois minutos no fogo antes de pôr o óleo e a comida.",palavras:["esquentar","panela","preaquecer panela","antes"]},
+  {p:"A comida grudou na panela.",r:"Não force: deixe mais um ou dois minutos que muita coisa solta sozinha quando doura. Da próxima vez, esquente bem a panela e o óleo antes e não mexa logo de cara.",palavras:["grudou","grudar","grudando","pegou no fundo","solta"]},
+  {p:"A carne soltou água e não dourou.",r:"A panela estava cheia demais ou pouco quente. Tire metade e doure aos poucos, em lotes, com a panela bem quente. Deixe a água secar antes de continuar.",palavras:["carne","agua","dourou","dourar","aguada","cozinhando no suco"],aula:"carne-moida"},
+  // Alho e cebola
+  {p:"O alho queimou, e agora?",r:"Jogue fora e comece de novo: alho queimado deixa tudo amargo. Da próxima, fogo baixo e tire assim que ficar dourado claro.",palavras:["alho","queimou","amargo","escureceu"],aula:"alho-e-oleo"},
+  {p:"Quando coloco o alho e a cebola?",r:"Primeiro a cebola, até ficar macia e transparente. O alho entra depois, por um minuto só, porque queima rápido.",palavras:["alho","cebola","ordem","primeiro","refogar"],aula:"arroz-branco"},
+  {p:"Como cortar cebola sem chorar?",r:"Use faca bem afiada, que esmaga menos a cebola. Deixe a cebola dez minutos na geladeira antes e corte perto de uma janela ou do exaustor.",palavras:["cebola","chorar","olhos","ardendo","cortar"]},
+  {p:"O que significa refogar?",r:"Refogar é cozinhar cebola, alho ou outro ingrediente em pouco óleo, mexendo, até amolecer e soltar cheiro. É a base de quase todo prato salgado.",palavras:["refogar","refogado","refoga"]},
+  // Sal e tempero
+  {p:"Ficou salgado demais.",r:"Em caldo, sopa ou molho, junte água ou mais do ingrediente principal sem sal. Em arroz e carne não tem muito jeito; sirva com algo sem sal ao lado. Da próxima, ponha sal aos poucos e prove.",palavras:["salgado","sal demais","muito sal","salgou"],aula:"provar-e-corrigir"},
+  {p:"Esqueci de colocar sal.",r:"Ainda dá: em caldo, molho e feijão, ponha o sal agora e deixe ferver um minuto. Em arroz e carne pronta, salpique pouco sal por cima na hora de servir.",palavras:["esqueci","sal","sem sal","sem gosto","insosso"],aula:"provar-e-corrigir"},
+  {p:"A comida ficou sem graça.",r:"Prove e corrija nesta ordem: sal, depois um pouco de ácido (limão ou vinagre), depois ervas. Uma pitada de sal resolve a maioria das vezes.",palavras:["sem graca","sem gosto","insossa","sem sabor","tempero"],aula:"provar-e-corrigir"},
+  {p:"Quanto sal eu coloco?",r:"Comece com pouco, uma pitada ou meia colher de chá, e prove no fim. Sal a mais não sai; sal a menos dá para acertar depois.",palavras:["quanto sal","sal","medida sal"]},
+  // Medidas
+  {p:"Quanto é uma xícara?",r:"Uma xícara de chá tem 240 ml. Use uma xícara de medida ou um copo americano cheio até a borda, que dá quase isso (190 ml).",palavras:["xicara","medida","ml","quanto e"]},
+  {p:"Quanto é uma colher de sopa e de chá?",r:"Colher de sopa: 15 ml. Colher de chá: 5 ml. Nas receitas, a colher é nivelada, sem montinho, a não ser que diga \"cheia\".",palavras:["colher de sopa","colher de cha","colher","medida","ml"]},
+  {p:"O que é uma pitada?",r:"É o tanto que fica preso entre o polegar e o indicador. Para sal, é bem pouco: menos de um quarto de colher de chá.",palavras:["pitada","pouco"]},
+  {p:"O que quer dizer \"a gosto\"?",r:"Quer dizer que você decide a quantidade. Comece com pouco, prove e aumente se quiser.",palavras:["a gosto","gosto","quantidade"]},
+  // Arroz
+  {p:"O arroz ficou empapado.",r:"Foi água demais ou mexer durante o cozimento. Da próxima, use a medida da receita e não mexa depois que a água ferver. O empapado ainda serve para bolinho ou arroz de forno.",palavras:["arroz","empapado","mole","papa","grudento"],aula:"arroz-branco"},
+  {p:"O arroz ficou duro.",r:"Faltou água ou tempo. Ponha um pouco de água quente, tampe e deixe mais cinco minutos em fogo baixo.",palavras:["arroz","duro","cru","faltou agua"],aula:"arroz-branco"},
+  {p:"O arroz queimou no fundo.",r:"Não raspe o fundo: passe o arroz de cima para outra panela, sem mexer no queimado. Da próxima, fogo baixo depois que a água secar e panela de fundo grosso.",palavras:["arroz","queimou","fundo","pegou"],aula:"arroz-branco"},
+  {p:"Preciso lavar o arroz?",r:"O arroz de pacote comum não precisa. Se quiser o grão mais soltinho, lave numa peneira até a água sair menos branca e escorra bem.",palavras:["lavar","arroz"]},
+  // Feijão e pressão
+  {p:"Quando começo a contar o tempo da panela de pressão?",r:"Conte a partir do momento em que ela começar a chiar. Aí baixe o fogo para médio-baixo e ligue o timer.",palavras:["pressao","tempo","contar","chiar","apitar"],aula:"feijao-pressao"},
+  {p:"A panela de pressão é perigosa?",r:"É segura se você seguir três regras: no máximo dois terços cheia, válvula limpa e nunca abrir com pressão. Se o chiado parar de repente com fogo aceso, desligue e espere.",palavras:["pressao","perigosa","perigo","explodir","medo","seguranca"],aula:"feijao-pressao"},
+  {p:"Como abrir a panela de pressão?",r:"Desligue o fogo e espere o vapor sair sozinho até a válvula parar de chiar e baixar. Para ser mais rápido, levante a válvula com um garfo, longe do rosto. Só abra quando não sair mais vapor.",palavras:["abrir","pressao","vapor","valvula","destampar"],aula:"feijao-pressao"},
+  {p:"O feijão ficou duro.",r:"Precisa de mais tempo: ponha água quente se o caldo baixou, feche e dê mais dez minutos de pressão. Feijão velho demora mais; deixar de molho na véspera ajuda.",palavras:["feijao","duro","cru","nao cozinhou"],aula:"feijao-pressao"},
+  {p:"Preciso deixar o feijão de molho?",r:"Não é obrigatório, mas deixar de molho de 8 a 12 horas diminui o tempo de pressão e deixa o feijão mais macio. Jogue fora a água do molho.",palavras:["molho","feijao","demolho","vespera"],aula:"feijao-pressao"},
+  {p:"O caldo do feijão ficou ralo.",r:"Amasse uma concha de grãos e devolva à panela, depois ferva sem tampa por alguns minutos, mexendo. O caldo engrossa.",palavras:["feijao","ralo","caldo","aguado","grosso","engrossar"],aula:"feijao-temperado"},
+  // Macarrão
+  {p:"Quanta água para o macarrão?",r:"Um litro de água para cada 100 g de macarrão, com uma colher de sopa de sal para cada litro. Água pouca deixa o macarrão grudento.",palavras:["agua","macarrao","quanta","litro"],aula:"alho-e-oleo"},
+  {p:"O macarrão grudou.",r:"Faltou água ou mexer no começo. Mexa bem no primeiro minuto depois que o macarrão entra na água fervendo. Não ponha óleo na água; não adianta.",palavras:["macarrao","grudou","grudado","empelotou"],aula:"alho-e-oleo"},
+  {p:"Como sei que o macarrão está no ponto?",r:"Prove um minuto antes do tempo do pacote. No ponto (al dente), ele está macio mas ainda firme no meio quando você morde.",palavras:["macarrao","ponto","al dente","cozido","provar"],aula:"alho-e-oleo"},
+  // Carne e frango
+  {p:"Como sei que o frango está cozido?",r:"Corte o pedaço mais grosso: por dentro não pode estar rosado, e o suco que sai é transparente. Com termômetro, 74 graus no meio.",palavras:["frango","cozido","pronto","ponto","rosado"],aula:"frango-grelhado"},
+  {p:"O frango ficou cru por dentro.",r:"Volte com ele para o fogo baixo, tampado, por mais alguns minutos, ou corte os pedaços mais grossos ao meio. Frango cru faz mal: só coma quando não estiver mais rosado.",palavras:["frango","cru","dentro","rosado","mal passado"],aula:"frango-grelhado"},
+  {p:"Posso lavar o frango?",r:"Não precisa e é melhor não lavar: a água espalha bactérias pela pia. O cozimento é que deixa o frango seguro. Só seque com papel toalha.",palavras:["lavar","frango","carne","lavo"]},
+  {p:"O bife ficou duro.",r:"Passou do ponto ou o corte é de cozimento longo. Bife fino precisa de fogo alto e pouco tempo, um ou dois minutos por lado. Carne dura serve para picar e fazer ensopado.",palavras:["bife","duro","carne dura","borracha"],aula:"bife-acebolado"},
+  {p:"Como descongelar carne?",r:"Na geladeira, de um dia para o outro, é o jeito seguro. Com pressa, use o micro-ondas na função descongelar e cozinhe logo em seguida. Não descongele na pia em temperatura ambiente.",palavras:["descongelar","congelada","carne","frango"]},
+  // Ovos
+  {p:"Como sei se o ovo está bom?",r:"Coloque o ovo num copo de água: se afundar e deitar, está fresco. Se boiar, jogue fora. Na dúvida, quebre numa tigela separada e cheire.",palavras:["ovo","bom","fresco","estragado","velho"],aula:"ovo-cozido"},
+  {p:"O ovo frito grudou na frigideira.",r:"A frigideira ou o óleo estavam frios. Esquente bem a frigideira, ponha o óleo e só quebre o ovo quando o óleo estiver quente.",palavras:["ovo","frito","grudou","frigideira"],aula:"ovo-frito"},
+  // Forno e airfryer
+  {p:"Preciso preaquecer o forno?",r:"Sim: ligue o forno na temperatura da receita de 10 a 15 minutos antes de pôr a comida. Forno frio deixa bolo solado e assado sem cor.",palavras:["preaquecer","forno","esquentar o forno","antes"]},
+  {p:"Como usar a airfryer?",r:"Preaqueça de 3 a 5 minutos, coloque a comida em uma camada só no cesto, sem amontoar, e chacoalhe o cesto na metade do tempo. Para ficar dourado, passe um fio de óleo nos alimentos.",palavras:["airfryer","usar","cesto","fritadeira"]},
+  {p:"Posso fazer na airfryer em vez do forno?",r:"Quase sempre: use 20 graus a menos e cerca de 80% do tempo, e confira antes do fim. Não serve para bolo grande nem para comida com muito líquido.",palavras:["airfryer","forno","trocar","em vez","converter"]},
+  {p:"O bolo solou.",r:"Abrir o forno antes da hora, forno frio ou massa batida demais depois da farinha. Preaqueça o forno, misture a farinha só até sumir e não abra nos primeiros 30 minutos.",palavras:["bolo","solou","solado","embatumado","nao cresceu"],aula:"bolo-de-cenoura"},
+  {p:"Como sei que o bolo está assado?",r:"Espete um palito no meio: se sair limpo ou com migalhas secas, está pronto. Se sair com massa mole, mais cinco minutos.",palavras:["bolo","assado","pronto","palito"],aula:"bolo-de-cenoura"},
+  // Micro-ondas
+  {p:"Como esquentar comida no micro-ondas?",r:"Tampe com tampa própria ou um prato, sem fechar de todo, e esquente em etapas de um minuto, mexendo no meio. Nunca ponha metal ou alumínio dentro.",palavras:["micro-ondas","microondas","esquentar","requentar"]},
+  {p:"O que não pode ir no micro-ondas?",r:"Metal, papel alumínio, pote de plástico que não diz \"micro-ondas\" e ovo com casca, que estoura. Use vidro, louça ou plástico próprio.",palavras:["micro-ondas","microondas","metal","aluminio","pode"]},
+  // Guardar comida
+  {p:"Quanto tempo a comida dura na geladeira?",r:"Comida pronta dura de 3 a 4 dias na geladeira, em pote fechado. Guarde em até duas horas depois de pronta. Se tiver cheiro ou aparência estranha, jogue fora.",palavras:["geladeira","dura","quanto tempo","guardar","dias","sobra"]},
+  {p:"Posso congelar a comida que sobrou?",r:"Pode: arroz, feijão, carnes, molhos e sopas congelam bem por até 3 meses. Congele em porções, em pote fechado, já fria. Salada e batata cozida não congelam bem.",palavras:["congelar","sobra","sobrou","freezer","congelador"]},
+  {p:"Posso guardar a comida ainda quente na geladeira?",r:"Pode, mas deixe esfriar uns 30 minutos fora antes e divida em potes rasos. Panela cheia e quente demora a esfriar e esquenta a geladeira.",palavras:["quente","guardar","geladeira","esfriar"]},
+  {p:"Posso comer a comida que ficou fora da geladeira?",r:"Se ficou mais de duas horas fora em dia quente, jogue fora, principalmente arroz, carne e frango. Esquentar de novo não deixa seguro.",palavras:["fora","geladeira","noite","estragou","comer"]},
+  // Segurança
+  {p:"Me queimei no fogão.",r:"Ponha a queimadura em água corrente fria (não gelada) por 20 minutos. Não use pasta de dente, manteiga ou gelo. Se fizer bolha grande ou for no rosto, procure atendimento.",palavras:["queimei","queimadura","queimou a mao","dedo","pele"]},
+  {p:"Me cortei com a faca.",r:"Lave em água corrente e pressione com um pano limpo por alguns minutos até parar de sangrar. Se for fundo ou não parar em 10 minutos, procure atendimento.",palavras:["cortei","corte","faca","sangrando","dedo"]},
+  {p:"Como segurar a faca sem me cortar?",r:"Segure o alimento com os dedos dobrados, as pontas para dentro, e encoste a faca nos nós dos dedos. Use tábua que não escorrega e faca afiada.",palavras:["faca","cortar","segurar","dedos","seguranca"]},
+  {p:"O cabo da panela pode ficar para fora?",r:"Não: vire o cabo para dentro do fogão, para ninguém esbarrar e derrubar comida quente.",palavras:["cabo","panela","fora","seguranca"]},
+  // Utensílios e técnicas gerais
+  {p:"Qual panela eu uso?",r:"Para arroz e feijão, panela de fundo grosso. Para dourar carne e ovo, frigideira antiaderente ou de ferro. Para macarrão e sopa, a panela maior que tiver.",palavras:["panela","qual","usar","frigideira","tipo"]},
+  {p:"Posso usar garfo na panela antiaderente?",r:"Evite: metal arranha o antiaderente e ele começa a grudar. Use colher de pau, silicone ou nylon.",palavras:["antiaderente","garfo","metal","arranhar","colher"]},
+  {p:"Quando tampar a panela?",r:"Tampe para ferver água mais rápido e para cozinhar no vapor. Destampe para dourar, para secar líquido e para o molho engrossar.",palavras:["tampar","tampa","destampar","quando"]},
+  {p:"O molho ficou ralo.",r:"Deixe ferver sem tampa, em fogo médio, mexendo de vez em quando, até engrossar. Não ponha farinha direto no molho quente: forma bolinhas.",palavras:["molho","ralo","aguado","engrossar","grosso"],aula:"molho-de-tomate"},
+  {p:"O molho branco empelotou.",r:"Tire do fogo e bata com um batedor ou garfo até as bolinhas sumirem. Da próxima, ponha o leite aos poucos, mexendo sem parar.",palavras:["molho branco","bechamel","empelotou","bolinhas","grumos"],aula:"molho-branco"},
+  {p:"O que é mise en place?",r:"É separar e deixar prontos todos os ingredientes e utensílios antes de acender o fogo. Evita queimar algo enquanto você procura o resto.",palavras:["mise en place","separar","organizar","antes"]},
+  {p:"O legume ficou mole demais.",r:"Cozinhou demais. Da próxima, prove com um garfo alguns minutos antes: no ponto, ele entra fácil mas o legume ainda tem firmeza.",palavras:["legume","mole","cozinhou demais","desmanchou","brocolis","cenoura"],aula:"brocolis-alho"},
+  {p:"Posso trocar um ingrediente?",r:"Muitas vezes sim. Abra a receita e toque em \"Adaptar\": o app mostra as trocas que funcionam para aquela receita.",palavras:["trocar","substituir","nao tenho","falta","ingrediente"]},
+  {p:"Posso fazer para mais pessoas?",r:"Pode: na receita, mude o número de porções, de 1 a 6, e as quantidades se ajustam sozinhas. O tempo de fogo quase não muda; o que muda é o tamanho da panela.",palavras:["porcoes","mais pessoas","dobrar","pessoas","quantidade"]},
+  {p:"A receita deu errado, o que faço?",r:"Avalie a aula como \"mais ou menos\" ou \"deu errado\" e toque em \"O que deu errado?\". O app mostra os erros mais comuns daquela receita e como consertar.",palavras:["errado","deu errado","falhou","ruim","estragou"]}
 ];
 function semAcento(t){return String(t??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()}
 const SUFIXOS=["amente","ando","endo","indo","ados","adas","idos","idas","ado","ada","ido","ida","ou","ar","er","ir","am","em","os","as","es","o","a","e","s"];
@@ -1728,7 +1804,7 @@ function raiz(w){for(const s of SUFIXOS)if(w.endsWith(s)&&w.length-s.length>=3)r
 // Texto -> lista de raízes, sem palavras vazias, com sinônimos trocados pela forma canônica.
 function normalizar(txt){
   return semAcento(txt).replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/).filter(w=>w&&!PARADAS.has(w))
-    .map(w=>raiz(SINONIMOS[w]||w)).filter(w=>w.length>=2);
+    .flatMap(w=>(SINONIMOS[w]||w).split(" ")).map(raiz).filter(w=>w.length>=2);
 }
 function entrada(texto,resposta,fonte,extra){
   return {texto,resposta,fonte,palavras:[...new Set(normalizar(texto+" "+(extra||"")))],palavrasR:[...new Set(normalizar(resposta))]};
@@ -1744,7 +1820,7 @@ function montarBase(TECNICAS,AULAS,LIVRO){
   }
   for(const q of PERGUNTAS){
     const a=q.aula&&AULAS[q.aula];
-    b.push(entrada(q.p,q.r,a?{tipo:"aula",id:a.id,titulo:a.titulo}:{tipo:"pergunta",id:null,titulo:"Perguntas comuns"},(q.palavras||[]).join(" ")));
+    b.push({...entrada(q.p,q.r,a?{tipo:"aula",id:a.id,titulo:a.titulo}:{tipo:"pergunta",id:null,titulo:"Perguntas comuns"},(q.palavras||[]).join(" ")),geral:true});
   }
   return b;
 }
@@ -1768,9 +1844,10 @@ function buscar(pergunta,base,ctx={}){
     for(const w of q){if(e.palavras.includes(w)){s+=idf(w);hits++}else if(e.palavrasR.includes(w)){s+=idf(w)*0.5;hits++}}
     if(ctx.aulaId&&e.fonte.id===ctx.aulaId)s*=1.5;
     if(e.fonte.tipo==="passo")s*=2;
+    if(e.geral)s*=1.2;
     return {e,s,hits};
   }).filter(x=>x.hits>0).sort((a,b)=>b.s-a.s);
-  const ok=x=>x&&x.s>=2.5&&x.s/total>=0.4;
+  const ok=x=>x&&x.s>=2.5&&x.s/total>=0.5;
   if(!ok(pont[0]))return nada;
   const principal=pont[0].e;
   const extras=pont.slice(1).filter(x=>ok(x)&&x.e.resposta!==principal.resposta).slice(0,2).map(x=>x.e);
