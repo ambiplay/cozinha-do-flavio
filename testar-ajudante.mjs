@@ -16,7 +16,7 @@ export function carregarAjudante() {
   const nomes = ["TECNICAS", "MODULOS", "AULAS", "LIVRO", "escalar", "PORCO", "validarReceita",
     "normalizar", "montarBase", "buscar", "PERGUNTAS", "SINONIMOS",
     "TROCAS", "EQUIPAMENTO", "opcoesAdaptar", "adaptarReceita",
-    "BASICOS", "sugerir", "ingredientesComuns", "diagnosticar", "lerCopia"];
+    "BASICOS", "sugerir", "separarIngredientes", "ingredientesComuns", "diagnosticar", "lerCopia"];
   const corpo = bloco("CONTEUDO-INI", "CONTEUDO-FIM") +
     "\nlet __sab=new Set();const tecnicasSabidas=()=>__sab;\n" +
     bloco("VALIDAR-INI", "VALIDAR-FIM") + "\n" + bloco("AJUDANTE-INI", "AJUDANTE-FIM") +
@@ -174,4 +174,43 @@ test("a troca acerta o artigo nos passos", () => {
   const m = todasReceitas().find((x) => x.id === "ovo-mexido");
   const tm = A.opcoesAdaptar(m).trocas.find((x) => x.troca.por === "óleo");
   assert.match(JSON.stringify(A.adaptarReceita(m, { tipo: "troca", ...tm }).passos), /Aqueça o óleo/);
+});
+
+// ---------- O que dá pra fazer / O que deu errado ----------
+test("sugere receitas com o que tem, separando as trancadas", () => {
+  const rs = todasReceitas();
+  const sab = new Set(["brando", "picar"]);
+  const s1 = A.sugerir(["ovos", "tomate", "queijo"], rs, sab);
+  assert.ok(s1.agora.some((x) => x.id === "r-mexido-tomate"));
+  assert.ok(s1.agora.some((x) => x.id === "ovo-cozido"), "receita de aula nunca é trancada");
+  const s2 = A.sugerir(["ovos", "tomate", "queijo"], rs, new Set());
+  const d = s2.depois.find((x) => x.id === "r-mexido-tomate");
+  assert.ok(d);
+  assert.deepEqual(d.aprender.sort(), ["brando", "picar"]);
+  assert.ok(d.aulas.length > 0, "diz qual aula destrava");
+  const m = s1.agora.find((x) => x.id === "r-mexido-tomate");
+  assert.deepEqual(m.faltam, ["manteiga"]);
+  assert.ok(!m.faltam.includes("sal"), "básicos não contam");
+});
+
+test("sugerir aceita texto solto e não quebra com vazio", () => {
+  assert.deepEqual(A.sugerir([], todasReceitas(), new Set()), { agora: [], depois: [] });
+  const s = A.sugerir(A.separarIngredientes("Frango, batata e cenoura"), todasReceitas(), new Set(Object.keys(A.TECNICAS)));
+  assert.deepEqual(A.separarIngredientes("Frango, batata e cenoura"), ["frango", "batata", "cenoura"]);
+  assert.ok(s.agora.length > 0);
+  for (let i = 1; i < s.agora.length; i++) assert.ok(s.agora[i - 1].cobertura >= s.agora[i].cobertura, "ordenado por cobertura");
+});
+
+test("chips de ingredientes comuns", () => {
+  const c = A.ingredientesComuns(todasReceitas());
+  assert.ok(c.length >= 10 && c.length <= 16);
+  assert.ok(c.includes("frango") && c.includes("ovos"));
+});
+
+test("diagnosticar acha o erro pela anotação", () => {
+  const e = A.AULAS["ovo-cozido"].erros;
+  assert.equal(A.diagnosticar("rachou a casca", e)[0], 0);
+  assert.equal(A.diagnosticar("a gema ficou verde", e)[0], 2);
+  assert.deepEqual(A.diagnosticar("", e), []);
+  assert.deepEqual(A.diagnosticar("não sei", e), []);
 });

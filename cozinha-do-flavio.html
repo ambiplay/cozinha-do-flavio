@@ -1953,6 +1953,46 @@ function opcoesAdaptar(r){
   const equipamentos=EQUIPAMENTO.filter(e=>e.receitas.includes(idBase(r))&&!(r.feito||[]).includes(e.id)&&ok({tipo:"equipamento",equipamento:e}));
   return {trocas,equipamentos};
 }
+// O que dá pra fazer com o que tem em casa. Não inventa receita: só aponta as do curso.
+const BASICOS=["sal","óleo","azeite","água","açúcar","alho","cebola","pimenta-do-reino"];
+const CHIPS=["ovos","frango","carne moída","carne","batata","cenoura","tomate","arroz","feijão","macarrão","queijo","leite","brócolis","abobrinha","limão","pão","atum","milho"];
+const chave=t=>normalizar(t);
+const contem=(ing,q)=>q.length&&q.every(w=>ing.includes(w));
+function ehBasico(item){const n=chave(item);return BASICOS.some(b=>contem(n,chave(b)))}
+function separarIngredientes(txt){return String(txt??"").split(/,|;|\n|\s+e\s+/i).map(s=>s.trim().toLowerCase()).filter(Boolean)}
+function ingredientesComuns(receitas){
+  return CHIPS.filter(c=>receitas.filter(r=>r.ingredientes.some(i=>contem(chave(i.item),chave(c)))).length>=2).slice(0,16);
+}
+function sugerir(tenho,receitas,sab){
+  const qs=tenho.map(chave).filter(q=>q.length);
+  const agora=[],depois=[];
+  if(!qs.length)return {agora,depois};
+  for(const r of receitas){
+    const principais=r.ingredientes.filter(i=>!ehBasico(i.item));
+    if(!principais.length)continue;
+    const faltam=principais.filter(i=>!qs.some(q=>contem(chave(i.item),q))).map(i=>i.item);
+    const cobertura=(principais.length-faltam.length)/principais.length;
+    if(cobertura<0.5)continue;
+    const aprender=(r.exige||[]).filter(t=>!sab.has(t));
+    const s={id:r.id,titulo:r.titulo,faltam,cobertura};
+    if(aprender.length){
+      s.aprender=aprender;
+      s.aulas=Object.values(AULAS).filter(a=>a.ensina.some(t=>aprender.includes(t))).map(a=>a.id);
+      depois.push(s);
+    }else agora.push(s);
+  }
+  const ord=(a,b)=>b.cobertura-a.cobertura||a.faltam.length-b.faltam.length;
+  return {agora:agora.sort(ord),depois:depois.sort(ord)};
+}
+// Quais erros da aula batem com o que ele anotou, do mais provável para o menos.
+function diagnosticar(anotacao,erros){
+  const q=[...new Set(normalizar(anotacao))];
+  if(!q.length)return [];
+  return erros.map((e,i)=>{
+    const p=normalizar(e.problema),c=normalizar(e.conserto);
+    return {i,s:q.reduce((s,w)=>s+(p.includes(w)?1:c.includes(w)?0.5:0),0)};
+  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.i);
+}
 /*AJUDANTE-FIM*/
 
 async function criarReceita(prompt,origem){
