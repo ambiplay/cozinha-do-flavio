@@ -1,5 +1,5 @@
 ---
-name: Cozinha do Flavio
+name: Minha Cozinha
 description: A one-person cooking course drawn as Brazilian enamelware, with pale speckled enamel, a double bottle-green rim and tomato red for the one thing to do next.
 colors:
   enamel-ground: "#eef2ec"
@@ -160,6 +160,11 @@ components:
     rounded: "{rounded.pill}"
     padding: "2px 2px 2px 18px"
     height: "52px"
+  home-card:
+    backgroundColor: "{colors.bottle-green}"
+    textColor: "{colors.on-bottle-green}"
+    rounded: "{rounded.rim}"
+    padding: "22px 24px"
   timer-done:
     backgroundColor: "{colors.tomato}"
     textColor: "{colors.on-tomato}"
@@ -167,7 +172,7 @@ components:
     padding: "8px 2px 8px 18px"
 ---
 
-# Design System: Cozinha do Flavio
+# Design System: Minha Cozinha
 
 ## Overview
 
@@ -177,28 +182,34 @@ The app is a piece of ágata, the enamelled tin plates and mugs of Northeastern 
 
 It is a tool used at the counter with busy hands, so its controls are large and sure: wide, filled, obvious targets that can be hit with a wet or floury hand. Screens are one reading column with plain ruled lists; nothing floats and almost nothing casts a shadow. A serif with a little warmth sets titles and numbers, and a plain sans carries everything a person reads while cooking.
 
-It must never look like Flavio's other two apps. Estudos is night blue with marigold; Minhas Finanças is flyer yellow with royal blue. Cozinha stays green, tomato and enamel.
+It must never look like its sibling apps. Central is near-black with yellow, Estudos is night blue with marigold, Minhas Finanças is flyer yellow with royal blue. Cozinha stays green, tomato and enamel. What it shares with them is their sense of motion, drawn in its own colours.
+
+Motion is quick and settling: a view rises in, block after block, in a short stagger (each block 12px up and from transparent, 0.4s on `cubic-bezier(.2,.8,.2,1)`, 40ms apart, capped at 0.24s); the counts on Início run up from zero in 0.6s; the progress bar grows from the left and the week columns rise from the floor; the chosen navigation icon and the chosen tab give one small pop; dialogs rise and their scrim fades; toasts slide up. On Início the drawn pot keeps a slow, quiet loop: three wisps of steam rising and fading (2.4s, staggered) over flames that flicker.
+
+**The Motion Rule.** Motion plays only when the view or the tab actually changes (the view carries a `vin` class for 900ms), never when the same screen re-renders after a tap or when data arrives. Everything sits inside `prefers-reduced-motion: no-preference`; under reduced motion nothing moves and the counts show their final value. Cooking mode has no entrance motion: it is the screen used with dirty hands.
 
 **Key Characteristics:**
 - Pale speckled enamel ground in the light theme, dark bottle green in the dark theme.
+- A filled green home card with a drawn pot, steaming, at the top of Início.
 - The double green rim on the top bar and on the one lead card of a screen.
 - Tomato red reserved for the next action.
 - The flame indicator (one, two or three lit flames) on every step that goes on the heat.
 - Large, sure controls: 44px minimum, 60px in cooking mode.
 - Flat surfaces separated by 1px rules; pills for anything pressable.
+- The sibling apps' motion: staggered rise-in, counting figures, growing bars, small pops, only on a change of view.
 
 ## Colors
 
 Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat this".
 
 ### Primary
-- **Tomato** (tomato): the next action. Primary buttons, "Próximo" and "Terminei" in cooking mode, the next-lesson marker in the course list, the focus ring, and a finished timer. Lifts to **Lifted Tomato** (lifted-tomato, text on it on-lifted-tomato) in the dark theme. As text on the ground (the "do Flavio" half of the wordmark, error and "próxima" tags) it is the darker **Tomato Text** (tomato-text / lifted-tomato-text).
+- **Tomato** (tomato): the next action. Primary buttons, "Próximo" and "Terminei" in cooking mode, the next-lesson marker in the course list, the focus ring, and a finished timer. Lifts to **Lifted Tomato** (lifted-tomato, text on it on-lifted-tomato) in the dark theme. As text on the ground (the "Cozinha" half of the wordmark, error and "próxima" tags) it is the darker **Tomato Text** (tomato-text / lifted-tomato-text).
 
 ### Secondary
-- **Bottle Green** (bottle-green): the rim and everything settled. The double rule under the top bar, the lead card's double border, section heads, the active navigation item, done marks, progress fill, step numbers, checkbox accent, and the outline of the "pronto quando" box, the dialog and timer pills. Lifts to **Lifted Green** (lifted-green, text on it on-lifted-green) in the dark theme.
+- **Bottle Green** (bottle-green): the rim and everything settled. The double rule under the top bar, the lead card's double border, section heads, the active navigation item, done marks, progress fill, step numbers, checkbox accent, and the outline of the "pronto quando" box, the dialog and timer pills; the fill of the home card, the week columns, the ring around today's column and the streak number. Lifts to **Lifted Green** (lifted-green, text on it on-lifted-green) in the dark theme.
 
 ### Tertiary
-- **Flame** (flame / night-flame): the lit flames of the heat indicator, and nothing else. Unlit flames take the rule colour.
+- **Flame** (flame / night-flame): the lit flames of the heat indicator, and nothing else. Unlit flames take the rule colour. The pot on the home card draws its flames in on-bottle-green, not flame.
 - **Caution Amber** (caution-amber / night-amber): a lesson on the repeat list: its mark, its tag and the left rule of its history note.
 
 ### Neutral
@@ -217,7 +228,9 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 
 **The Stroke Is Not A Rule Rule.** A line someone has to see to use the app (a field edge, an unlit flame, an empty ring) takes the stroke colour. The enamel-rule colour is for dividers, which may fade.
 
-**The Not The Neighbours Rule.** No night blue with marigold (Estudos) and no flyer yellow with royal blue (Minhas Finanças). This app is green, tomato and enamel in both themes.
+**The Not The Neighbours Rule.** No near-black with yellow (Central), no night blue with marigold (Estudos) and no flyer yellow with royal blue (Minhas Finanças). This app is green, tomato and enamel in both themes.
+
+**The No Tomato In Charts Rule.** Charts and counts are green. Today, a record or a streak is marked with a ring, weight or position, never with tomato, which stays on the next action.
 
 ## Typography
 
@@ -227,23 +240,17 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 **Character:** A sturdy, slightly warm serif for names and numbers, against a round, open sans that stays legible at arm's length. Both load from Google Fonts; Young Serif has one weight, so emphasis in titles comes from size and colour, never from bold.
 
 ### Hierarchy
-- **Display** (400, clamp(28px, 5vw, 38px), 1.1): the page or lesson title, one per view. Inside the lead card it runs clamp(26px, 4.6vw, 34px).
+- **Display** (400, clamp(28px, 5vw, 38px), 1.1): the page or lesson title, one per view; on Início it is the greeting inside the home card ("Boa tarde! Vamos cozinhar?"). Inside the lead card it runs clamp(26px, 4.6vw, 34px).
 - **Headline** (400, 21px, 1.2, bottle green): section heads ("A ideia", "Ingredientes", "Passos"), the wordmark, and step numbers. Dialog titles run 22px in ink.
 - **Figure** (400, 30px, 1.1, tabular): the three counts on Início.
 - **Cook Step** (Figtree 500, clamp(22px, 4.6vw, 32px), 1.3): the step text in cooking mode, the largest running text in the app.
 - **Title** (600, 16px): a row's name in a list.
 - **Body** (400, 16px, 1.5): lesson prose and recipe steps, capped at 62ch where it is prose. Cooking-mode lists and the "pronto quando" box run 18px.
 - **Meta** (400, 14px, muted): row meta, notes, step extras.
-- **Meta Line** (400, 15px, muted): the line under a title that says where it belongs ("Módulo 4: Refogado e arroz", "Próxima aula · Ovos · 20 min", "Criada pelo Claude").
+- **Meta Line** (400, 15px, muted): the line under a title that says where it belongs ("Módulo 4: Refogado e arroz", "Próxima aula · Ovos · 20 min", "Sua receita · Ver a receita original"). On the home card it carries the date in sentence case ("Terça, 24 de novembro"), 600, on-green at 85%.
 - **Label** (700, 13px, 0.06em, uppercase, muted): table heads and the "Pronto quando" label inside its box. Tags use the same size and weight without uppercase or tracking.
 
 ### Named Rules
-**The Home Card.** Início opens with a filled green card (`.hero`): the greeting as the page title, the date in a meta line under it, and a pot drawn in the ink colour on the right, with steam rising and the flames flickering (both still under reduced motion). The pot's flames are ink, not orange: they are a picture, not a heat level.
-
-**The Week Chart.** "Esta semana" shows dishes registered per day, Monday to Sunday, as green columns; an empty day is a thin enamel line. Today is marked with a green ring around its column and a bold day label, never with tomato. The weekly streak number is green.
-
-**The Motion Rule.** Motion is the same set as the sibling apps (rise-in on view change in a short stagger, numbers counting up, bars growing, the chosen nav icon and tab popping, dialogs and toasts sliding) and only plays when the view or tab actually changes, never on a re-render. Everything sits inside `prefers-reduced-motion: no-preference`, and cooking mode has no entrance motion.
-
 **The Title First Rule.** Nothing sits above a heading. Context about a title (its module, its status, its time) goes in the meta line under it.
 
 **The Arm's Length Rule.** Anything read while cooking is at least 18px, and the step itself at least 22px. Lesson reading can be 16px; the stove cannot.
@@ -254,7 +261,7 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 
 One reading column, 860px of content inside a 892px wrapper, under a sticky top bar whose inner width is 980px. Side gutters are 16px minimum and respect safe-area insets. A view stacks its blocks with a 24px gap; inside a section the gap is 12px.
 
-Lists are ruled, not carded: one bordered container (16px radius) holding rows of at least 56px, divided by 1px rules, with the mark on the left, the name and meta in the middle and a tag on the right. A recipe splits ingredients and utensils into two columns (1.3fr / 1fr, 24px gutter) that stack under 640px.
+Lists are ruled, not carded: one bordered container (16px radius) holding rows of at least 56px, divided by 1px rules, with the mark on the left, the name and meta in the middle and a tag on the right. Início stacks, in order: the home card, the current lead card (the cook in progress, else the next lesson), notices (a dish waiting for its rating, the progress-copy reminder), "Esta semana", "O que você já sabe", "Para repetir" and "Seu progresso". Receitas puts a full-width search field between the title and the tabs; while it holds a query, one result list (his recipes, then lesson dishes, then the book) replaces the tabs. A recipe splits ingredients and utensils into two columns (1.3fr / 1fr, 24px gutter) that stack under 640px.
 
 Under 760px the five sections leave the top bar and become a fixed bottom bar on the surface colour with a 2px green top rule; each item takes an equal share of the width, icon above a 12px label, 48px tall.
 
@@ -271,13 +278,15 @@ Flat. Surfaces sit on the ground separated by 1px rules and by the step from gro
 - **Toast** (`box-shadow: 0 6px 20px rgba(0,0,0,.25)`): the only floating element.
 
 ### Named Rules
-**The One Plate Rule.** The double rim appears on the top bar and on one lead card per view. A second rimmed card on the same screen makes neither of them the plate.
+**The One Plate Rule.** The double rim appears on the top bar and on one lead card per view. A second rimmed card on the same screen makes neither of them the plate. The green home card is a filled block, not a plate, and never takes the rim.
 
 ## Shapes
 
 Round, like enamelware: no sharp corner anywhere. Anything pressable is a full pill (buttons, tags, tabs, navigation items, timers) or a circle (icon buttons, lesson marks). Containers step up in radius with importance: inputs 12px, lists and panels 16px, the dialog 20px, the rimmed lead card 22px.
 
 Borders carry meaning by weight: 1px rule colour divides, 1.5px rule colour outlines an input, and 2px bottle green marks something that belongs to the rim family (lead card, top bar, dialog, "pronto quando" box, timer pill, bottom bar).
+
+Week columns are 38px at most, with 8px top corners and 4px bottom corners; an empty day is a 3px rule-coloured line. The pot on the home card is the one illustration: lid, handles and body in on-bottle-green, three wisps of steam above, three small flames below, about 120px wide at the bottom right of the card, its title and date held clear of it.
 
 The flame is the one drawn form: a teardrop with a notch, 14 by 18px in a recipe and 24 by 30px in cooking mode, always in a row of three.
 
@@ -352,6 +361,24 @@ When Claude is not available (the installed app, any browser outside claude.ai) 
 - **Choice lists:** "Adaptar" and "O que deu errado?" use the existing row list (56px rows, title 600 over a 14px muted detail on its own line), grouped under small headings ("Não tenho…", "Quero fazer…"). Tapping a row acts at once and closes the dialog; there is no extra confirm.
 - **Ingredient choices:** toggle pills (44px tall, 15px 600, enamel-chip with a rule border); pressed turns bottle green with on-green text. They sit above a free-text field, and the results ("Dá para fazer agora", then "Precisa aprender antes") appear under them inside the same dialog.
 
+### Home Card (signature)
+A bottle-green block (22px radius, 22px 24px padding, at least 150px tall), filled, never rimmed: the greeting as Display in on-bottle-green, the date under it, the steaming pot on the right. It replaces a plain page title on Início and carries no action; the lead card under it holds the one tomato action.
+
+### Week Chart
+"Esta semana" as a section head with the week's total on the right ("3 pratos"), then seven columns (seg … dom) 150px tall: the count above each column when there is one, a green column scaled to the busiest day (at least 10% tall), the day below in 13px muted. Today has a green ring (2px ground gap, 2px green) and a bold ink label. An empty week says "Nenhum prato registrado esta semana. Que tal cozinhar algo hoje?"; from two weeks in a row it adds "**N** semanas seguidas cozinhando" with the number green. The chart is one `role="img"` with every day spelled out for screen readers. It appears only once a dish has ever been registered; a skipped lesson is not a dish.
+
+### Recipe Search
+A full-width input (the standard field) between "Receitas" and the tabs, placeholder "Procurar receita ou ingrediente". Results are the usual ruled list under a muted count ("8 resultados"); a lesson dish is a row with the dish name, "Aula: <lesson> · time" in the meta and an "aula" tag, and opens the lesson. No result says so in the empty-state box, quoting the query.
+
+### His Own Recipe
+"Adicionar receita" (filled tomato, it is the next action on Criadas) opens a dialog form: Nome; Tempo total and Rende side by side; Ingredientes and Modo de fazer as tall text areas, one item per line; the optional link; a muted line saying a time in a step becomes a timer; errors in bad-colour text at the bottom, scrolled into view. On the recipe page its meta line reads "Sua receita · Ver a receita original" (green underlined link), "Editar" sits as an outline button before "Apagar", and its list tag reads "minha".
+
+### Send Sheet
+"Enviar a lista" and "Enviar a receita" open the phone's share menu. Where there is none (claude.ai), a dialog shows the text in a read-only text area with a soft "Copiar" button and a status line ("Copiado.").
+
+### Notices on Início
+Short panels (16px radius, 1px rule, text left and a soft action right): the dish waiting for "Como ficou?", and, in the installed app only, the progress-copy reminder ("Salvar cópia agora"). A recipe page shows the last note about that dish as a muted line under its meta: "Da última vez você anotou: “…”".
+
 ### Dialog and Toast
 The dialog is a surface sheet with a 2px green border and 20px radius, at most 560px wide, over a dark green scrim; actions sit bottom right, primary last. The toast is an ink pill-rectangle (14px radius) with ground-coloured text and an optional underlined action, bottom centre, above the phone navigation.
 
@@ -366,9 +393,13 @@ The dialog is a surface sheet with a 2px green border and 20px radius, at most 5
 - **Do** separate rows with 1px rules inside one bordered list.
 - **Do** keep help for when something goes wrong reachable from cooking mode.
 - **Do** change both dark blocks together when a token changes (`prefers-color-scheme` and `[data-theme="dark"]`).
+- **Do** keep every animation inside `prefers-reduced-motion: no-preference`, and play entrances only on a change of view.
+- **Do** keep charts green and mark today with a ring and a bold label.
 
 ### Don't:
-- **Don't** use night blue with marigold or flyer yellow with royal blue; those are Estudos and Minhas Finanças.
+- **Don't** use near-black with yellow, night blue with marigold or flyer yellow with royal blue; those are Central, Estudos and Minhas Finanças.
+- **Don't** replay an entrance animation when the same screen re-renders.
+- **Don't** give the green home card the double rim, or put an action on it.
 - **Don't** put the double rim on more than one card in a view.
 - **Don't** use orange for anything but lit flames.
 - **Don't** add drop shadows to cards, lists or panels; only the toast and the selected tab lift.

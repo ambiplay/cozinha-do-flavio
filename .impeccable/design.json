@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T13:08:03.980Z",
-  "title": "Design System: Cozinha do Flavio",
+  "generatedAt": "2026-11-24T16:28:42.483Z",
+  "title": "Design System: Minha Cozinha",
   "extensions": {
     "colorMeta": {
       "enamel-ground": {
@@ -496,6 +496,51 @@
         "name": "timer-done-pulse",
         "value": "opacity 1 to .6, 1s ease-in-out infinite",
         "purpose": "A finished timer pulses until dismissed. Off under reduced motion."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "The one easing for entrances, pops, dialogs and toasts: quick start, soft landing."
+      },
+      {
+        "name": "view-rise",
+        "value": "vUp .4s: translateY(12px) + opacity 0 to rest; 40ms stagger per block, capped at .24s",
+        "purpose": "Blocks of a view rise in, one after another, only when the view changes (class vin on #view for 900ms)."
+      },
+      {
+        "name": "count-up",
+        "value": "600ms, ease-out cubic, requestAnimationFrame",
+        "purpose": "The counts on Início run up from zero on a change of view."
+      },
+      {
+        "name": "bar-grow",
+        "value": "vGrow .7s .2s, scaleX from 0, origin left",
+        "purpose": "The course progress bar grows on entrance."
+      },
+      {
+        "name": "column-rise",
+        "value": "vRise .55s .15s, scaleY from 0, origin bottom",
+        "purpose": "Week chart columns rise from the floor on entrance."
+      },
+      {
+        "name": "pop",
+        "value": "vPop .3s: scale .8 to 1.08 to 1",
+        "purpose": "The navigation icon and the tab, only when they actually change."
+      },
+      {
+        "name": "dialog-rise",
+        "value": "vUp .24s; scrim vFade .2s",
+        "purpose": "Dialogs rise and their scrim fades in."
+      },
+      {
+        "name": "toast-slide",
+        "value": "vToast .28s: translateY(12px) + opacity",
+        "purpose": "Toasts slide up into place."
+      },
+      {
+        "name": "steam",
+        "value": "2.4s ease-out infinite, wisps staggered .8s; flames scaleY .86 to 1.12, .5s alternate",
+        "purpose": "The pot on the home card: steam rises and fades, flames flicker. Still under reduced motion."
       }
     ],
     "breakpoints": [
@@ -605,20 +650,43 @@
       "description": "A running timer that only a separate x can cancel, and the tile it becomes when the time is up, carrying the step's done-sign.",
       "html": "<div class=\"ds-relogios\"><div class=\"ds-relogio\"><span class=\"ds-nome\"><b>Passo 6</b><span>Baixe o fogo</span></span><b class=\"ds-tempo\">12:28</b><button class=\"ds-relogio-x\" aria-label=\"Cancelar o timer do passo 6\">×</button></div><div class=\"ds-relogio ds-relogio-fim\"><span class=\"ds-nome\"><b>Passo 3: acabou o tempo</b><span>Confira: subiu o cheiro do alho e ele ainda está claro</span></span><button class=\"ds-relogio-ir\">Ver o passo</button><button class=\"ds-relogio-x\" aria-label=\"Dispensar o aviso do passo 3\">×</button></div></div>",
       "css": ".ds-relogios{font-family:var(--f-ui,\"Figtree\",system-ui,sans-serif);display:flex;flex-direction:column;gap:8px;width:380px;max-width:100%}.ds-relogio{color:var(--ink,#14241c);border:2px solid var(--verde,#1d5a42);background:var(--surface,#fbfdf9);border-radius:999px;padding:2px 2px 2px 18px;min-height:52px;display:flex;align-items:center;gap:10px}.ds-nome{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.ds-nome b{font-weight:700}.ds-nome span{font-size:14px;color:var(--muted,#4c5f54)}.ds-tempo{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700}.ds-relogio-x{border:0;background:transparent;color:inherit;cursor:pointer;width:46px;height:46px;border-radius:50%;font-size:22px;flex:none}.ds-relogio-x:hover{background:var(--chip,#dfe7de)}.ds-relogio-x:focus-visible,.ds-relogio-ir:focus-visible{outline:3px solid var(--ink,#14241c);outline-offset:2px}.ds-relogio-ir{border:0;background:var(--tomate-ink,#fff);color:var(--tomate,#c2321f);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;flex:none}.ds-relogio-fim{background:var(--tomate,#c2321f);border-color:var(--tomate,#c2321f);color:var(--tomate-ink,#fff);border-radius:20px;padding-block:8px}.ds-relogio-fim .ds-nome span{color:inherit}.ds-relogio-fim .ds-relogio-x:focus-visible,.ds-relogio-fim .ds-relogio-ir:focus-visible{outline-color:var(--tomate-ink,#fff)}.ds-relogio-fim .ds-relogio-x:hover{background:rgba(0,0,0,.14)}@media (prefers-reduced-motion:no-preference){.ds-relogio-fim{animation:ds-pulsa 1.2s ease-out infinite}}@keyframes ds-pulsa{0%{box-shadow:0 0 0 0 var(--tomate,#c2321f)}100%{box-shadow:0 0 0 9px transparent}}"
+    },
+    {
+      "name": "Home Card",
+      "kind": "card",
+      "refersTo": "home-card",
+      "description": "The filled green block that opens Início: greeting, date, and the steaming pot. Never rimmed, no action.",
+      "html": "<section class=\"ds-hero\"><h1>Boa tarde! Vamos cozinhar?</h1><p>Terça, 24 de novembro</p><svg class=\"ds-pot\" viewBox=\"0 0 128 118\" aria-hidden=\"true\"><path class=\"ds-steam\" d=\"M44 40c-6-8 6-12 0-20s6-12 0-18\"/><path class=\"ds-steam\" d=\"M64 38c-6-8 6-12 0-20s6-12 0-18\"/><path class=\"ds-steam\" d=\"M84 40c-6-8 6-12 0-20s6-12 0-18\"/><rect x=\"26\" y=\"46\" width=\"76\" height=\"8\" rx=\"4\"/><rect x=\"56\" y=\"40\" width=\"16\" height=\"7\" rx=\"3\"/><path class=\"ds-handle\" d=\"M24 64h-10M104 64h10\"/><path d=\"M24 56h80v30a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z\"/></svg></section>",
+      "css": ".ds-hero{position:relative;overflow:hidden;background:var(--verde,#1d5a42);color:var(--verde-ink,#f4f8f2);border-radius:22px;padding:22px 24px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-family:Figtree,system-ui,sans-serif}.ds-hero h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0;max-width:calc(100% - 120px)}.ds-hero p{margin:0;font-weight:600;font-size:15px;opacity:.85}.ds-pot{position:absolute;right:12px;bottom:16px;width:120px;height:111px;fill:currentColor}.ds-pot .ds-steam,.ds-pot .ds-handle{fill:none;stroke:currentColor;stroke-linecap:round}.ds-pot .ds-steam{stroke-width:3;opacity:.55}.ds-pot .ds-handle{stroke-width:5}@media (prefers-reduced-motion:no-preference){.ds-pot .ds-steam{transform-box:fill-box;animation:ds-steam 2.4s ease-out infinite backwards}.ds-pot .ds-steam:nth-child(2){animation-delay:.8s}.ds-pot .ds-steam:nth-child(3){animation-delay:1.6s}@keyframes ds-steam{0%{opacity:0;transform:translateY(8px)}35%{opacity:.6}100%{opacity:0;transform:translateY(-12px)}}}"
+    },
+    {
+      "name": "Week Chart",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Dishes registered per day, Monday to Sunday. Green columns; today ringed, never tomato.",
+      "html": "<div class=\"ds-week\" role=\"img\" aria-label=\"Pratos registrados esta semana\"><div class=\"ds-col\"><span class=\"ds-n\">1</span><div class=\"ds-bw\"><div class=\"ds-b\" style=\"height:50%\"></div></div><span class=\"ds-l\">seg</span></div><div class=\"ds-col ds-today\"><span class=\"ds-n\">2</span><div class=\"ds-bw\"><div class=\"ds-b\" style=\"height:100%\"></div></div><span class=\"ds-l\">ter</span></div><div class=\"ds-col\"><span class=\"ds-n\"></span><div class=\"ds-bw\"><div class=\"ds-b ds-zero\"></div></div><span class=\"ds-l\">qua</span></div></div>",
+      "css": ".ds-week{display:grid;grid-template-columns:repeat(3,56px);gap:8px;height:150px;font-family:Figtree,system-ui,sans-serif}.ds-col{display:flex;flex-direction:column;align-items:center;gap:6px}.ds-bw{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}.ds-b{width:100%;max-width:38px;background:var(--verde,#1d5a42);border-radius:8px 8px 4px 4px}.ds-b.ds-zero{height:3px;background:var(--line,#c3cfc4)}.ds-today .ds-b{box-shadow:0 0 0 2px var(--bg,#eef2ec),0 0 0 4px var(--verde,#1d5a42)}.ds-today .ds-l{font-weight:800;color:var(--ink,#14241c)}.ds-l{font-size:13px;color:var(--muted,#4c5f54)}.ds-n{font-size:13px;font-weight:700;min-height:18px}@media (prefers-reduced-motion:no-preference){.ds-b:not(.ds-zero){transform-origin:bottom;animation:ds-rise .55s .15s cubic-bezier(.2,.8,.2,1) backwards}@keyframes ds-rise{from{transform:scaleY(0)}}}"
     }
   ],
   "narrative": {
     "northStar": "A Louça de Ágata",
-    "overview": "The app is a piece of ágata, the enamelled tin plates and mugs of Northeastern Brazilian kitchens. The ground is pale enamel with a faint speckle. The rim is bottle green, drawn as a double line the way an enamel plate's edge is. Tomato red is the one hot colour, and it marks the thing to do next: the next lesson, the primary button, \"Próximo\" at the stove.\n\nIt is a tool used at the counter with busy hands, so its controls are large and sure: wide, filled, obvious targets that can be hit with a wet or floury hand. Screens are one reading column with plain ruled lists; nothing floats and almost nothing casts a shadow. A serif with a little warmth sets titles and numbers, and a plain sans carries everything a person reads while cooking.\n\nIt must never look like Flavio's other two apps. Estudos is night blue with marigold; Minhas Finanças is flyer yellow with royal blue. Cozinha stays green, tomato and enamel.",
+    "overview": "The app is a piece of ágata, the enamelled tin plates and mugs of Northeastern Brazilian kitchens. The ground is pale enamel with a faint speckle. The rim is bottle green, drawn as a double line the way an enamel plate's edge is. Tomato red is the one hot colour, and it marks the thing to do next: the next lesson, the primary button, \"Próximo\" at the stove.\n\nIt is a tool used at the counter with busy hands, so its controls are large and sure: wide, filled, obvious targets that can be hit with a wet or floury hand. Screens are one reading column with plain ruled lists; nothing floats and almost nothing casts a shadow. A serif with a little warmth sets titles and numbers, and a plain sans carries everything a person reads while cooking.\n\nIt must never look like its sibling apps. Central is near-black with yellow, Estudos is night blue with marigold, Minhas Finanças is flyer yellow with royal blue. Cozinha stays green, tomato and enamel. What it shares with them is their sense of motion, drawn in its own colours.\n\nMotion is quick and settling: a view rises in, block after block, in a short stagger (each block 12px up and from transparent, 0.4s on `cubic-bezier(.2,.8,.2,1)`, 40ms apart, capped at 0.24s); the counts on Início run up from zero in 0.6s; the progress bar grows from the left and the week columns rise from the floor; the chosen navigation icon and the chosen tab give one small pop; dialogs rise and their scrim fades; toasts slide up. On Início the drawn pot keeps a slow, quiet loop: three wisps of steam rising and fading (2.4s, staggered) over flames that flicker.",
     "keyCharacteristics": [
       "Pale speckled enamel ground in the light theme, dark bottle green in the dark theme.",
+      "A filled green home card with a drawn pot, steaming, at the top of Início.",
       "The double green rim on the top bar and on the one lead card of a screen.",
       "Tomato red reserved for the next action.",
       "The flame indicator (one, two or three lit flames) on every step that goes on the heat.",
       "Large, sure controls: 44px minimum, 60px in cooking mode.",
-      "Flat surfaces separated by 1px rules; pills for anything pressable."
+      "Flat surfaces separated by 1px rules; pills for anything pressable.",
+      "The sibling apps' motion: staggered rise-in, counting figures, growing bars, small pops, only on a change of view."
     ],
     "rules": [
+      {
+        "name": "The Motion Rule",
+        "body": "Motion plays only when the view or the tab actually changes (the view carries a `vin` class for 900ms), never when the same screen re-renders after a tap or when data arrives. Everything sits inside `prefers-reduced-motion: no-preference`; under reduced motion nothing moves and the counts show their final value. Cooking mode has no entrance motion: it is the screen used with dirty hands.",
+        "section": "overview"
+      },
       {
         "name": "The Next Action Rule",
         "body": "A filled tomato control means \"this is what you do now\". One per view. Tomato is never decoration and never a status colour other than a finished timer.",
@@ -636,7 +704,12 @@
       },
       {
         "name": "The Not The Neighbours Rule",
-        "body": "No night blue with marigold (Estudos) and no flyer yellow with royal blue (Minhas Finanças). This app is green, tomato and enamel in both themes.",
+        "body": "No near-black with yellow (Central), no night blue with marigold (Estudos) and no flyer yellow with royal blue (Minhas Finanças). This app is green, tomato and enamel in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Tomato In Charts Rule",
+        "body": "Charts and counts are green. Today, a record or a streak is marked with a ring, weight or position, never with tomato, which stays on the next action.",
         "section": "colors"
       },
       {
@@ -656,30 +729,38 @@
       },
       {
         "name": "The One Plate Rule",
-        "body": "The double rim appears on the top bar and on one lead card per view. A second rimmed card on the same screen makes neither of them the plate.",
+        "body": "The double rim appears on the top bar and on one lead card per view. A second rimmed card on the same screen makes neither of them the plate. The green home card is a filled block, not a plate, and never takes the rim.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep one filled tomato control per view, on the thing to do next.",
-      "Do show the flame indicator on every step that goes on the heat, with the level in words beside it.",
-      "Do give every cooking-mode step its \"Pronto quando\" sign when the recipe has one.",
-      "Do keep controls at 44px or more, and 60px in cooking mode.",
-      "Do set anything read at the stove at 18px or more.",
-      "Do separate rows with 1px rules inside one bordered list.",
-      "Do keep help for when something goes wrong reachable from cooking mode.",
-      "Do change both dark blocks together when a token changes (`prefers-color-scheme` and `[data-theme=\"dark\"]`)."
+      "**Do** keep one filled tomato control per view, on the thing to do next.",
+      "**Do** show the flame indicator on every step that goes on the heat, with the level in words beside it.",
+      "**Do** give every cooking-mode step its \"Pronto quando\" sign when the recipe has one.",
+      "**Do** keep controls at 44px or more, and 60px in cooking mode.",
+      "**Do** set anything read at the stove at 18px or more.",
+      "**Do** separate rows with 1px rules inside one bordered list.",
+      "**Do** keep help for when something goes wrong reachable from cooking mode.",
+      "**Do** change both dark blocks together when a token changes (`prefers-color-scheme` and `[data-theme=\"dark\"]`).",
+      "**Do** keep every animation inside `prefers-reduced-motion: no-preference`, and play entrances only on a change of view.",
+      "**Do** keep charts green and mark today with a ring and a bold label."
     ],
     "donts": [
-      "Don't use night blue with marigold or flyer yellow with royal blue; those are Estudos and Minhas Finanças.",
-      "Don't put the double rim on more than one card in a view.",
-      "Don't use orange for anything but lit flames.",
-      "Don't add drop shadows to cards, lists or panels; only the toast and the selected tab lift.",
-      "Don't set sentences, buttons or labels in Young Serif.",
-      "Don't use a sharp corner; pressable things are pills or circles.",
-      "Don't put a label above a heading; use the meta line under it.",
-      "Don't use the enamel-rule colour for a line that carries meaning; use the stroke colour.",
-      "Don't make a whole timer pill a button."
+      "**Don't** use near-black with yellow, night blue with marigold or flyer yellow with royal blue; those are Central, Estudos and Minhas Finanças.",
+      "**Don't** replay an entrance animation when the same screen re-renders.",
+      "**Don't** give the green home card the double rim, or put an action on it.",
+      "**Don't** put the double rim on more than one card in a view.",
+      "**Don't** use orange for anything but lit flames.",
+      "**Don't** add drop shadows to cards, lists or panels; only the toast and the selected tab lift.",
+      "**Don't** set sentences, buttons or labels in Young Serif.",
+      "**Don't** use a sharp corner; pressable things are pills or circles.",
+      "**Don't** put a label above a heading; use the meta line under it.",
+      "**Don't** use the enamel-rule colour for a line that carries meaning; use the stroke colour.",
+      "**Don't** make a whole timer pill a button.",
+      "**Don't** fade text to signal urgency; move a ring around it instead.",
+      "**Don't** drop a recipe in progress without asking.",
+      "**Don't** use chips for things that cannot be pressed; techniques a lesson teaches go in a meta line (\"Você aprende: …\").",
+      "**Don't** show the same countdown twice on one screen."
     ]
   }
 }
