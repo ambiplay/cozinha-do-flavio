@@ -106,3 +106,32 @@ test("revisão: link só http/https mesmo vindo de fora", () => {
   equal(rpLink(" javascript:alert(1)"), "");
   equal(rpLink(undefined), "");
 });
+
+test("pequenos: timer acima de 4 horas fica sem timer", () => {
+  equal(lerPasso("Deixe de molho por 24 horas").timer, null);
+  equal(lerPasso("Asse por 4 horas").timer, 14400);
+});
+
+test("pequenos: faixa '2 a 3' usa o maior", () => {
+  deepEqual(lerIngrediente("2 a 3 tomates"), { q: 3, u: "", item: "tomates" });
+  deepEqual(lerIngrediente("1 ou 2 dentes de alho"), { q: 2, u: "dente", item: "alho" });
+  deepEqual(lerIngrediente("2 a 3 xícaras de farinha"), { q: 3, u: "xíc", item: "farinha" });
+});
+
+test("pequenos: '3/4 de xícara' reconhece a unidade", () => {
+  deepEqual(lerIngrediente("3/4 de xícara de açúcar"), { q: 0.75, u: "xíc", item: "açúcar" });
+  deepEqual(lerIngrediente("1/2 de colher de sopa de sal"), { q: 0.5, u: "c. sopa", item: "sal" });
+  deepEqual(lerIngrediente("2 de abril"), { q: 2, u: "", item: "abril" });
+});
+
+test("pequenos: receita grande demais avisa em vez de cortar", () => {
+  const base = { titulo: "X", ingredientes: "1 ovo", passos: "Corte\nMexa", link: "" };
+  const muitos = n => Array.from({ length: n }, (_, i) => `Passo ${i + 1}`).join("\n");
+  equal(montarReceitaPropria({ ...base, ingredientes: muitos(41) }).erro, "Use no máximo 40 ingredientes.");
+  equal(montarReceitaPropria({ ...base, ingredientes: muitos(40) }).ok, true);
+  equal(montarReceitaPropria({ ...base, passos: muitos(31) }).erro, "Use no máximo 30 passos.");
+  equal(montarReceitaPropria({ ...base, passos: muitos(30) }).ok, true);
+  equal(montarReceitaPropria({ ...base, ingredientes: "x".repeat(121) }).erro, "Um ingrediente passou de 120 letras. Divida em duas linhas.");
+  equal(montarReceitaPropria({ ...base, passos: "Corte\n" + "x".repeat(401) }).erro, "Um passo passou de 400 letras. Divida em dois passos.");
+  equal(montarReceitaPropria({ ...base, titulo: "x".repeat(81) }).erro, "O nome pode ter no máximo 80 letras.");
+});
