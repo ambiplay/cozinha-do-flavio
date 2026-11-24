@@ -15,6 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 node verificar-conteudo.mjs          # validates the course content and the Ajudante block; run before every publish
 node --test testar-ajudante.mjs      # Ajudante tests (search, swaps, suggestions, progress copy, whole-script parse)
+node --test testar-receita-propria.mjs  # parsing of user-typed recipes (the /*MINHA-INI*/ block)
 node montar-app.mjs                  # builds the PWA into app/ (gitignored; never hand-edit app/)
 node testar-app-offline.mjs          # real Edge via DevTools protocol: offline open, update, progress kept, fonts (needs Edge + Python)
 node publicar-app.mjs                # tests, builds and pushes app/ to ../cozinha-do-flavio-app (GitHub Pages)
@@ -57,6 +58,7 @@ The file is CSS, then markup, then one classic `<script>` whose code is wrapped 
   - `TROCAS` (ingredient swaps with gender `g` for article agreement in steps, `nao` = recipes where a swap doesn't apply) and `EQUIPAMENTO` (airfryer/pressure conversions, only for the recipe ids listed). `opcoesAdaptar` offers only swaps whose result passes `validarReceita(r, allTechniques)`. Adapted recipes keep `base` (original id) and `feito` (applied equipment).
   - `sugerir` ("O que dá pra fazer": existing recipes only, never invented), `diagnosticar` (orders a lesson's `erros` by the note), `lerCopia` (checks an imported progress copy).
   - UI entry points: `duvidaAj`, `adaptarAj`, `sugerirAj`, `diagAj`. Each Claude handler (`AC.duvida`, `AC.adaptar`, `AC["nova-receita"]`, `AC.diag`) starts with `if(!SAMPLE)return …Aj(d)`.
+- **User recipes** ("Adicionar receita" on Receitas → Criadas): typed by the user from videos and sites, saved in `receitas` with id `m-…`, `origem:"sua"`, `link`, `porcoes`, `exige:[]`. The pure parsing lives between `/*MINHA-INI*/` and `/*MINHA-FIM*/` (`lerIngrediente`, `lerPasso`, `montarReceitaPropria`, `rpTextoIngrediente`, `rpLink`). The UI is `formReceitaPropria` + `AC["receita-propria"]` (no id = add, id = edit). Links are always rendered through `rpLink`, which keeps only http/https.
 - **Progress copy:** "Seu progresso" on Início. Export downloads a JSON file in the installed app; inside claude.ai downloads never work, so it shows the text to copy. Import replaces every collection after a confirm.
 - **Installable app:** `montar-app.mjs` wraps the fragment with a head, swaps Google Fonts for `app-fontes/*.woff2`, writes `manifest.webmanifest` and a cache-first `sw.js` whose cache name is a hash of the sources (a new build replaces the old cache on the next online visit).
 - **Claude features** (`SAMPLE`, only inside claude.ai):

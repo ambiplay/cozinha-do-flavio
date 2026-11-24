@@ -11,7 +11,7 @@ const destino = path.resolve(aqui, "..", "cozinha-do-flavio-app");
 const roda = (cmd, args, cwd = aqui) => execFileSync(cmd, args, { cwd, stdio: "inherit" });
 
 roda("node", ["verificar-conteudo.mjs"]);
-roda("node", ["--test", "testar-ajudante.mjs"]);
+roda("node", ["--test", "testar-ajudante.mjs", "testar-receita-propria.mjs"]);
 roda("node", ["montar-app.mjs"]);
 
 if (!existsSync(path.join(destino, ".git"))) roda("git", ["clone", "https://github.com/ambiplay/cozinha-do-flavio-app.git", destino], path.dirname(destino));
