@@ -17,6 +17,7 @@ node verificar-conteudo.mjs          # validates the course content and the Ajud
 node --test testar-ajudante.mjs      # Ajudante tests (search, swaps, suggestions, progress copy, whole-script parse)
 node --test testar-receita-propria.mjs  # parsing of user-typed recipes (the /*MINHA-INI*/ block)
 node --test testar-livro.mjs            # recipe-book search (the /*LIVRO-INI*/ block)
+node --test testar-semana.mjs           # week chart and weekly streak on Início (the /*SEMANA-INI*/ block)
 node montar-app.mjs                  # builds the PWA into app/ (gitignored; never hand-edit app/)
 node testar-app-offline.mjs          # real Edge via DevTools protocol: offline open, update, progress kept, fonts (needs Edge + Python)
 node publicar-app.mjs                # tests, builds and pushes app/ to ../cozinha-do-flavio-app (GitHub Pages)
@@ -63,6 +64,8 @@ The file is CSS, then markup, then one classic `<script>` whose code is wrapped 
 - **Recipe-book search:** the search box on Receitas filters user recipes, then the lessons' dishes (shown by dish name with the lesson title and an "aula" tag, opening the lesson; `linhaAulaBusca`), then `LIVRO` with locked ones included, with `filtrarReceitas(receitas,q)` from the `/*LIVRO-INI*/` block: name or ingredient, accent-insensitive, words under 3 letters ignored, a trailing "s" dropped; name matches come first. While a query is set, the tabs are hidden.
 - **Sending text:** `enviarTexto(titulo,txt,oque)` uses `navigator.share`; where that is missing or refused (claude.ai), it opens a dialog with the text and a copy button. Used by "Enviar a lista" (Compras, items not yet bought) and "Enviar a receita" (recipe page: title, current portions, scaled ingredients, steps with done-signs, original link for user recipes).
 - **Backup reminder:** in local mode only, Início shows a nudge with "Salvar cópia agora" when there is progress or a user recipe and no copy was ever exported, or the last one is over 14 days old (`lembreteCopia` in the Ajudante block; export date in `LS` key `copia`).
+- **Início:** a green `.hero` card (date, greeting, SVG `PANELA` with rising steam and flickering flames), then the current card, then "Esta semana" (`blocoSemana`: dishes per day Mon–Sun from `diasCozinhados`, today in tomato, weekly streak from `sequenciaSemanas` shown from 2 weeks). `avaliar` appends the date to `progresso[id].datas` (last 60; old entries start from their `data`).
+- **Motion:** same set as Central/Estudos (`vUp`, `vGrow`, `vRise`, `vPop`, `vFade`, `vToast`), all inside `prefers-reduced-motion: no-preference`. `mostrar()` adds `vin` to `#view` for 900 ms, so only a view change animates (re-renders from `refresh()` do not), and counts `.numeros b` up with `contar()`. Cooking mode gets no entrance animation.
 - **Progress copy:** "Seu progresso" on Início. Export downloads a JSON file in the installed app; inside claude.ai downloads never work, so it shows the text to copy. Import replaces every collection after a confirm.
 - **Installable app:** `montar-app.mjs` wraps the fragment with a head, swaps Google Fonts for `app-fontes/*.woff2`, writes `manifest.webmanifest` and a cache-first `sw.js` whose cache name is a hash of the sources (a new build replaces the old cache on the next online visit).
 - **Claude features** (`SAMPLE`, only inside claude.ai):

@@ -331,6 +331,34 @@ body.cozinhando .view{flex:1;gap:0}
   .barra i{transition:width .4s}
   .relogio.fim:not(.curto){animation:pulsa 1.2s ease-out infinite}
   @keyframes pulsa{0%{box-shadow:0 0 0 0 var(--tomate)}100%{box-shadow:0 0 0 9px transparent}}
+  /* Movimento igual ao dos outros apps: ao trocar de tela (classe vin no #view por ~1 s) os blocos sobem
+     um depois do outro, barras crescem e colunas sobem. Re-renderizações depois disso não reanimam. */
+  @keyframes vUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes vGrow{from{transform:scaleX(0)}to{transform:none}}
+  @keyframes vRise{from{transform:scaleY(0)}to{transform:none}}
+  @keyframes vPop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:none}}
+  @keyframes vFade{from{opacity:0}to{opacity:1}}
+  @keyframes vToast{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  body:not(.cozinhando) #view.vin>:not(.view),body:not(.cozinhando) #view.vin>.view>*{animation:vUp .4s cubic-bezier(.2,.8,.2,1) backwards}
+  #view.vin>:nth-child(2),#view.vin>.view>:nth-child(2){animation-delay:.04s}
+  #view.vin>:nth-child(3),#view.vin>.view>:nth-child(3){animation-delay:.08s}
+  #view.vin>:nth-child(4),#view.vin>.view>:nth-child(4){animation-delay:.12s}
+  #view.vin>:nth-child(5),#view.vin>.view>:nth-child(5){animation-delay:.16s}
+  #view.vin>:nth-child(6),#view.vin>.view>:nth-child(6){animation-delay:.2s}
+  #view.vin>:nth-child(n+7),#view.vin>.view>:nth-child(n+7){animation-delay:.24s}
+  #view.vin .barra i{transform-origin:left;animation:vGrow .7s .2s cubic-bezier(.2,.8,.2,1) backwards}
+  #view.vin .week .b{transform-origin:bottom;animation:vRise .55s .15s cubic-bezier(.2,.8,.2,1) backwards}
+  .nav button[aria-current="page"] svg,.abas button[aria-selected="true"]{animation:vPop .3s cubic-bezier(.2,.8,.2,1)}
+  dialog[open]{animation:vUp .24s cubic-bezier(.2,.8,.2,1)}
+  dialog[open]::backdrop{animation:vFade .2s}
+  .toast{animation:vToast .28s cubic-bezier(.2,.8,.2,1)}
+  /* panela do Início: vapor sobe e some, chama tremula */
+  @keyframes vapor{0%{opacity:0;transform:translateY(8px)}35%{opacity:.6}100%{opacity:0;transform:translateY(-12px)}}
+  @keyframes chama{from{transform:scaleY(.86)}to{transform:scaleY(1.12)}}
+  .panela .vapor{transform-box:fill-box;animation:vapor 2.4s ease-out infinite backwards}
+  .panela .v2{animation-delay:.8s} .panela .v3{animation-delay:1.6s}
+  .panela .chama{animation:chama .5s ease-in-out infinite alternate}
+  .panela .c2{animation-delay:.17s} .panela .c3{animation-delay:.34s}
 }
 </style>
 
@@ -1256,6 +1284,17 @@ function mostrar(v,arg){
   cur=v;curArg=arg;const el=$("#view");el.innerHTML="";
   document.body.classList.toggle("cozinhando",v==="cozinhar");
   V[v].mount(el,arg);V[v].update();nav();window.scrollTo(0,0);
+  // Entrada animada só na troca de tela; com movimento reduzido o CSS não anima e os números não contam.
+  clearTimeout(VIN);el.classList.remove("vin");void el.offsetWidth;el.classList.add("vin");VIN=setTimeout(()=>el.classList.remove("vin"),900);
+  if(matchMedia("(prefers-reduced-motion: no-preference)").matches)el.querySelectorAll(".numeros b").forEach(contar);
+}
+let VIN=0;
+// Conta do zero até o número (ex.: "12" ou "3 de 33"), como nos outros apps.
+function contar(el){
+  const m=/^(\d+)(.*)$/.exec(el.textContent.trim());if(!m||+m[1]<2)return;
+  const n=+m[1],resto=m[2],t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/600),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+resto;if(k<1)requestAnimationFrame(f)};
+  el.textContent=0+resto;requestAnimationFrame(f);
 }
 function refresh(){if(cur)V[cur].update()}
 addEventListener("hashchange",()=>{const[v,a]=rota();mostrar(v,a)});
