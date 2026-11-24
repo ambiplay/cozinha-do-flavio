@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-24T16:28:42.483Z",
+  "generatedAt": "2026-11-24T16:44:44.846Z",
   "title": "Design System: Minha Cozinha",
   "extensions": {
     "colorMeta": {
@@ -719,7 +719,7 @@
       },
       {
         "name": "The Arm's Length Rule",
-        "body": "Anything read while cooking is at least 18px, and the step itself at least 22px. Lesson reading can be 16px; the stove cannot.",
+        "body": "Anything read while cooking is at least 18px, and the step itself at least 22px: the preparation intro, the \"Deu problema?\" symptoms, fixes and safety notes included; the step counter in the cooking header is 16px. Lesson reading can be 16px; the stove cannot.",
         "section": "typography"
       },
       {
@@ -749,6 +749,8 @@
       "**Don't** use near-black with yellow, night blue with marigold or flyer yellow with royal blue; those are Central, Estudos and Minhas Finanças.",
       "**Don't** replay an entrance animation when the same screen re-renders.",
       "**Don't** give the green home card the double rim, or put an action on it.",
+      "**Don't** stack more than the two first actions above a recipe; the rest goes in \"Mais opções\" after the steps.",
+      "**Don't** let a running timer disappear when he leaves cooking mode; the timer strip carries it.",
       "**Don't** put the double rim on more than one card in a view.",
       "**Don't** use orange for anything but lit flames.",
       "**Don't** add drop shadows to cards, lists or panels; only the toast and the selected tab lift.",

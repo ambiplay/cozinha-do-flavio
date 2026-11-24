@@ -29,7 +29,7 @@ colors:
   on-lifted-tomato: "#2b0903"
   lifted-tomato-text: "#ff8f7b"
   night-amber: "#f0c060"
-  night-flame: "#ff9a4d"
+  night-flame: "#ffb547"
 typography:
   display:
     fontFamily: "Young Serif, Georgia, Times New Roman, serif"
@@ -72,6 +72,16 @@ typography:
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
+  lead-title:
+    fontFamily: "Young Serif, Georgia, Times New Roman, serif"
+    fontSize: "clamp(26px, 4.6vw, 34px)"
+    fontWeight: 400
+    lineHeight: 1.1
+  nav-label:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1.2
   label:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "13px"
@@ -81,6 +91,7 @@ typography:
 rounded:
   control: "12px"
   toast: "14px"
+  tab: "18px"
   panel: "16px"
   dialog: "20px"
   rim: "22px"
@@ -209,7 +220,7 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 - **Bottle Green** (bottle-green): the rim and everything settled. The double rule under the top bar, the lead card's double border, section heads, the active navigation item, done marks, progress fill, step numbers, checkbox accent, and the outline of the "pronto quando" box, the dialog and timer pills; the fill of the home card, the week columns, the ring around today's column and the streak number. Lifts to **Lifted Green** (lifted-green, text on it on-lifted-green) in the dark theme.
 
 ### Tertiary
-- **Flame** (flame / night-flame): the lit flames of the heat indicator, and nothing else. Unlit flames take the rule colour. The pot on the home card draws its flames in on-bottle-green, not flame.
+- **Flame** (flame / night-flame): the lit flames of the heat indicator, and nothing else. In the dark theme it leans amber (night-flame) so it never reads as the lifted tomato of "Próximo" beside it. Unlit flames take the rule colour. The pot on the home card draws its flames in on-bottle-green, not flame.
 - **Caution Amber** (caution-amber / night-amber): a lesson on the repeat list: its mark, its tag and the left rule of its history note.
 
 ### Neutral
@@ -219,7 +230,7 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 - **Enamel Rule** (enamel-rule / night-rule): 1px row dividers and table rules. Dividers only.
 - **Stroke** (stroke / night-stroke): any line that carries meaning: input borders, the outline button's inset stroke, the empty lesson-mark ring, the "Como ficou?" choice rows and the unlit flames. It holds at least 3:1 against the ground, the surface and the chip in both themes.
 - **Ink** (ink / night-ink): text, and the fill of the neutral dark button and the toast.
-- **Muted Ink** (muted-ink / night-muted): meta lines, notes, uppercase labels.
+- **Muted Ink** (muted-ink / night-muted): meta lines, notes, uppercase labels, and the placeholder text of every field (so an example never looks already filled in, and it holds 4.5:1 in both themes).
 
 ### Named Rules
 **The Next Action Rule.** A filled tomato control means "this is what you do now". One per view. Tomato is never decoration and never a status colour other than a finished timer.
@@ -253,7 +264,7 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 ### Named Rules
 **The Title First Rule.** Nothing sits above a heading. Context about a title (its module, its status, its time) goes in the meta line under it.
 
-**The Arm's Length Rule.** Anything read while cooking is at least 18px, and the step itself at least 22px. Lesson reading can be 16px; the stove cannot.
+**The Arm's Length Rule.** Anything read while cooking is at least 18px, and the step itself at least 22px: the preparation intro, the "Deu problema?" symptoms, fixes and safety notes included; the step counter in the cooking header is 16px. Lesson reading can be 16px; the stove cannot.
 
 **The Serif Names Rule.** Young Serif names things and counts things: titles, section heads, step numbers, figures. Sentences, buttons and labels are always Figtree.
 
@@ -262,6 +273,8 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 One reading column, 860px of content inside a 892px wrapper, under a sticky top bar whose inner width is 980px. Side gutters are 16px minimum and respect safe-area insets. A view stacks its blocks with a 24px gap; inside a section the gap is 12px.
 
 Lists are ruled, not carded: one bordered container (16px radius) holding rows of at least 56px, divided by 1px rules, with the mark on the left, the name and meta in the middle and a tag on the right. Início stacks, in order: the home card, the current lead card (the cook in progress, else the next lesson), notices (a dish waiting for its rating, the progress-copy reminder), "Esta semana", "O que você já sabe", "Para repetir" and "Seu progresso". Receitas puts a full-width search field between the title and the tabs; while it holds a query, one result list (his recipes, then lesson dishes, then the book) replaces the tabs. A recipe splits ingredients and utensils into two columns (1.3fr / 1fr, 24px gutter) that stack under 640px.
+
+A recipe page opens with its title (the favourite as a star icon button beside it), the meta lines, then only "Cozinhar agora" and "Pôr na lista de compras"; portions, ingredients and steps follow, and the rest ("Enviar a receita", "Adaptar", "Tirar uma dúvida", and for his own recipes "Editar" and "Apagar") sit in a "Mais opções" section after the steps. A lesson puts its action row ("Cozinhar agora", "Pôr na lista", "Tirar uma dúvida") right under the header, before "A ideia", so the way to the stove is never below the fold; recording how it went stays at the end.
 
 Under 760px the five sections leave the top bar and become a fixed bottom bar on the surface colour with a 2px green top rule; each item takes an equal share of the width, icon above a 12px label, 48px tall.
 
@@ -324,7 +337,7 @@ Large and sure: wide, filled, obvious targets made for a wet or floury hand.
 ### Navigation
 - **Desktop:** pills in the top bar, 600 at 15px with an 18px stroke icon; hover fills chip; the active item is a bottle-green pill with light text.
 - **Phone:** the bottom bar described in Layout. The active item keeps the green pill, as a 12px-radius block.
-- **Tabs:** a chip-coloured pill track with 4px padding and 44px tabs; the selected tab is a surface-coloured pill with the selected-tab shadow and a 1.5px inset stroke-colour edge, so it reads in the dark theme too. Each tab carries its count in a muted span. Under 520px the track spans the width, the four tabs share it equally and the count drops under the name (52px tabs), so nothing scrolls sideways. Arrow keys move between tabs. In Receitas the order is Abertas, Favoritas, Criadas, Próximas: never lead with what is not yet open.
+- **Tabs:** a chip-coloured pill track with 4px padding and 44px tabs; the selected tab is a surface-coloured pill with the selected-tab shadow and a 1.5px inset stroke-colour edge, so it reads in the dark theme too. Each tab carries its count in a muted span. Under 520px the track spans the width, the four tabs share it equally and the count drops under the name (52px tabs), so nothing scrolls sideways. Arrow keys move between tabs. In Receitas the order is Abertas, Favoritas, Minhas, Próximas: never lead with what is not yet open.
 
 ### Lesson Mark
 A 26px circle at the left of every lesson row. Empty with a stroke-colour ring: not done. Filled bottle green with a check: done. Green ring with a green check: already knew it. Amber ring with a turn arrow: repeat. Tomato ring with a tomato dot: the next lesson.
@@ -379,6 +392,12 @@ A full-width input (the standard field) between "Receitas" and the tabs, placeho
 ### Notices on Início
 Short panels (16px radius, 1px rule, text left and a soft action right): the dish waiting for "Como ficou?", and, in the installed app only, the progress-copy reminder ("Salvar cópia agora"). A recipe page shows the last note about that dish as a muted line under its meta: "Da última vez você anotou: “…”".
 
+### Timer Strip
+While a timer runs (or has just ended) and he is anywhere but cooking mode or Início, a slim pill floats above the bottom bar (above the screen's bottom edge on desktop): surface fill, 2px green border, "Timer do passo N · 4:59" with the time in 18px tabular, and a soft "Voltar ao fogão". When the time is up it turns tomato-edged, "Acabou o tempo do passo N", with a tomato "Ver". Toasts and the page's bottom padding move up while it shows.
+
+### Favourite Star
+A 44px chip circle with a 22px star outline beside a recipe title; pressed, the star fills bottle green. Its label says what pressing it does ("Favoritar" / "Tirar das favoritas").
+
 ### Dialog and Toast
 The dialog is a surface sheet with a 2px green border and 20px radius, at most 560px wide, over a dark green scrim; actions sit bottom right, primary last. The toast is an ink pill-rectangle (14px radius) with ground-coloured text and an optional underlined action, bottom centre, above the phone navigation.
 
@@ -400,6 +419,8 @@ The dialog is a surface sheet with a 2px green border and 20px radius, at most 5
 - **Don't** use near-black with yellow, night blue with marigold or flyer yellow with royal blue; those are Central, Estudos and Minhas Finanças.
 - **Don't** replay an entrance animation when the same screen re-renders.
 - **Don't** give the green home card the double rim, or put an action on it.
+- **Don't** stack more than the two first actions above a recipe; the rest goes in "Mais opções" after the steps.
+- **Don't** let a running timer disappear when he leaves cooking mode; the timer strip carries it.
 - **Don't** put the double rim on more than one card in a view.
 - **Don't** use orange for anything but lit flames.
 - **Don't** add drop shadows to cards, lists or panels; only the toast and the selected tab lift.
