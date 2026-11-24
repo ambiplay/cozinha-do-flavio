@@ -16,7 +16,7 @@ export function carregarAjudante() {
   const nomes = ["TECNICAS", "MODULOS", "AULAS", "LIVRO", "escalar", "PORCO", "validarReceita",
     "normalizar", "montarBase", "buscar", "PERGUNTAS", "SINONIMOS",
     "TROCAS", "EQUIPAMENTO", "opcoesAdaptar", "adaptarReceita",
-    "BASICOS", "sugerir", "separarIngredientes", "ingredientesComuns", "diagnosticar", "lerCopia"];
+    "BASICOS", "sugerir", "separarIngredientes", "ingredientesComuns", "diagnosticar", "lerCopia", "lembreteCopia"];
   const corpo = bloco("CONTEUDO-INI", "CONTEUDO-FIM") +
     "\nlet __sab=new Set();const tecnicasSabidas=()=>__sab;\n" +
     bloco("VALIDAR-INI", "VALIDAR-FIM") + "\n" + bloco("AJUDANTE-INI", "AJUDANTE-FIM") +
@@ -251,4 +251,14 @@ test("lerCopia aceita o id novo (minha-cozinha) e o antigo", () => {
   assert.equal(A.lerCopia(JSON.stringify({ app: "minha-cozinha", versao: 1, dados })).ok, true);
   assert.equal(A.lerCopia(JSON.stringify({ app: "cozinha-do-flavio", versao: 1, dados })).ok, true);
   assert.equal(A.lerCopia(JSON.stringify({ app: "minha-cozinha" })).ok, false);
+});
+
+test("lembreteCopia: avisa sem cópia ou com cópia velha, só se houver o que perder", () => {
+  const agora = Date.parse("2026-11-24T12:00:00Z"), dia = 864e5;
+  assert.equal(A.lembreteCopia(null, agora, false), null);
+  assert.deepEqual(A.lembreteCopia(null, agora, true), { nunca: true, dias: null });
+  assert.equal(A.lembreteCopia(new Date(agora - 13 * dia).toISOString(), agora, true), null);
+  assert.equal(A.lembreteCopia(new Date(agora - 14 * dia).toISOString(), agora, true), null);
+  assert.deepEqual(A.lembreteCopia(new Date(agora - 15 * dia).toISOString(), agora, true), { nunca: false, dias: 15 });
+  assert.deepEqual(A.lembreteCopia("lixo", agora, true), { nunca: true, dias: null });
 });
