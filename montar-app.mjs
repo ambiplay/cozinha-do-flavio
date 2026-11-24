@@ -50,7 +50,7 @@ if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("l
 `;
 
 const manifest = {
-  name: "Cozinha do Flavio",
+  name: "Minha Cozinha",
   short_name: "Cozinha",
   description: "Curso de cozinha passo a passo, com um ajudante que funciona sem internet.",
   lang: "pt-BR",
