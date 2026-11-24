@@ -1154,13 +1154,15 @@ function estadoAula(id){const p=S.progresso[id];return p&&p.estado?p.estado:"nov
 const sabe=id=>{const e=estadoAula(id);return e==="feita"||e==="pulada"};
 function proximaAula(){return ORDEM.find(id=>estadoAula(id)==="nova")||ORDEM.find(id=>estadoAula(id)==="repetir")||null}
 function tecnicasSabidas(){const s=new Set();ORDEM.forEach(id=>{if(sabe(id))AULAS[id].ensina.forEach(t=>s.add(t))});return s}
+// Histórico para o gráfico da semana: a data de cada vez (até 60). Entrada antiga começa pela data que já tinha.
+const comDatas=p=>[...(Array.isArray(p.datas)?p.datas:p.data?[p.data]:[]),hoje()].slice(-60);
 function avaliar(id,nota,anotacao){
   if(LS.get("pendente",null)===id)LS.del("pendente");
   const p=S.progresso[id]||{};
-  if(!AULAS[id]){put("progresso",id,{...p,estado:"feita",nota,anotacao:anotacao||"",data:hoje(),vezes:(p.vezes||0)+1});toast(nota==="bom"?"Prato feito. Bom apetite!":"Anotado. Da próxima vez, confira os sinais de pronto com calma.");return}
+  if(!AULAS[id]){put("progresso",id,{...p,estado:"feita",nota,anotacao:anotacao||"",data:hoje(),datas:comDatas(p),vezes:(p.vezes||0)+1});toast(nota==="bom"?"Prato feito. Bom apetite!":"Anotado. Da próxima vez, confira os sinais de pronto com calma.");return}
   const estado=nota==="bom"||p.estado==="feita"?"feita":"repetir";
   const antes=moduloFeito(AULAS[id].modulo),tecAntes=tecnicasSabidas(),livroAntes=new Set(LIVRO.filter(aberta).map(r=>r.id));
-  put("progresso",id,{...p,estado,nota,anotacao:anotacao||"",data:hoje(),vezes:(p.vezes||0)+1,diagnostico:""});
+  put("progresso",id,{...p,estado,nota,anotacao:anotacao||"",data:hoje(),datas:comDatas(p),vezes:(p.vezes||0)+1,diagnostico:""});
   const mod=MODULOS.find(m=>m.id===AULAS[id].modulo),fechouModulo=!antes&&moduloFeito(mod.id);
   // Concluir uma aula pela primeira vez merece uma tela própria; repetir só confirma.
   if(estado==="feita"&&p.estado!=="feita"){
@@ -1854,6 +1856,33 @@ function filtrarReceitas(receitas,q){
   return achou.sort((a,b)=>a.nome-b.nome||a.i-b.i).map(x=>x.r);
 }
 /*LIVRO-FIM*/
+/*SEMANA-INI*/
+// Contas do Início: pratos por dia, a semana atual (segunda a domingo) e semanas seguidas cozinhando.
+// Datas são "AAAA-MM-DD" locais; as contas usam UTC sobre essas strings para não sofrer com horário de verão.
+const smDia=iso=>Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10));
+const smIso=t=>new Date(t).toISOString().slice(0,10);
+const smSegunda=iso=>{const t=smDia(iso),w=(new Date(t).getUTCDay()+6)%7;return t-w*864e5};
+function diasCozinhados(progresso){
+  const c={};
+  for(const p of Object.values(progresso||{})){
+    const ds=Array.isArray(p&&p.datas)?p.datas:p&&p.data?[p.data]:[];
+    for(const d of ds)if(/^\d{4}-\d{2}-\d{2}$/.test(d))c[d]=(c[d]||0)+1;
+  }
+  return c;
+}
+function semanaAtual(contagem,hojeISO){
+  const seg=smSegunda(hojeISO),R=["seg","ter","qua","qui","sex","sáb","dom"];
+  return R.map((rotulo,i)=>{const dia=smIso(seg+i*864e5);return {dia,rotulo,n:contagem[dia]||0,hoje:dia===hojeISO}});
+}
+function sequenciaSemanas(contagem,hojeISO){
+  const tem=seg=>{for(let i=0;i<7;i++)if(contagem[smIso(seg+i*864e5)])return true;return false};
+  let seg=smSegunda(hojeISO),n=0;
+  // A semana atual ainda vazia não quebra a sequência: ela só acaba no domingo.
+  if(!tem(seg))seg-=7*864e5;
+  while(tem(seg)){n++;seg-=7*864e5}
+  return n;
+}
+/*SEMANA-FIM*/
 /*AJUDANTE-INI*/
 // Ajudante: a ajuda offline do app. Só dados e funções puras (sem DOM, sem S),
 // para rodar sem o Claude e ser testado no Node (testar-ajudante.mjs).
