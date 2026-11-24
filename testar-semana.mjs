@@ -12,7 +12,7 @@ const { diasCozinhados, semanaAtual, sequenciaSemanas } = new Function(
 test("bloco SEMANA existe", () => ok(bloco.length > 0));
 
 test("diasCozinhados soma datas e usa a data antiga quando não há histórico", () => {
-  deepEqual(diasCozinhados({ a: { datas: ["2026-11-23", "2026-11-24"] }, b: { data: "2026-11-24" }, c: { estado: "pulada" } }),
+  deepEqual(diasCozinhados({ a: { datas: ["2026-11-23", "2026-11-24"] }, b: { data: "2026-11-24", vezes: 1 }, c: { estado: "pulada" } }),
     { "2026-11-23": 1, "2026-11-24": 2 });
   deepEqual(diasCozinhados({}), {});
   deepEqual(diasCozinhados({ a: { datas: ["2026-11-24", "2026-11-24"], data: "2026-11-24" } }), { "2026-11-24": 2 });
@@ -40,4 +40,12 @@ test("sequenciaSemanas", () => {
   equal(sequenciaSemanas({ "2026-11-10": 1, "2026-11-24": 1 }, "2026-11-24"), 1);
   equal(sequenciaSemanas({ "2026-11-10": 1 }, "2026-11-24"), 0);
   equal(sequenciaSemanas({ "2026-12-30": 1, "2027-01-05": 1 }, "2027-01-05"), 2);
+});
+
+test("revisão: aula pulada não conta como prato", () => {
+  deepEqual(diasCozinhados({ a: { estado: "pulada", data: "2026-11-24" } }), {});
+  deepEqual(diasCozinhados({ a: { estado: "pulada", data: "2026-11-20", datas: ["2026-11-24"], vezes: 1 } }), { "2026-11-24": 1 });
+  deepEqual(diasCozinhados({ a: { estado: "feita", data: "2026-11-24", vezes: 1 } }), { "2026-11-24": 1 });
+  deepEqual(diasCozinhados({ a: { data: "2026-11-24", datas: "x", vezes: 1 } }), { "2026-11-24": 1 });
+  deepEqual(diasCozinhados({ a: null, b: { datas: [null, 3, "2026-11-24"] } }), { "2026-11-24": 1 });
 });

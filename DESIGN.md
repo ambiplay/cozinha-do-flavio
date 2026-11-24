@@ -238,6 +238,12 @@ Two greens-and-enamel grounds, one hot red, and an amber held back for "repeat t
 - **Label** (700, 13px, 0.06em, uppercase, muted): table heads and the "Pronto quando" label inside its box. Tags use the same size and weight without uppercase or tracking.
 
 ### Named Rules
+**The Home Card.** Início opens with a filled green card (`.hero`): the greeting as the page title, the date in a meta line under it, and a pot drawn in the ink colour on the right, with steam rising and the flames flickering (both still under reduced motion). The pot's flames are ink, not orange: they are a picture, not a heat level.
+
+**The Week Chart.** "Esta semana" shows dishes registered per day, Monday to Sunday, as green columns; an empty day is a thin enamel line. Today is marked with a green ring around its column and a bold day label, never with tomato. The weekly streak number is green.
+
+**The Motion Rule.** Motion is the same set as the sibling apps (rise-in on view change in a short stagger, numbers counting up, bars growing, the chosen nav icon and tab popping, dialogs and toasts sliding) and only plays when the view or tab actually changes, never on a re-render. Everything sits inside `prefers-reduced-motion: no-preference`, and cooking mode has no entrance motion.
+
 **The Title First Rule.** Nothing sits above a heading. Context about a title (its module, its status, its time) goes in the meta line under it.
 
 **The Arm's Length Rule.** Anything read while cooking is at least 18px, and the step itself at least 22px. Lesson reading can be 16px; the stove cannot.
