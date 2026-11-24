@@ -18,7 +18,7 @@ if (!existsSync(path.join(destino, ".git"))) roda("git", ["clone", "https://gith
 for (const f of readdirSync(destino)) if (f !== ".git" && f !== "README.md") rmSync(path.join(destino, f), { recursive: true, force: true });
 cpSync(path.join(aqui, "app"), destino, { recursive: true });
 if (!existsSync(path.join(destino, "README.md"))) writeFileSync(path.join(destino, "README.md"),
-  "# Cozinha do Flavio (app)\n\nO app instalável do curso, gerado automaticamente. Não edite aqui: o código-fonte fica em outro repositório.\n\nAbra https://ambiplay.github.io/cozinha-do-flavio-app/ no Chrome do celular e toque em \"Adicionar à tela inicial\".\n");
+  "# Minha Cozinha (app)\n\nO app instalável do curso, gerado automaticamente. Não edite aqui: o código-fonte fica em outro repositório.\n\nAbra https://ambiplay.github.io/cozinha-do-flavio-app/ no Chrome do celular e toque em \"Adicionar à tela inicial\".\n");
 
 roda("git", ["add", "-A"], destino);
 const mudou = execFileSync("git", ["status", "--porcelain"], { cwd: destino, encoding: "utf8" }).trim();

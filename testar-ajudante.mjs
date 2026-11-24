@@ -245,3 +245,10 @@ test("lerCopia descarta receita criada mal formada", () => {
   assert.equal(r.ok, true);
   assert.deepEqual(Object.keys(r.dados.receitas), ["g-1"]);
 });
+
+test("lerCopia aceita o id novo (minha-cozinha) e o antigo", () => {
+  const dados = { progresso: { "ovo-cozido": { estado: "feita" } } };
+  assert.equal(A.lerCopia(JSON.stringify({ app: "minha-cozinha", versao: 1, dados })).ok, true);
+  assert.equal(A.lerCopia(JSON.stringify({ app: "cozinha-do-flavio", versao: 1, dados })).ok, true);
+  assert.equal(A.lerCopia(JSON.stringify({ app: "minha-cozinha" })).ok, false);
+});
