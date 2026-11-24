@@ -59,7 +59,7 @@ test("no máximo dois extras, sem repetir o principal", () => {
   assert.ok(!r.extras.includes(r.principal));
 });
 
-// Perguntas do jeito que o Flavio faria, e um trecho que a resposta certa precisa ter.
+// Perguntas do jeito que o aluno faria, e um trecho que a resposta certa precisa ter.
 const REAIS = [
   ["como sei que o óleo está quente", /borbulh/i],
   ["o alho queimou o que faço", /amargo/i],
