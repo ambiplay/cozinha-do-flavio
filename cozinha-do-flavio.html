@@ -237,6 +237,27 @@ dialog::backdrop{background:rgba(8,16,12,.55)}
 .escolha[aria-pressed="true"]{background:var(--verde);color:var(--verde-ink);border-color:var(--verde)}
 .escolha:focus-visible{outline:3px solid var(--tomate);outline-offset:2px}
 
+/* Início: cartão de topo com a panela e o gráfico da semana */
+.hero{position:relative;overflow:hidden;background:var(--verde);color:var(--verde-ink);border-radius:22px;padding:22px 24px;min-height:150px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:6px;box-shadow:inset 0 0 0 3px var(--verde),inset 0 0 0 4.5px var(--verde-ink)}
+.hero .sobre{color:inherit;opacity:.8}
+.hero .h-pag{max-width:calc(100% - 120px);position:relative}
+.panela{position:absolute;right:12px;bottom:16px;width:120px;height:111px}
+.panela .corpo{fill:var(--verde-ink)} .panela .tampa{fill:var(--verde-ink);opacity:.85}
+.panela .alca{fill:none;stroke:var(--verde-ink);stroke-width:5;stroke-linecap:round}
+.panela .chama{fill:var(--fogo-on);transform-box:fill-box;transform-origin:50% 100%}
+.panela .vapor{fill:none;stroke:var(--verde-ink);stroke-width:3;stroke-linecap:round;opacity:.55}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px}
+.week .wcol{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.week .bw{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.week .b{width:100%;max-width:38px;background:var(--verde);border-radius:8px 8px 4px 4px}
+.week .b.zero{height:3px!important;background:var(--line)}
+.week .wcol.today .b:not(.zero){background:var(--tomate)}
+.week .wcol.today .l{color:var(--ink);font-weight:800}
+.week .l{font-size:13px;color:var(--muted)}
+.week .n{font-size:13px;font-weight:700;min-height:18px;font-variant-numeric:tabular-nums}
+.seq{font-size:15px;color:var(--muted)} .seq b{color:var(--tomate-t);font-size:18px}
+
 /* avisos rápidos */
 .toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -1276,6 +1297,23 @@ function avisoCopia(){
   if(!l)return "";
   return `<div class="painel acoes" style="justify-content:space-between"><span>${l.nunca?"Seu progresso e suas receitas estão só neste aparelho. Salve uma cópia para não perder nada.":`Sua última cópia do progresso tem ${l.dias} dias. Salve outra para guardar o que mudou.`}</span><button class="btn soft" data-ac="exportar">Salvar cópia agora</button></div>`;
 }
+// Panela do cartão de topo: o vapor sobe e a chama tremula (CSS, só sem movimento reduzido).
+const PANELA=`<svg class="panela" viewBox="0 0 128 118" aria-hidden="true">
+  <path class="vapor v1" d="M44 40c-6-8 6-12 0-20s6-12 0-18"/><path class="vapor v2" d="M64 38c-6-8 6-12 0-20s6-12 0-18"/><path class="vapor v3" d="M84 40c-6-8 6-12 0-20s6-12 0-18"/>
+  <rect class="tampa" x="26" y="46" width="76" height="8" rx="4"/><rect class="tampa" x="56" y="40" width="16" height="7" rx="3"/>
+  <path class="alca" d="M24 64h-10M104 64h10"/><path class="corpo" d="M24 56h80v30a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z"/>
+  <path class="chama c1" d="M42 118c-6 0-8-5-6-9 1 2 3 3 4 2-1-4 2-7 4-9 0 4 4 5 4 10 0 3-2 6-6 6z"/>
+  <path class="chama c2" d="M64 118c-7 0-9-6-7-10 1 2 3 3 4 2-1-5 2-8 5-10 0 5 5 6 5 12 0 3-3 6-7 6z"/>
+  <path class="chama c3" d="M86 118c-6 0-8-5-6-9 1 2 3 3 4 2-1-4 2-7 4-9 0 4 4 5 4 10 0 3-2 6-6 6z"/></svg>`;
+// "Esta semana": pratos registrados por dia e semanas seguidas cozinhando.
+function blocoSemana(){
+  const cont=diasCozinhados(S.progresso);if(!Object.keys(cont).length)return "";
+  const h=hoje(),sem=semanaAtual(cont,h),tot=sem.reduce((n,d)=>n+d.n,0),seq=sequenciaSemanas(cont,h),max=Math.max(1,...sem.map(d=>d.n));
+  return `<section class="sec"><div class="sec-topo"><h2 class="h-sec">Esta semana</h2><span class="nota">${tot?`${tot} ${tot===1?"prato":"pratos"}`:""}</span></div>
+    ${tot?"":'<p class="nota">Nenhum prato registrado esta semana ainda.</p>'}
+    <div class="week" role="img" aria-label="Pratos registrados esta semana: ${sem.map(d=>`${d.rotulo} ${d.n}`).join(", ")}">${sem.map(d=>`<div class="wcol${d.hoje?" today":""}"><span class="n">${d.n||""}</span><div class="bw"><div class="b${d.n?"":" zero"}" style="height:${d.n?Math.max(10,Math.round(d.n/max*100)):0}%"></div></div><span class="l">${d.rotulo}</span></div>`).join("")}</div>
+    ${seq>=2?`<p class="seq"><b>${seq}</b> semanas seguidas cozinhando</p>`:""}</section>`;
+}
 V.inicio={
   mount(el){el.innerHTML='<div id="in-corpo" class="view"></div>'},
   update(){
@@ -1298,8 +1336,9 @@ V.inicio={
         <p class="prosa">${esc(a.ideia.split(". ")[0])}.</p>
         <div class="acoes"><button class="btn acao" data-ac="go" data-v="aula" data-id="${prox}">Abrir a aula</button></div></section>`}
     else topo=`<section class="aro"><h2 class="h-pag">Agora você cozinha sozinho.</h2><p class="prosa">Todas as aulas do curso estão feitas, e o livro de receitas está inteiro aberto.</p><div class="acoes"><button class="btn acao" data-ac="go" data-v="receitas">Abrir o livro</button></div></section>`;
-    $("#in-corpo").innerHTML=`<h1 class="h-pag">${oi}! Vamos cozinhar?</h1>
-      ${avisoPendente()}${topo}${depois}${avisoCopia()}
+    const dataExt=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}).replace("-feira","").toUpperCase();
+    $("#in-corpo").innerHTML=`<section class="hero"><span class="sobre">${esc(dataExt)}</span><h1 class="h-pag">${oi}! Vamos cozinhar?</h1>${PANELA}</section>
+      ${avisoPendente()}${topo}${depois}${avisoCopia()}${blocoSemana()}
       ${!feitas&&!pratos?`<p class="nota prosa">Cada aula concluída vira uma técnica que você sabe, e as técnicas abrem receitas no livro.</p>`:`<section class="sec"><h2 class="h-sec">O que você já sabe</h2>
         <div class="numeros"><div><b>${feitas} de ${ORDEM.length}</b><span>aulas</span></div><div><b>${tec}</b><span>técnicas</span></div><div><b>${pratos}</b><span>${pratos===1?"prato feito":"pratos feitos"}</span></div></div>
         <div class="barra" role="img" aria-label="${feitas} de ${ORDEM.length} aulas"><i style="width:${ORDEM.length?feitas/ORDEM.length*100:0}%"></i></div></section>`}
