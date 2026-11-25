@@ -63,6 +63,9 @@ test("montarReceitaPropria", () => {
   equal(montarReceitaPropria({ ...base, titulo: " " }).erro, "Dê um nome para a receita.");
   equal(montarReceitaPropria({ ...base, ingredientes: "" }).erro, "Escreva pelo menos um ingrediente.");
   equal(montarReceitaPropria({ ...base, passos: "Só um" }).erro, "Escreva pelo menos dois passos, um por linha.");
+  equal(montarReceitaPropria({ ...base, titulo: " " }).campo, "titulo");
+  equal(montarReceitaPropria({ ...base, ingredientes: "" }).campo, "ingredientes");
+  equal(montarReceitaPropria({ ...base, passos: "Só um" }).campo, "passos");
   equal(montarReceitaPropria({ ...base, minutos: "" }).receita.minutos, 30);
   equal(montarReceitaPropria({ ...base, minutos: "", passos: "Asse 50 min\nDeixe 10 min" }).receita.minutos, 60);
   equal(montarReceitaPropria({ ...base, porcoes: "" }).receita.porcoes, 3);

@@ -28,6 +28,7 @@ function checarReceita(r, onde) {
     if (!p.txt) falha(`${onde}: passo sem texto`);
     if (![null, 1, 2, 3].includes(p.fogo)) falha(`${onde}: fogo inválido (${p.fogo})`);
     if (p.timer !== null && !(Number.isInteger(p.timer) && p.timer > 0)) falha(`${onde}: timer inválido`);
+    if (p.fogo && !p.pronto) falha(`${onde}: passo no fogo sem sinal de pronto: "${p.txt.slice(0, 50)}"`);
   }
   for (const t of r.exige || []) if (!TECNICAS[t]) falha(`${onde}: exige técnica inexistente "${t}"`);
 }
@@ -57,6 +58,7 @@ for (const r of LIVRO) {
   ids.add(r.id);
   checarReceita(r, r.id);
   if (!r.exige?.length) falha(`${r.id}: receita do livro sem técnicas exigidas`);
+  if (!(r.erros?.length >= 2) || r.erros.some((x) => !x.problema || !x.conserto)) falha(`${r.id}: receita do livro sem pelo menos dois problemas próprios em "Deu problema?"`);
 }
 
 // Só cobra técnicas ensinadas quando os onze módulos já têm aulas.

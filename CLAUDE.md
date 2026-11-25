@@ -38,6 +38,7 @@ The file is CSS, then markup, then one classic `<script>` whose code is wrapped 
 
 - **Course content** is a pure data block between `/*CONTEUDO-INI*/` and `/*CONTEUDO-FIM*/`. `verificar-conteudo.mjs` extracts and evaluates exactly that block, so it must stay self-contained.
   - Helpers: `I(q,u,item,obs)` for ingredients, `P(txt,fogo,timer,pronto)` for steps (fogo is `null|1|2|3`, timer is in seconds, `pronto` is the done-sign), `A(modulo,id,titulo,d)` for lessons, `R(id,titulo,d)` for book recipes.
+  - Every step with heat (`fogo`) needs a `pronto` sign; a timed step without heat is a plain wait, and its finished-timer notice says "Pode seguir". Every book recipe carries its own `erros` (at least two) for "Deu problema?"; recipes without them show only the safety notes, never problems borrowed from other lessons. `verificar-conteudo.mjs` enforces both.
   - Collections: `TECNICAS`, `MODULOS` (11), `AULAS`, `LIVRO`. `escalar()` scales quantities into kitchen fractions.
   - Each step is a single action with its own heat level. Browning or searing is never `fogo` 1.
 - **Unlock rules:**
