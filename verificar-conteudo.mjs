@@ -29,6 +29,9 @@ function checarReceita(r, onde, porcoesLivres = false) {
     if (![null, 1, 2, 3].includes(p.fogo)) falha(`${onde}: fogo inválido (${p.fogo})`);
     if (p.timer !== null && !(Number.isInteger(p.timer) && p.timer > 0)) falha(`${onde}: timer inválido`);
     if (p.fogo && !p.pronto) falha(`${onde}: passo no fogo sem sinal de pronto: "${p.txt.slice(0, 50)}"`);
+    // As porções mudam: um passo não pode dizer "3 colheres do azeite" quando a lista já mostra outra quantidade.
+    if (!r.inteira && /\b(\d+|uma|duas|três|meia)\s+colher(es)?( de (sopa|chá|sobremesa))? (do |de |da )?(azeite|óleo|sal|açúcar|manteiga)\b/i.test(p.txt))
+      falha(`${onde}: passo com quantidade fixa de ingrediente da lista: "${p.txt.slice(0, 60)}"`);
   }
   for (const t of r.exige || []) if (!TECNICAS[t]) falha(`${onde}: exige técnica inexistente "${t}"`);
 }
