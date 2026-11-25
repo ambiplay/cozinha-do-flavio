@@ -6,17 +6,17 @@ const html = readFileSync(new URL("./cozinha-do-flavio.html", import.meta.url), 
 const m = html.match(/\/\*CONTEUDO-INI\*\/([\s\S]*?)\/\*CONTEUDO-FIM\*\//);
 if (!m) { console.error("FALHOU: bloco de conteúdo não encontrado"); process.exit(1); }
 
-const { TECNICAS, MODULOS, AULAS, LIVRO, escalar } =
-  new Function(m[1] + "\n;return {TECNICAS,MODULOS,AULAS,LIVRO,escalar}")();
+const { TECNICAS, MODULOS, AULAS, LIVRO, RU, escalar } =
+  new Function(m[1] + "\n;return {TECNICAS,MODULOS,AULAS,LIVRO,RU,escalar}")();
 
 const erros = [];
 const falha = (msg) => erros.push(msg);
 
 if (MODULOS.length !== 11) falha(`MODULOS tem ${MODULOS.length} itens, esperado 11`);
 
-function checarReceita(r, onde) {
+function checarReceita(r, onde, porcoesLivres = false) {
   if (!r || !r.titulo) return falha(`${onde}: receita sem título`);
-  if (r.porcoes !== 3) falha(`${onde}: porção base deve ser 3`);
+  if (porcoesLivres ? !(Number.isInteger(r.porcoes) && r.porcoes >= 1 && r.porcoes <= 12) : r.porcoes !== 3) falha(`${onde}: porção base inválida (${r.porcoes})`);
   if (!(r.minutos > 0)) falha(`${onde}: sem minutos`);
   if (!Array.isArray(r.ingredientes) || !r.ingredientes.length) falha(`${onde}: sem ingredientes`);
   if (!Array.isArray(r.passos) || r.passos.length < 2) falha(`${onde}: menos de 2 passos`);
@@ -68,7 +68,19 @@ if (completo) {
   for (const r of LIVRO) for (const t of r.exige) if (!ensinadas.has(t)) falha(`${r.id}: exige "${t}", que nenhuma aula ensina`);
 }
 
-const texto = JSON.stringify({ MODULOS, AULAS, LIVRO });
+// Livro do RU UFRN: sempre aberto, com as porções do livro, a página de origem e ajuda própria.
+if (RU.length !== 60) falha(`RU tem ${RU.length} receitas, esperado 60`);
+for (const r of RU) {
+  if (ids.has(r.id)) falha(`id repetido: ${r.id}`);
+  ids.add(r.id);
+  checarReceita(r, r.id, true);
+  if (r.exige.length) falha(`${r.id}: receita do RU não pode exigir técnica`);
+  if (!(r.fonte && r.fonte.pag > 0)) falha(`${r.id}: sem página do livro`);
+  if (!["pratos", "lanches", "doces"].includes(r.grupo)) falha(`${r.id}: grupo inválido`);
+  if (!(r.erros?.length >= 2) || r.erros.some((x) => !x.problema || !x.conserto)) falha(`${r.id}: sem pelo menos dois problemas próprios`);
+}
+
+const texto = JSON.stringify({ MODULOS, AULAS, LIVRO, RU });
 const porco = texto.match(/\bporcos?\b|bacon|presunto|calabresa|banha|lingui[cç]a|toucinho|torresmo|pernil|lombo|salame|mortadela|salsicha/i);
 if (porco) falha(`ingrediente de porco no conteúdo: "${porco[0]}"`);
 
@@ -134,4 +146,4 @@ else {
 }
 
 if (erros.length) { console.error("FALHOU:\n- " + erros.join("\n- ")); process.exit(1); }
-console.log(`conteúdo ok: ${MODULOS.filter((x) => x.aulas.length).length} módulos com aulas, ${ids.size - LIVRO.length} aulas, ${LIVRO.length} receitas no livro, ${Object.keys(TECNICAS).length} técnicas`);
+console.log(`conteúdo ok: ${MODULOS.filter((x) => x.aulas.length).length} módulos com aulas, ${ids.size - LIVRO.length - RU.length} aulas, ${LIVRO.length} receitas no livro, ${RU.length} do RU UFRN, ${Object.keys(TECNICAS).length} técnicas`);
