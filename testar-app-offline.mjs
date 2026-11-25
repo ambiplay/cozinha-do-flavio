@@ -19,6 +19,20 @@ const desce = async () => { srv.kill(); await espera(800); };
 
 const edge = spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   ["--headless=new", `--user-data-dir=${PROF}`, "--remote-debugging-port=9333", "--no-first-run", "about:blank"], { stdio: "ignore" });
+// Fecha o Edge pelo próprio Edge (Browser.close). Matar o processo deixa abas "Minha Cozinha"
+// fantasmas no Alt+Tab do Windows; só mata se ele não fechar em 10 segundos.
+let fechando = null;
+const fecharEdge = () => fechando || (fechando = (async () => {
+  try { const v = await (await fetch("http://127.0.0.1:9333/json/version")).json(); const b = new WebSocket(v.webSocketDebuggerUrl);
+    await new Promise((r, x) => { b.addEventListener("open", r); b.addEventListener("error", x); }); b.send(JSON.stringify({ id: 1, method: "Browser.close" })); } catch {}
+  for (let i = 0; i < 40 && edge.exitCode === null; i++) await espera(250);
+  if (edge.exitCode === null) { console.error("O Edge não fechou sozinho; encerrado à força."); edge.kill(); }
+  if (srv && srv.exitCode === null) srv.kill();
+})());
+const aborta = async (e) => { console.error(e); await fecharEdge(); process.exit(1); };
+process.on("uncaughtException", aborta);
+process.on("unhandledRejection", aborta);
+for (const s of ["SIGINT", "SIGTERM", "SIGBREAK"]) process.on(s, () => aborta(`interrompido (${s})`));
 let alvo;
 for (let i = 0; i < 40 && !alvo; i++) { await espera(250); try { alvo = (await (await fetch("http://127.0.0.1:9333/json/list")).json()).find((t) => t.type === "page"); } catch {} }
 const ws = new WebSocket(alvo.webSocketDebuggerUrl);
@@ -62,6 +76,6 @@ confere(r?.app && r?.v2, "sem internet depois da atualização não abriu a v2")
 confere(r?.progresso === "salvo", "o progresso sumiu");
 confere(/Figtree/.test(r?.fontes) && /Young Serif/.test(r?.fontes), "as fontes não carregaram sem internet");
 
-ws.close(); edge.kill();
+ws.close(); await fecharEdge();
 console.log(falhas.length ? "FALHOU:\n- " + falhas.join("\n- ") : "OK: abre sem internet, atualiza e mantém o progresso");
 process.exit(falhas.length ? 1 : 0);

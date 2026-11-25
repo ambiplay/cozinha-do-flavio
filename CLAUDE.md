@@ -19,7 +19,7 @@ node --test testar-receita-propria.mjs  # parsing of user-typed recipes (the /*M
 node --test testar-livro.mjs            # recipe-book search (the /*LIVRO-INI*/ block)
 node --test testar-semana.mjs           # week chart and weekly streak on Início (the /*SEMANA-INI*/ block)
 node montar-app.mjs                  # builds the PWA into app/ (gitignored; never hand-edit app/)
-node testar-app-offline.mjs          # real Edge via DevTools protocol: offline open, update, progress kept, fonts (needs Edge + Python)
+node testar-app-offline.mjs          # real Edge via DevTools protocol: offline open, update, progress kept, fonts (needs Edge + Python); it closes Edge with Browser.close, never by killing it, because a killed Edge leaves ghost "Minha Cozinha" tabs in the Windows Alt+Tab
 node publicar-app.mjs                # tests, builds and pushes app/ to ../cozinha-do-flavio-app (GitHub Pages)
 ```
 
