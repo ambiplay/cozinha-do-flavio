@@ -1,74 +1,61 @@
-# Cozinha do Flavio
+# Minha Cozinha
 
-Um curso de cozinha passo a passo, para quem nunca cozinhou sozinho. São 11 módulos com 33 aulas: cada aula ensina uma técnica com um prato de verdade, e cada técnica concluída abre receitas novas num livro de 24 receitas. Tudo para 3 pessoas e sem carne de porco.
+Curso de cozinha passo a passo para quem nunca cozinhou sozinho, feito como app de celular que **funciona sem internet**. São 11 módulos e 33 aulas: cada aula ensina uma técnica com um prato de verdade, e cada técnica concluída libera receitas num livro de 24 receitas.
 
-O app é um único arquivo HTML, feito para usar no celular, apoiado na bancada. Ele roda de dois jeitos:
+**Demo:** https://ambiplay.github.io/cozinha-do-flavio-app/ (abra no celular e instale pelo menu do Chrome)
 
-- **App instalado no celular, sem internet:** https://ambiplay.github.io/cozinha-do-flavio-app/
-- **Dentro do claude.ai** (artifact privado), onde o Claude ajuda com dúvidas e receitas novas.
+![Tela inicial do app Minha Cozinha](docs/print-inicio.png)
 
-## Instalar no Android
-
-1. Abra https://ambiplay.github.io/cozinha-do-flavio-app/ no **Chrome**, com internet.
-2. Toque nos três pontinhos (⋮) e em **"Adicionar à tela inicial"** (ou **"Instalar app"**).
-3. Pronto: o ícone da panela aparece na tela inicial e o app abre mesmo no modo avião.
-
-Quando sair uma versão nova, ela chega sozinha: abra o app com internet duas vezes.
-
-## Levar o progresso do claude.ai para o celular
-
-1. No app do claude.ai, na tela **Início**, toque em **"Salvar cópia do progresso"** e copie o texto.
-2. No app instalado, na tela **Início**, toque em **"Carregar cópia"**, cole o texto e confirme.
-
-O progresso do app instalado fica guardado no próprio celular. Use a mesma cópia para trocar de aparelho.
-
-## O que ele faz
+## Funcionalidades
 
 - **Curso em ordem:** cada aula traz a ideia da técnica, o que observar, a receita e o que fazer se der errado.
 - **Modo cozinhar:** um passo por tela, com letras grandes e botões ao alcance do polegar.
-  - Cada passo mostra o nível de fogo, desenhado em chamas e escrito por extenso.
-  - O timer guarda o horário de término, então continua certo mesmo se você fechar a aba.
-  - O sinal de pronto ("Pronto quando: furinhos na superfície…") aparece em destaque, porque quem decide é o ponto, não o relógio.
-- **"Deu problema?":** a ajuda abre sem sair do fogão e mostra primeiro os problemas ligados ao passo atual.
-- **Livro de receitas:** as receitas abrem conforme você aprende as técnicas, mas dá para cozinhar qualquer uma antes.
-- **Lista de compras:** junta os ingredientes das receitas escolhidas, sem os itens de despensa (água, sal, óleo).
-- **Ajudante, sem internet:** fora do claude.ai, um ajudante próprio do app responde dúvidas com o que está nas aulas (e diz de qual aula veio a resposta), adapta receitas com trocas conferidas ("Não tenho creme de leite", "Na airfryer"), mostra o que dá para fazer com o que você tem em casa e ajuda a descobrir o que deu errado. Ele não inventa nada: tudo o que diz foi escrito e conferido antes, sem porco e para 3 pessoas.
-- **Claude dentro do app:** no claude.ai, as mesmas ajudas usam o Claude, que também cria receitas novas só com técnicas que você já sabe.
+  - O nível de fogo aparece desenhado e escrito por extenso.
+  - O timer guarda o horário de término, então continua certo mesmo se a aba for fechada.
+  - O sinal de pronto ("furinhos na superfície…") aparece em destaque.
+- **"Deu problema?":** ajuda que abre sem sair do passo e mostra primeiro os problemas ligados a ele.
+- **Receitas:** livro do curso, favoritas, receitas próprias (formulário "Adicionar receita") e uma aba com 60 receitas do livro do RU da UFRN. Tudo com busca.
+- **Lista de compras:** junta os ingredientes das receitas escolhidas e deixa de fora os itens de despensa.
+- **Ajudante offline:** responde dúvidas só com o conteúdo das aulas e diz de qual aula veio a resposta. Também adapta receitas com trocas já conferidas ("não tenho creme de leite", "na airfryer").
+- **Progresso portátil:** o progresso é salvo no aparelho e pode ser levado para outro por uma cópia em texto.
 
-## Arquivos
+## Tecnologias
+
+- **HTML, CSS e JavaScript** sem framework, com o app inteiro em um único arquivo.
+- **PWA:** service worker com cache versionado e web app manifest, para instalar o app e usar sem internet.
+- **Node.js** para os scripts de build, verificação e publicação.
+- **Testes com `node:test`:** 47 testes unitários do Ajudante, da busca no livro, das receitas próprias e das contas da semana.
+- **Teste de ponta a ponta offline:** sobe um servidor local com Python, abre o app no Edge, corta a internet e confere se o app e o progresso continuam funcionando.
+- **GitHub Pages** para a hospedagem. O script de publicação testa, monta e envia o app para um repositório separado.
+
+## Como rodar
+
+Precisa do Node 18 ou mais novo.
+
+```bash
+# ver o app: abra cozinha-do-flavio.html no navegador
+
+node verificar-conteudo.mjs     # confere módulos, aulas, técnicas e receitas
+node --test testar-ajudante.mjs testar-livro.mjs testar-receita-propria.mjs testar-semana.mjs
+
+node montar-app.mjs             # gera o app instalável na pasta app/
+node testar-app-offline.mjs     # teste offline (precisa de Edge e Python)
+node publicar-app.mjs           # testa, monta e publica no GitHub Pages
+```
+
+## Estrutura
 
 | Arquivo | O que é |
 |---|---|
 | `cozinha-do-flavio.html` | O app inteiro: estilos, conteúdo do curso e código |
-| `verificar-conteudo.mjs` | Confere o conteúdo do curso e do Ajudante antes de publicar |
-| `testar-ajudante.mjs` | Testes do Ajudante (busca, trocas, sugestões, cópia do progresso) |
-| `montar-app.mjs` | Gera o app instalável na pasta `app/` |
-| `testar-app-offline.mjs` | Abre o app num Edge de teste, desliga a internet e confere se continua funcionando |
-| `publicar-app.mjs` | Testa, monta e publica o app no GitHub Pages |
-| `app-fontes/` | Fontes e ícones que vão para o app instalável |
-| `PRODUCT.md` | Para quem é o app e os princípios do produto |
-| `DESIGN.md` | O sistema de design "A Louça de Ágata": cores, tipos e componentes |
-| `docs/superpowers/` | O desenho original e o plano de construção |
-| `CLAUDE.md` | Instruções para o Claude Code trabalhar neste projeto |
+| `verificar-conteudo.mjs` | Valida o conteúdo do curso antes de publicar |
+| `testar-*.mjs` | Testes unitários e o teste offline |
+| `montar-app.mjs` | Gera o service worker, o manifest e copia fontes e ícones para `app/` |
+| `publicar-app.mjs` | Roda os testes, monta e publica em `ambiplay/cozinha-do-flavio-app` |
+| `app-fontes/` | Fontes e ícones do app instalável |
+| `PRODUCT.md` · `DESIGN.md` | Para quem é o app e o sistema de design |
+| `docs/superpowers/` | Especificações e planos de cada etapa do projeto |
 
-## Como mexer
+O conteúdo do curso fica entre os marcadores `/*CONTEUDO-INI*/` e `/*CONTEUDO-FIM*/` dentro do HTML. A base do Ajudante fica entre `/*AJUDANTE-INI*/` e `/*AJUDANTE-FIM*/`.
 
-Antes de publicar uma mudança, confira o conteúdo do curso (precisa do Node 18 ou mais novo):
-
-```bash
-node verificar-conteudo.mjs
-```
-
-Ele verifica se os 11 módulos e as aulas estão completos, se as técnicas citadas existem, se nenhuma receita tem carne de porco e se a escala de porções funciona.
-
-O conteúdo do curso fica entre os marcadores `/*CONTEUDO-INI*/` e `/*CONTEUDO-FIM*/` dentro do HTML. O que o Ajudante sabe (perguntas comuns, trocas de ingrediente e de equipamento) fica entre `/*AJUDANTE-INI*/` e `/*AJUDANTE-FIM*/`.
-
-Testes e publicação:
-
-```bash
-node --test testar-ajudante.mjs   # testes do Ajudante
-node montar-app.mjs && node testar-app-offline.mjs   # monta o app e testa sem internet (precisa de Edge e Python)
-node publicar-app.mjs             # publica o app instalável no GitHub Pages
-```
-
-O app publicado fica num repositório público separado, `ambiplay/cozinha-do-flavio-app`, que só tem os arquivos gerados. Este repositório, com o código, continua privado. A versão do claude.ai é publicada pelo Claude Code, republicando o mesmo arquivo no mesmo artifact.
+O app também roda como artifact do claude.ai. Nesse modo, as mesmas ajudas usam o Claude, que também cria receitas novas só com as técnicas que a pessoa já aprendeu.
